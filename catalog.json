@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "studio": "ChronoPlay",
+  "website": "https://chronoplay-games.github.io/",
+  "apps": [
+    {
+      "id": "arcade",
+      "packageId": "com.chronoplay.arcade",
+      "title": "ChronoPlay Arcade",
+      "taglineDe": "Alle 4 Spiele + PRO im Paket",
+      "taglineEn": "All 4 Games + PRO in 1 App",
+      "priceLabelDe": "7,99 € • -33%",
+      "priceLabelEn": "$7.99 • -33%",
+      "accentHex": "#FFD740",
+      "isBundle": true,
+      "badgeDe": "4-IN-1 PAKET",
+      "badgeEn": "4-IN-1 BUNDLE",
+      "live": true,
+      "webUrl": "https://chronoplay-games.github.io/#arcade"
+    },
+    {
+      "id": "arcslice",
+      "packageId": "com.chronoplay.arcslice",
+      "title": "ArcSlice",
+      "taglineDe": "Laser-Slicer mit Kronen-Zielhilfe",
+      "taglineEn": "Crown-Aim Laser Territory Slicer",
+      "priceLabelDe": "Gratis • 2,99 € PRO",
+      "priceLabelEn": "Free • $2.99 PRO",
+      "accentHex": "#22D3EE",
+      "isBundle": false,
+      "badgeDe": "ARCADE",
+      "badgeEn": "ARCADE",
+      "live": true,
+      "webUrl": "https://chronoplay-games.github.io/#arcslice"
+    },
+    {
+      "id": "gemring",
+      "packageId": "com.chronoplay.gemring",
+      "title": "GemRing",
+      "taglineDe": "Edelstein-Ringe drehen & sprengen",
+      "taglineEn": "Twist & Blast Radial Gem Puzzle",
+      "priceLabelDe": "Gratis • 2,99 € PRO",
+      "priceLabelEn": "Free • $2.99 PRO",
+      "accentHex": "#C084FC",
+      "isBundle": false,
+      "badgeDe": "PUZZLE",
+      "badgeEn": "PUZZLE",
+      "live": true,
+      "webUrl": "https://chronoplay-games.github.io/#gemring"
+    },
+    {
+      "id": "orbitbreak",
+      "packageId": "com.chronoplay.orbitbreak",
+      "title": "OrbitBreak",
+      "taglineDe": "360°-Radial-Brick-Breaker & 10 Bosse",
+      "taglineEn": "360° Radial Brick Breaker & 10 Bosses",
+      "priceLabelDe": "Gratis • 2,99 € PRO",
+      "priceLabelEn": "Free • $2.99 PRO",
+      "accentHex": "#00F0FF",
+      "isBundle": false,
+      "badgeDe": "ACTION",
+      "badgeEn": "ACTION",
+      "live": true,
+      "webUrl": "https://chronoplay-games.github.io/#orbitbreak"
+    },
+    {
+      "id": "chronomaze",
+      "packageId": "com.chronoplay.chronomaze",
+      "title": "ChronoMaze",
+      "taglineDe": "Neigungs-Kugellabyrinth durch 6 Epochen",
+      "taglineEn": "Tilt Marble Labyrinth Across 6 Eras",
+      "priceLabelDe": "Gratis • 2,99 € PRO",
+      "priceLabelEn": "Free • $2.99 PRO",
+      "accentHex": "#FBBF24",
+      "isBundle": false,
+      "badgeDe": "LABYRINTH",
+      "badgeEn": "LABYRINTH",
+      "live": true,
+      "webUrl": "https://chronoplay-games.github.io/#chronomaze"
+    }
+  ]
+}
