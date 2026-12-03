@@ -4,7 +4,7 @@ Dieser Ordner enthält deine komplette, fix-und-fertige GitHub-Pages-Website fü
 - `index.html` – Offizielle ChronoPlay Studio-Landingpage mit allen 6 Wear-OS-Apps, Play-Store-Links & Support-Kontakt (`chronoplay.support@gmail.com`)
 - `privacy.html` – Zweisprachige Datenschutzerklärung (EN/DE) für **alle 6 Apps** inkl. Pflichtangaben & Entwickler-E-Mail (URL für Google Play Console: `https://chronoplay-games.github.io/privacy.html`)
 - `catalog.json` – Live-Katalogdatei für den „Mehr Spiele / 5-in-1 Paket“-Screen in allen 5 Einzelspielen (`https://chronoplay-games.github.io/catalog.json`)
-- `assets/icon-*.png` – Alle 6 abgestimmten 512×512 App-Icons (`arcslice`, `gemring`, `orbitbreak`, `timeroll`, `pinpulse`, `arcade`)
+- `assets/icon-*.png` – Alle 6 abgestimmten 512×512 App-Icons (`arcslice`, `gemring`, `orbitbreak`, `timeball`, `pinpulse`, `arcade`)
 - `.nojekyll` – Aktiviert sofortige statische Auslieferung auf GitHub Pages
 
 ## In 60 Sekunden live schalten (oder aktualisieren!)

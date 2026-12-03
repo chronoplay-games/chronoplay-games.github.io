@@ -65,9 +65,9 @@
       "webUrl": "https://chronoplay-games.github.io/#orbitbreak"
     },
     {
-      "id": "timeroll",
-      "packageId": "com.chronoplay.timeroll",
-      "title": "TimeRoll",
+      "id": "timeball",
+      "packageId": "com.chronoplay.timeball",
+      "title": "TimeBall",
       "taglineDe": "Neigungs-Kugelspiel durch 6 Epochen",
       "taglineEn": "Tilt Marble Time-Travel Across 6 Eras",
       "priceLabelDe": "Gratis • 2,99 € PRO",
@@ -77,7 +77,7 @@
       "badgeDe": "GESCHICK",
       "badgeEn": "MARBLE",
       "live": true,
-      "webUrl": "https://chronoplay-games.github.io/#timeroll"
+      "webUrl": "https://chronoplay-games.github.io/#timeball"
     },
     {
       "id": "pinpulse",
