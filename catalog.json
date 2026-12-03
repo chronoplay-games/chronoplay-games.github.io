@@ -1,20 +1,21 @@
 {
-  "version": 1,
+  "version": 3,
   "studio": "ChronoPlay",
   "website": "https://chronoplay-games.github.io/",
+  "supportEmail": "chronoplay.support@gmail.com",
   "apps": [
     {
       "id": "arcade",
       "packageId": "com.chronoplay.arcade",
       "title": "ChronoPlay Arcade",
-      "taglineDe": "Alle 4 Spiele + PRO im Paket",
-      "taglineEn": "All 4 Games + PRO in 1 App",
-      "priceLabelDe": "7,99 € • -33%",
-      "priceLabelEn": "$7.99 • -33%",
+      "taglineDe": "Alle 5 Spiele + PRO im Paket",
+      "taglineEn": "All 5 Games + PRO in 1 App",
+      "priceLabelDe": "9,99 € • -33%",
+      "priceLabelEn": "$9.99 • -33%",
       "accentHex": "#FFD740",
       "isBundle": true,
-      "badgeDe": "4-IN-1 PAKET",
-      "badgeEn": "4-IN-1 BUNDLE",
+      "badgeDe": "5-IN-1 PAKET",
+      "badgeEn": "5-IN-1 BUNDLE",
       "live": true,
       "webUrl": "https://chronoplay-games.github.io/#arcade"
     },
@@ -64,19 +65,34 @@
       "webUrl": "https://chronoplay-games.github.io/#orbitbreak"
     },
     {
-      "id": "chronomaze",
-      "packageId": "com.chronoplay.chronomaze",
-      "title": "ChronoMaze",
-      "taglineDe": "Neigungs-Kugellabyrinth durch 6 Epochen",
-      "taglineEn": "Tilt Marble Labyrinth Across 6 Eras",
+      "id": "timeroll",
+      "packageId": "com.chronoplay.timeroll",
+      "title": "TimeRoll",
+      "taglineDe": "Neigungs-Kugelspiel durch 6 Epochen",
+      "taglineEn": "Tilt Marble Time-Travel Across 6 Eras",
       "priceLabelDe": "Gratis • 2,99 € PRO",
       "priceLabelEn": "Free • $2.99 PRO",
       "accentHex": "#FBBF24",
       "isBundle": false,
-      "badgeDe": "LABYRINTH",
-      "badgeEn": "LABYRINTH",
+      "badgeDe": "GESCHICK",
+      "badgeEn": "MARBLE",
       "live": true,
-      "webUrl": "https://chronoplay-games.github.io/#chronomaze"
+      "webUrl": "https://chronoplay-games.github.io/#timeroll"
+    },
+    {
+      "id": "pinpulse",
+      "packageId": "com.chronoplay.pinpulse",
+      "title": "PinPulse",
+      "taglineDe": "8-Welten Watch-Flipper & 360°-Reaktor",
+      "taglineEn": "8-World Watch Pinball & 360° Reactor",
+      "priceLabelDe": "Gratis • 2,99 € PRO",
+      "priceLabelEn": "Free • $2.99 PRO",
+      "accentHex": "#34D399",
+      "isBundle": false,
+      "badgeDe": "FLIPPER",
+      "badgeEn": "PINBALL",
+      "live": true,
+      "webUrl": "https://chronoplay-games.github.io/#pinpulse"
     }
   ]
 }
