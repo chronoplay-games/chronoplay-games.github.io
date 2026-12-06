@@ -99,6 +99,16 @@
     }
     .support-card h3 { margin: 0 0 4px; color: var(--text); font-size: 1.05rem; }
     .support-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .feedback-card {
+      margin-top: 34px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(192, 132, 252, 0.12));
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      border-radius: 20px;
+      padding: 22px 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .feedback-card h3 { margin: 0 0 4px; color: var(--text); font-size: 1.15rem; }
+    .feedback-card p { margin: 0; color: #cbd5e1; font-size: 0.92rem; max-width: 640px; }
     footer {
       margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -223,6 +233,15 @@
       </article>
     </section>
 
+    <section class="feedback-card" id="feedback">
+      <div>
+        <span class="pill" style="border-color: rgba(34, 211, 238, 0.5); color: var(--cyan); background: rgba(34, 211, 238, 0.12); margin-bottom: 8px;">PUBLIC BETA • 30-SECOND FEEDBACK</span>
+        <h3>Help Shape ChronoPlay / Beta-Feedback geben</h3>
+        <p>Testing on Wear OS? Report a bug, suggest a feature, or tell us how controls &amp; difficulty feel on your smartwatch — no login required, takes 30 seconds.</p>
+      </div>
+      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform" target="_blank" rel="noopener">Open Beta Feedback Form →</a>
+    </section>
+
     <section class="support-card" id="contact">
       <div>
         <h3>Developer Support &amp; Contact / Support &amp; Kontakt</h3>
@@ -234,6 +253,7 @@
     <footer>
       <div>&copy; 2026 ChronoPlay Games — Independent Wear OS Studio</div>
       <div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform" target="_blank" rel="noopener">Beta Feedback</a> &nbsp;·&nbsp;
         <a href="privacy.html">Privacy Policy / Datenschutzerklärung</a> &nbsp;·&nbsp;
         <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a> &nbsp;·&nbsp;
         <a href="catalog.json">catalog.json</a>
