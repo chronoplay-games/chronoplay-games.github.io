@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChronoPlay — Privacy Policy / Datenschutzerklärung</title>
+  <link rel="alternate" hreflang="en" href="https://chronoplay-games.github.io/privacy.html?lang=en" />
+  <link rel="alternate" hreflang="de" href="https://chronoplay-games.github.io/privacy.html?lang=de" />
+  <link rel="alternate" hreflang="x-default" href="https://chronoplay-games.github.io/privacy.html" />
   <style>
     :root {
       --bg: #050814; --card: #0d1629; --cyan: #22d3ee; --gold: #ffd740;
@@ -12,17 +15,30 @@
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; padding: 28px 16px 56px;
+      margin: 0; padding: 24px 16px 56px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #0e1e40 0%, var(--bg) 55%);
       color: var(--text); line-height: 1.65;
     }
     main {
       max-width: 820px; margin: 0 auto; background: var(--card);
-      border: 1px solid var(--border); border-radius: 18px; padding: 30px 26px;
+      border: 1px solid var(--border); border-radius: 18px; padding: 26px 26px 32px;
     }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .lang-switch {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(5, 8, 20, 0.75); border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .lang-btn[aria-pressed="true"] { background: var(--cyan); color: #050814; }
     h1 { margin-top: 0; color: var(--gold); letter-spacing: 0.04em; }
-    h2 { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--border); color: #fff; }
     h3 { color: var(--cyan); margin-bottom: 0.35rem; }
     p, li { color: var(--muted); }
     strong, code { color: var(--text); }
@@ -30,86 +46,155 @@
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px;
       background: rgba(34, 211, 238, 0.12); border: 1px solid var(--border);
-      color: var(--cyan); font-size: 0.85rem; font-weight: 700; margin-bottom: 12px;
+      color: var(--cyan); font-size: 0.82rem; font-weight: 700;
     }
     .contact-box {
       background: rgba(52, 211, 153, 0.08);
       border: 1px solid rgba(52, 211, 153, 0.3);
       border-radius: 12px; padding: 14px 18px; margin-top: 12px;
     }
+    .lang-section[hidden] { display: none; }
   </style>
 </head>
 <body>
   <main>
-    <div class="badge">Zero Personal Data • Zero Ads • Zero Tracking • Offline Playable</div>
-    <h1>ChronoPlay — Privacy Policy</h1>
-    <p><strong>Applies to all 6 ChronoPlay Wear OS apps:</strong><br />
-      <code>com.chronoplay.arcslice</code> (ArcSlice) ·
-      <code>com.chronoplay.gemring</code> (GemRing) ·
-      <code>com.chronoplay.orbitbreak</code> (OrbitBreak) ·
-      <code>com.chronoplay.timeball</code> (TimeBall) ·
-      <code>com.chronoplay.pinpulse</code> (PinPulse) ·
-      <code>com.chronoplay.arcade</code> (ChronoPlay Arcade 5-in-1)<br />
-      <strong>Developer / Controller:</strong> ChronoPlay Games<br />
-      <strong>Support &amp; Privacy Contact:</strong> <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a><br />
-      <strong>Last updated:</strong> December 2026
-    </p>
-
-    <h3>1. No Personal Data Collected or Shared</h3>
-    <p>All ChronoPlay Wear OS games are designed with strict privacy by default. We do <strong>not</strong> collect, store, sell, or share any personal data, user accounts, device identifiers, advertising IDs, location data, analytics, or crash telemetry.</p>
-
-    <h3>2. Local On-Device Storage Only</h3>
-    <p>Your game progress (completed levels/worlds, star ratings, high scores, local leaderboards, trophies, daily streaks, unlocked cosmetics, and audio/haptics/battery-saver/control preferences) is stored exclusively on your smartwatch using Android's private <code>SharedPreferences</code>. If Android Auto Backup is enabled on your device, Android may back up these local settings to your personal Google account according to your system settings.</p>
-
-    <h3>3. Optional One-Time In-App Purchases (Google Play Billing)</h3>
-    <p>Every ChronoPlay game is free to download and play and offers a single optional one-time PRO upgrade (no subscriptions, no loot boxes, no ads) processed exclusively by Google LLC via <strong>Google Play Billing</strong>. We never receive or store payment credentials — only your local entitlement status is verified and cached on-device so PRO works offline. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
-
-    <h3>4. Permissions Explained</h3>
-    <ul>
-      <li><strong>VIBRATE:</strong> Used strictly for tactile haptic feedback during gameplay, flipper/bumper impacts, and crown interaction. Can be disabled in settings.</li>
-      <li><strong>WAKE_LOCK:</strong> Used strictly while actively playing to prevent your watch display from dimming mid-game, and immediately released on pause or exit.</li>
-      <li><strong>Motion / Gravity Sensor (TimeBall &amp; ChronoPlay Arcade):</strong> Read purely in real time to steer the marble when tilt controls are enabled. Sensor readings are never logged or transmitted.</li>
-      <li><strong>INTERNET (Optional Read-Only Catalog):</strong> Used solely to perform an anonymous, read-only HTTPS GET request to <code>https://chronoplay-games.github.io/catalog.json</code> to display our "More Games" list. Zero personal or device identifiers are transmitted, and all games work 100% offline.</li>
-    </ul>
-
-    <h3>5. Children's Privacy &amp; Contact</h3>
-    <p>Because ChronoPlay collects zero personal information and shows zero advertisements, all 6 apps are safe for players of all ages.</p>
-    <div class="contact-box">
-      <strong>Support, Refunds &amp; Privacy Inquiries:</strong><br />
-      ChronoPlay Games — <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a>
+    <div class="topbar">
+      <a id="home-link" href="index.html">← ChronoPlay</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      </div>
     </div>
 
-    <h2>Datenschutzerklärung (Deutsch)</h2>
-    <p><strong>Gültig für alle 6 ChronoPlay Wear-OS-Apps:</strong> ArcSlice, GemRing, OrbitBreak, TimeBall, PinPulse und ChronoPlay Arcade (5-in-1).<br />
-      <strong>Verantwortlicher Entwickler:</strong> ChronoPlay Games<br />
-      <strong>Kontakt &amp; Support:</strong> <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a><br />
-      <strong>Stand:</strong> Dezember 2026
-    </p>
+    <section id="policy-en" class="lang-section" lang="en">
+      <div class="badge">Zero Personal Data • Zero Ads • Zero Tracking • Offline Playable</div>
+      <h1>ChronoPlay — Privacy Policy</h1>
+      <p><strong>Applies to all 6 ChronoPlay Wear OS apps:</strong><br />
+        <code>com.chronoplay.arcslice</code> (ArcSlice) ·
+        <code>com.chronoplay.gemring</code> (GemRing) ·
+        <code>com.chronoplay.orbitbreak</code> (OrbitBreak) ·
+        <code>com.chronoplay.timeball</code> (TimeBall) ·
+        <code>com.chronoplay.pinpulse</code> (PinPulse) ·
+        <code>com.chronoplay.arcade</code> (ChronoPlay Arcade 5-in-1)<br />
+        <strong>Developer / Controller:</strong> ChronoPlay Games<br />
+        <strong>Support &amp; Privacy Contact:</strong> <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a><br />
+        <strong>Last updated:</strong> December 2026
+      </p>
 
-    <h3>1. Keine Erhebung oder Weitergabe personenbezogener Daten</h3>
-    <p>Alle ChronoPlay-Spiele erheben, speichern, übertragen, verkaufen oder teilen <strong>keinerlei</strong> personenbezogene Daten, Nutzerkonten, Gerätekennungen, Werbe-IDs, Standortdaten oder Nutzungsanalysen. Die Apps sind <strong>100 % werbefrei</strong> und enthalten keine Tracking-SDKs.</p>
+      <h3>1. No Personal Data Collected or Shared</h3>
+      <p>All ChronoPlay Wear OS games are designed with strict privacy by default. We do <strong>not</strong> collect, store, sell, or share any personal data, user accounts, device identifiers, advertising IDs, location data, analytics, or crash telemetry.</p>
 
-    <h3>2. Ausschließlich lokale Speicherung</h3>
-    <p>Spielfortschritte (Level/Welten, Sterne, Highscores, lokale Bestenlisten, Trophäen, Tages-Serien, Skins/Themes und Einstellungen) werden ausschließlich lokal auf deiner Smartwatch in den privaten Android-<code>SharedPreferences</code> gespeichert.</p>
+      <h3>2. Local On-Device Storage Only</h3>
+      <p>Your game progress (completed levels/worlds, star ratings, high scores, local leaderboards, trophies, daily streaks, unlocked cosmetics, and audio/haptics/battery-saver/control preferences) is stored exclusively on your smartwatch using Android's private <code>SharedPreferences</code>. If Android Auto Backup is enabled on your device, Android may back up these local settings to your personal Google account according to your system settings.</p>
 
-    <h3>3. Optionale Einmal-In-App-Käufe (Google Play Billing)</h3>
-    <p>Alle Spiele sind kostenlos spielbar und bieten einen einzelnen optionalen Einmalkauf (PRO-Upgrade, kein Abo, keine Werbung) über <strong>Google Play Billing</strong>. Zahlungsdaten verarbeitet ausschließlich Google LLC gemäß der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google-Datenschutzerklärung</a>. Wir erhalten keinen Zugriff auf Zahlungsdaten.</p>
+      <h3>3. Optional One-Time In-App Purchases (Google Play Billing)</h3>
+      <p>Every ChronoPlay game is free to download and play and offers a single optional one-time PRO upgrade (no subscriptions, no loot boxes, no ads) processed exclusively by Google LLC via <strong>Google Play Billing</strong>. We never receive or store payment credentials — only your local entitlement status is verified and cached on-device so PRO works offline. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
 
-    <h3>4. Verwendete Berechtigungen</h3>
-    <ul>
-      <li><strong>VIBRATE:</strong> Ausschließlich für haptisches Feedback im Spiel (jederzeit deaktivierbar).</li>
-      <li><strong>WAKE_LOCK:</strong> Hält das Display nur während aktiver Spielrunden wach und wird beim Pausieren sofort freigegeben.</li>
-      <li><strong>Bewegungs-/Lagesensor (TimeBall &amp; ChronoPlay Arcade):</strong> Ausschließlich Echtzeit-Steuerung der Kugel, niemals gespeichert oder gesendet.</li>
-      <li><strong>INTERNET (optionaler Nur-Lese-Katalog):</strong> Ausschließlich anonymer, rein lesender HTTPS-Abruf der statischen Datei <code>https://chronoplay-games.github.io/catalog.json</code> für das Menü „Mehr Spiele“. Es werden keinerlei personen- oder gerätebezogene Daten übertragen; alle Spiele sind zu 100 % offline spielbar.</li>
-    </ul>
+      <h3>4. Permissions Explained</h3>
+      <ul>
+        <li><strong>VIBRATE:</strong> Used strictly for tactile haptic feedback during gameplay, flipper/bumper impacts, and crown interaction. Can be disabled in settings.</li>
+        <li><strong>WAKE_LOCK:</strong> Used strictly while actively playing to prevent your watch display from dimming mid-game, and immediately released on pause or exit.</li>
+        <li><strong>Motion / Gravity Sensor (TimeBall &amp; ChronoPlay Arcade):</strong> Read purely in real time to steer the marble when tilt controls are enabled. Sensor readings are never logged or transmitted.</li>
+        <li><strong>INTERNET (Optional Read-Only Catalog):</strong> Used solely to perform an anonymous, read-only HTTPS GET request to <code>https://chronoplay-games.github.io/catalog.json</code> to display our "More Games" list. Zero personal or device identifiers are transmitted, and all games work 100% offline.</li>
+      </ul>
 
-    <h3>5. Kontakt &amp; Auskunft</h3>
-    <div class="contact-box">
-      <strong>Support &amp; Datenschutz-Anfragen:</strong><br />
-      ChronoPlay Games — <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a>
-    </div>
+      <h3>5. Children's Privacy &amp; Contact</h3>
+      <p>Because ChronoPlay collects zero personal information and shows zero advertisements, all 6 apps are safe for players of all ages.</p>
+      <div class="contact-box">
+        <strong>Support, Refunds &amp; Privacy Inquiries:</strong><br />
+        ChronoPlay Games — <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a>
+      </div>
+    </section>
 
-    <p style="margin-top: 2rem; font-size: 0.85rem;"><a href="index.html">← Back to ChronoPlay Home</a></p>
+    <section id="policy-de" class="lang-section" lang="de">
+      <div class="badge">Keine Daten • Keine Werbung • Kein Tracking • 100 % Offline</div>
+      <h1>ChronoPlay — Datenschutzerklärung</h1>
+      <p><strong>Gültig für alle 6 ChronoPlay Wear-OS-Apps:</strong><br />
+        <code>com.chronoplay.arcslice</code> (ArcSlice) ·
+        <code>com.chronoplay.gemring</code> (GemRing) ·
+        <code>com.chronoplay.orbitbreak</code> (OrbitBreak) ·
+        <code>com.chronoplay.timeball</code> (TimeBall) ·
+        <code>com.chronoplay.pinpulse</code> (PinPulse) ·
+        <code>com.chronoplay.arcade</code> (ChronoPlay Arcade 5-in-1)<br />
+        <strong>Verantwortlicher Entwickler:</strong> ChronoPlay Games<br />
+        <strong>Kontakt &amp; Support:</strong> <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a><br />
+        <strong>Stand:</strong> Dezember 2026
+      </p>
+
+      <h3>1. Keine Erhebung oder Weitergabe personenbezogener Daten</h3>
+      <p>Alle ChronoPlay-Spiele erheben, speichern, übertragen, verkaufen oder teilen <strong>keinerlei</strong> personenbezogene Daten, Nutzerkonten, Gerätekennungen, Werbe-IDs, Standortdaten oder Nutzungsanalysen. Die Apps sind <strong>100 % werbefrei</strong> und enthalten keine Tracking-SDKs.</p>
+
+      <h3>2. Ausschließlich lokale Speicherung</h3>
+      <p>Spielfortschritte (Level/Welten, Sterne, Highscores, lokale Bestenlisten, Trophäen, Tages-Serien, Skins/Themes und Einstellungen) werden ausschließlich lokal auf deiner Smartwatch in den privaten Android-<code>SharedPreferences</code> gespeichert.</p>
+
+      <h3>3. Optionale Einmal-In-App-Käufe (Google Play Billing)</h3>
+      <p>Alle Spiele sind kostenlos spielbar und bieten einen einzelnen optionalen Einmalkauf (PRO-Upgrade, kein Abo, keine Werbung) über <strong>Google Play Billing</strong>. Zahlungsdaten verarbeitet ausschließlich Google LLC gemäß der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google-Datenschutzerklärung</a>. Wir erhalten keinen Zugriff auf Zahlungsdaten.</p>
+
+      <h3>4. Verwendete Berechtigungen</h3>
+      <ul>
+        <li><strong>VIBRATE:</strong> Ausschließlich für haptisches Feedback im Spiel (jederzeit deaktivierbar).</li>
+        <li><strong>WAKE_LOCK:</strong> Hält das Display nur während aktiver Spielrunden wach und wird beim Pausieren sofort freigegeben.</li>
+        <li><strong>Bewegungs-/Lagesensor (TimeBall &amp; ChronoPlay Arcade):</strong> Ausschließlich Echtzeit-Steuerung der Kugel, niemals gespeichert oder gesendet.</li>
+        <li><strong>INTERNET (optionaler Nur-Lese-Katalog):</strong> Ausschließlich anonymer, rein lesender HTTPS-Abruf der statischen Datei <code>https://chronoplay-games.github.io/catalog.json</code> für das Menü „Mehr Spiele“. Es werden keinerlei personen- oder gerätebezogene Daten übertragen; alle Spiele sind zu 100 % offline spielbar.</li>
+      </ul>
+
+      <h3>5. Jugendschutz, Kontakt &amp; Auskunft</h3>
+      <p>Da ChronoPlay keinerlei personenbezogene Daten erhebt und keine Werbung anzeigt, sind alle 6 Apps für Spieler jeden Alters geeignet.</p>
+      <div class="contact-box">
+        <strong>Support, Erstattungen &amp; Datenschutz-Anfragen:</strong><br />
+        ChronoPlay Games — <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a>
+      </div>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      function detectInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get("lang") || "").toLowerCase();
+        if (urlLang === "de" || urlLang === "en") return urlLang;
+        try {
+          var saved = localStorage.getItem("chronoplay_lang");
+          if (saved === "de" || saved === "en") return saved;
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < langs.length; i++) {
+          if (String(langs[i]).toLowerCase().indexOf("de") === 0) return "de";
+        }
+        return "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        document.documentElement.lang = lang;
+        document.title = lang === "de"
+          ? "ChronoPlay — Datenschutzerklärung"
+          : "ChronoPlay — Privacy Policy";
+        document.getElementById("policy-en").hidden = (lang !== "en");
+        document.getElementById("policy-de").hidden = (lang !== "de");
+        var home = document.getElementById("home-link");
+        if (home) {
+          home.textContent = lang === "de" ? "← Zurück zu ChronoPlay" : "← Back to ChronoPlay";
+          home.setAttribute("href", "index.html?lang=" + lang);
+        }
+        document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === lang ? "true" : "false");
+        });
+        try { localStorage.setItem("chronoplay_lang", lang); } catch (e) {}
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          window.history.replaceState({}, "", url.toString());
+        }
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang-btn"), true);
+        });
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
 </body>
 </html>

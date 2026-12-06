@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChronoPlay — Wear OS Arcade Studio (5 Standalone Games &amp; 5-in-1 Collection)</title>
   <meta name="description" content="Tactile, 100% offline, ad-free Wear OS smartwatch games: ArcSlice, GemRing, OrbitBreak, TimeBall, PinPulse &amp; ChronoPlay Arcade 5-in-1 Collection." />
+  <link rel="alternate" hreflang="en" href="https://chronoplay-games.github.io/?lang=en" />
+  <link rel="alternate" hreflang="de" href="https://chronoplay-games.github.io/?lang=de" />
+  <link rel="alternate" hreflang="x-default" href="https://chronoplay-games.github.io/" />
   <style>
     :root {
       --bg: #050814;
@@ -28,7 +31,22 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; justify-content: flex-end; align-items: center; margin-bottom: 14px;
+    }
+    .lang-switch {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(13, 22, 41, 0.9); border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.05em; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--cyan); color: #050814;
+    }
     header { text-align: center; margin-bottom: 40px; }
     .pill {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
@@ -74,12 +92,8 @@
       background: rgba(148, 163, 184, 0.14); color: #cbd5e1;
     }
     .tag { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--cyan); }
-    .shot-row {
-      display: flex; justify-content: center; padding: 6px 0 2px;
-    }
-    .card .watch-bezel {
-      width: 148px; height: 148px; border-color: rgba(34, 211, 238, 0.35);
-    }
+    .shot-row { display: flex; justify-content: center; padding: 6px 0 2px; }
+    .card .watch-bezel { width: 148px; height: 148px; border-color: rgba(34, 211, 238, 0.35); }
     .desc { color: var(--muted); font-size: 0.91rem; margin: 0; flex: 1; }
     .price { font-weight: 700; font-size: 0.88rem; color: var(--emerald); }
     .btn {
@@ -89,16 +103,6 @@
     }
     .btn-gold { background: var(--gold); color: #050814; }
     .btn-emerald { background: var(--emerald); color: #050814; }
-    .support-card {
-      margin-top: 38px;
-      background: rgba(13, 22, 41, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .support-card h3 { margin: 0 0 4px; color: var(--text); font-size: 1.05rem; }
-    .support-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
     .feedback-card {
       margin-top: 34px;
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(192, 132, 252, 0.12));
@@ -109,6 +113,16 @@
     }
     .feedback-card h3 { margin: 0 0 4px; color: var(--text); font-size: 1.15rem; }
     .feedback-card p { margin: 0; color: #cbd5e1; font-size: 0.92rem; max-width: 640px; }
+    .support-card {
+      margin-top: 22px;
+      background: rgba(13, 22, 41, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .support-card h3 { margin: 0 0 4px; color: var(--text); font-size: 1.05rem; }
+    .support-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
     footer {
       margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -122,29 +136,36 @@
 </head>
 <body>
   <div class="wrap">
+    <nav class="topbar" aria-label="Language switcher">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      </div>
+    </nav>
+
     <header>
-      <span class="pill">WEAR OS • 5 GAMES • 100% OFFLINE • ZERO ADS</span>
+      <span class="pill" data-i18n="hero_pill">WEAR OS • 5 GAMES • 100% OFFLINE • ZERO ADS</span>
       <h1>CHRONOPLAY</h1>
-      <p class="sub">
+      <p class="sub" data-i18n="hero_sub">
         Precision-crafted standalone arcade, puzzle, dual-reality marble &amp; pinball games built from the ground up for round Wear OS smartwatches — with digital crown, lock-on touch, tilt controls &amp; atmospheric trance/deep-chill music.
       </p>
       <div class="studio-pills">
-        <span>⌚ Built for Round Wear OS 3–6</span>
-        <span>🎵 Deep Chill, Ambient, Arcade &amp; Synthwave Music</span>
-        <span>✨ 12 Shared Animated Worlds</span>
-        <span>🔒 Zero Tracking • Zero Ads</span>
+        <span data-i18n="pill_watch">⌚ Built for Round Wear OS 3–6</span>
+        <span data-i18n="pill_music">🎵 Deep Chill, Ambient, Arcade &amp; Synthwave Music</span>
+        <span data-i18n="pill_worlds">✨ 12 Shared Animated Worlds</span>
+        <span data-i18n="pill_privacy">🔒 Zero Tracking • Zero Ads</span>
       </div>
     </header>
 
     <section id="arcade" class="bundle">
       <img class="bundle-icon" src="assets/icon-arcade.png" alt="ChronoPlay Arcade 5-in-1 Icon" />
       <div>
-        <span class="pill">5-IN-1 COLLECTION • SAVE 33% (€4.96 OFF) • v2.3.0</span>
+        <span class="pill" data-i18n="bundle_pill">5-IN-1 COLLECTION • SAVE 33% • v2.3.0</span>
         <h2 style="margin: 10px 0 6px; color: var(--gold);">ChronoPlay Arcade</h2>
-        <p style="margin: 0 0 14px; color: #cbd5e1;">
-          All 5 Wear OS games — <strong>ArcSlice, GemRing, OrbitBreak, TimeBall &amp; PinPulse</strong> — in one sleek watch launcher with shared audio preferences. Play generous free modes across all five games, or unlock <strong>162+ handcrafted levels, 10 pinball labyrinth worlds (70 rooms), 24+ bosses, 5 daily challenges &amp; all chromatic skins/themes</strong> with one discounted <strong>€9.99 / $9.99</strong> purchase (instead of €14.95 separately)!
+        <p style="margin: 0 0 14px; color: #cbd5e1;" data-i18n-html="bundle_desc">
+          All 5 Wear OS games — <strong>ArcSlice, GemRing, OrbitBreak, TimeBall &amp; PinPulse</strong> — in one sleek watch launcher with shared audio preferences. Play generous free modes across all five games, or unlock <strong>162+ handcrafted levels, 10 pinball labyrinth worlds (70 rooms), 24+ bosses, 5 daily challenges &amp; all chromatic skins/themes</strong> with one discounted <strong>$9.99 / €9.99</strong> purchase (instead of $14.95 separately)!
         </p>
-        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade">Get ChronoPlay Arcade 5-in-1 on Google Play →</a>
+        <a class="btn btn-gold" data-i18n="bundle_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade">Get ChronoPlay Arcade 5-in-1 on Google Play →</a>
       </div>
       <div class="watch-bezel">
         <img src="assets/shot-arcade.png" alt="ChronoPlay Arcade 5-in-1 Wear OS Screenshot" loading="lazy" />
@@ -156,109 +177,249 @@
         <div class="card-top">
           <img class="app-icon" src="assets/icon-arcslice.png" alt="ArcSlice Icon" />
           <div>
-            <div class="tag" style="color: var(--cyan);">PRECISION ARCADE</div>
+            <div class="tag" style="color: var(--cyan);" data-i18n="arcslice_tag">PRECISION ARCADE</div>
             <h3>ArcSlice <span class="ver">v2.1.2</span></h3>
           </div>
         </div>
         <div class="shot-row">
           <div class="watch-bezel"><img src="assets/shot-arcslice.png" alt="ArcSlice Wear OS Screenshot" loading="lazy" /></div>
         </div>
-        <p class="desc">Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless &amp; Levels 1–10. PRO adds 30 Levels, 4 Bosses, Daily Dial &amp; 20+ Chromatic Cosmetics.</p>
-        <div class="price">Free • €2.99 PRO (One-Time)</div>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcslice">Google Play →</a>
+        <p class="desc" data-i18n-html="arcslice_desc">Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless &amp; Levels 1–10. PRO adds 30 Levels, 4 Bosses, Daily Dial &amp; 20+ Chromatic Cosmetics.</p>
+        <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcslice">Google Play →</a>
       </article>
 
       <article id="gemring" class="card">
         <div class="card-top">
           <img class="app-icon" src="assets/icon-gemring.png" alt="GemRing Icon" />
           <div>
-            <div class="tag" style="color: var(--violet);">TWIST PUZZLE</div>
+            <div class="tag" style="color: var(--violet);" data-i18n="gemring_tag">TWIST PUZZLE</div>
             <h3>GemRing <span class="ver">v2.1.3</span></h3>
           </div>
         </div>
         <div class="shot-row">
           <div class="watch-bezel" style="border-color: rgba(192, 132, 252, 0.45);"><img src="assets/shot-gemring.png" alt="GemRing Wear OS Screenshot" loading="lazy" /></div>
         </div>
-        <p class="desc">Twist concentric jewel rings for explosive Auto-Twist 2× Blasts &amp; Golden Chrono combos with <strong>7 high-contrast color palettes</strong> &amp; 5 gem styles. Free 60s Dash, ZEN Endless &amp; Levels 1–10. PRO adds 30 Levels, 5-Color Zen, Grid, Daily &amp; Chromatic Themes.</p>
-        <div class="price">Free • €2.99 PRO (One-Time)</div>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.chronoplay.gemring">Google Play →</a>
+        <p class="desc" data-i18n-html="gemring_desc">Twist concentric jewel rings for explosive Auto-Twist 2× Blasts &amp; Golden Chrono combos with <strong>7 high-contrast color palettes</strong> &amp; 5 gem styles. Free 60s Dash, ZEN Endless &amp; Levels 1–10. PRO adds 30 Levels, 5-Color Zen, Grid, Daily &amp; Chromatic Themes.</p>
+        <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.gemring">Google Play →</a>
       </article>
 
       <article id="orbitbreak" class="card">
         <div class="card-top">
           <img class="app-icon" src="assets/icon-orbitbreak.png" alt="OrbitBreak Icon" />
           <div>
-            <div class="tag" style="color: #00f0ff;">360° ACTION</div>
+            <div class="tag" style="color: #00f0ff;" data-i18n="orbitbreak_tag">360° ACTION</div>
             <h3>OrbitBreak <span class="ver">v2.2.0</span></h3>
           </div>
         </div>
         <div class="shot-row">
           <div class="watch-bezel" style="border-color: rgba(0, 240, 255, 0.45);"><img src="assets/shot-orbitbreak.png" alt="OrbitBreak Wear OS Screenshot" loading="lazy" /></div>
         </div>
-        <p class="desc">360° radial brick breaker with <strong>12 animated arena backdrops</strong>, <strong>8 artistic brick palettes</strong>, rotating crown &amp; lock-on touch. Free Radial-Tetris Endless + Top-5 &amp; Sector I. PRO unlocks 60 Levels, 10 Bosses, Boss Rush, Daily Orbit &amp; 10 Skins.</p>
-        <div class="price">Free • €2.99 PRO (One-Time)</div>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.chronoplay.orbitbreak">Google Play →</a>
+        <p class="desc" data-i18n-html="orbitbreak_desc">360° radial brick breaker with <strong>12 animated arena backdrops</strong>, <strong>8 artistic brick palettes</strong>, rotating crown &amp; lock-on touch. Free Radial-Tetris Endless + Top-5 &amp; Sector I. PRO unlocks 60 Levels, 10 Bosses, Boss Rush, Daily Orbit &amp; 10 Skins.</p>
+        <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.orbitbreak">Google Play →</a>
       </article>
 
       <article id="timeball" class="card">
         <div class="card-top">
           <img class="app-icon" src="assets/icon-timeball.png" alt="TimeBall Icon" />
           <div>
-            <div class="tag" style="color: var(--gold);">DUAL-REALITY MARBLE</div>
+            <div class="tag" style="color: var(--gold);" data-i18n="timeball_tag">DUAL-REALITY MARBLE</div>
             <h3>TimeBall <span class="ver">v2.3.0</span></h3>
           </div>
         </div>
         <div class="shot-row">
           <div class="watch-bezel" style="border-color: rgba(255, 215, 64, 0.45);"><img src="assets/shot-timeball.png" alt="TimeBall Wear OS Screenshot" loading="lazy" /></div>
         </div>
-        <p class="desc">Tilt through <strong>42 time-travel stages</strong> featuring <strong>Day/Night Dual-Reality puzzles</strong> across 10 distinct architectures, a parallax cosmic starfield abyss &amp; Chrono-Crown clock-hand scrubbing. Free 21 Levels, Daily &amp; Unlimited Endless. PRO adds Eras 4–6 &amp; Chromatic Spheres.</p>
-        <div class="price">Free • €2.99 PRO (One-Time)</div>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.chronoplay.timeball">Google Play →</a>
+        <p class="desc" data-i18n-html="timeball_desc">Tilt through <strong>42 time-travel stages</strong> featuring <strong>Day/Night Dual-Reality puzzles</strong> across 10 distinct architectures, a parallax cosmic starfield abyss &amp; Chrono-Crown clock-hand scrubbing. Free 21 Levels, Daily &amp; Unlimited Endless. PRO adds Eras 4–6 &amp; Chromatic Spheres.</p>
+        <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.timeball">Google Play →</a>
       </article>
 
       <article id="pinpulse" class="card" style="border-color: rgba(52, 211, 153, 0.45);">
         <div class="card-top">
           <img class="app-icon" src="assets/icon-pinpulse.png" alt="PinPulse Icon" />
           <div>
-            <div class="tag" style="color: var(--emerald);">WATCH PINBALL</div>
+            <div class="tag" style="color: var(--emerald);" data-i18n="pinpulse_tag">WATCH PINBALL</div>
             <h3>PinPulse <span class="ver">v2.1.4</span></h3>
           </div>
         </div>
         <div class="shot-row">
           <div class="watch-bezel" style="border-color: rgba(52, 211, 153, 0.45);"><img src="assets/shot-pinpulse.png" alt="PinPulse Wear OS Screenshot" loading="lazy" /></div>
         </div>
-        <p class="desc"><strong>10-world 2D labyrinth watch pinball (70 rooms)</strong> with drop targets, slingshots, captive balls, fair wireform rails, 360° Gem Reactors &amp; Boss Arenas. Free 5 Worlds, Daily Challenge &amp; 12 Trophies. PRO unlocks Worlds 6–10, 5-Ball Marathon &amp; 11 Chromatic Skins.</p>
-        <div class="price">Free • €2.99 PRO (One-Time)</div>
-        <a class="btn btn-emerald" href="https://play.google.com/store/apps/details?id=com.chronoplay.pinpulse">Google Play →</a>
+        <p class="desc" data-i18n-html="pinpulse_desc"><strong>10-world 2D labyrinth watch pinball (70 rooms)</strong> with drop targets, slingshots, captive balls, fair wireform rails, 360° Gem Reactors &amp; Boss Arenas. Free 5 Worlds, Daily Challenge &amp; 12 Trophies. PRO unlocks Worlds 6–10, 5-Ball Marathon &amp; 11 Chromatic Skins.</p>
+        <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
+        <a class="btn btn-emerald" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.pinpulse">Google Play →</a>
       </article>
     </section>
 
     <section class="feedback-card" id="feedback">
       <div>
-        <span class="pill" style="border-color: rgba(34, 211, 238, 0.5); color: var(--cyan); background: rgba(34, 211, 238, 0.12); margin-bottom: 8px;">PUBLIC BETA • 30-SECOND FEEDBACK</span>
-        <h3>Help Shape ChronoPlay / Beta-Feedback geben</h3>
-        <p>Testing on Wear OS? Report a bug, suggest a feature, or tell us how controls &amp; difficulty feel on your smartwatch — no login required, takes 30 seconds.</p>
+        <span class="pill" style="border-color: rgba(34, 211, 238, 0.5); color: var(--cyan); background: rgba(34, 211, 238, 0.12); margin-bottom: 8px;" data-i18n="feedback_pill">PUBLIC BETA • 30-SECOND FEEDBACK</span>
+        <h3 data-i18n="feedback_title">Help Shape ChronoPlay</h3>
+        <p data-i18n="feedback_desc">Testing on Wear OS? Report a bug, suggest a feature, or tell us how controls &amp; difficulty feel on your smartwatch — no login required, takes 30 seconds.</p>
       </div>
-      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform" target="_blank" rel="noopener">Open Beta Feedback Form →</a>
+      <a class="btn btn-gold" id="feedback-cta" data-i18n="feedback_cta" href="https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform" target="_blank" rel="noopener">Open Beta Feedback Form →</a>
     </section>
 
     <section class="support-card" id="contact">
       <div>
-        <h3>Developer Support &amp; Contact / Support &amp; Kontakt</h3>
-        <p>Questions, feedback, Wear OS device compatibility or purchase restore help? Reach ChronoPlay Games directly:</p>
+        <h3 data-i18n="support_title">Developer Support &amp; Contact</h3>
+        <p data-i18n="support_desc">Questions, feedback, Wear OS device compatibility or purchase restore help? Reach ChronoPlay Games directly:</p>
       </div>
       <a class="mail" href="mailto:chronoplay.support@gmail.com">✉ chronoplay.support@gmail.com</a>
     </section>
 
     <footer>
-      <div>&copy; 2026 ChronoPlay Games — Independent Wear OS Studio</div>
+      <div data-i18n="footer_copy">&copy; 2026 ChronoPlay Games — Independent Wear OS Studio</div>
       <div>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform" target="_blank" rel="noopener">Beta Feedback</a> &nbsp;·&nbsp;
-        <a href="privacy.html">Privacy Policy / Datenschutzerklärung</a> &nbsp;·&nbsp;
+        <a id="footer-feedback-link" data-i18n="footer_feedback" href="https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform" target="_blank" rel="noopener">Beta Feedback</a> &nbsp;·&nbsp;
+        <a id="privacy-link" data-i18n="footer_privacy" href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
         <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a> &nbsp;·&nbsp;
         <a href="catalog.json">catalog.json</a>
       </div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var FEEDBACK_URLS = {
+        de: "https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform",
+        en: "https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform"
+      };
+
+      var COPY = {
+        en: {
+          page_title: "ChronoPlay — Wear OS Arcade Studio (5 Standalone Games & 5-in-1 Collection)",
+          page_desc: "Tactile, 100% offline, ad-free Wear OS smartwatch games: ArcSlice, GemRing, OrbitBreak, TimeBall, PinPulse & ChronoPlay Arcade 5-in-1 Collection.",
+          hero_pill: "WEAR OS • 5 GAMES • 100% OFFLINE • ZERO ADS",
+          hero_sub: "Precision-crafted standalone arcade, puzzle, dual-reality marble & pinball games built from the ground up for round Wear OS smartwatches — with digital crown, lock-on touch, tilt controls & atmospheric trance/deep-chill music.",
+          pill_watch: "⌚ Built for Round Wear OS 3–6",
+          pill_music: "🎵 Deep Chill, Ambient, Arcade & Synthwave Music",
+          pill_worlds: "✨ 12 Shared Animated Worlds",
+          pill_privacy: "🔒 Zero Tracking • Zero Ads",
+          bundle_pill: "5-IN-1 COLLECTION • SAVE 33% • v2.3.0",
+          bundle_desc: "All 5 Wear OS games — <strong>ArcSlice, GemRing, OrbitBreak, TimeBall &amp; PinPulse</strong> — in one sleek watch launcher with shared audio preferences. Play generous free modes across all five games, or unlock <strong>162+ handcrafted levels, 10 pinball labyrinth worlds (70 rooms), 24+ bosses, 5 daily challenges &amp; all chromatic skins/themes</strong> with one discounted <strong>$9.99</strong> purchase (instead of $14.95 separately)!",
+          bundle_cta: "Get ChronoPlay Arcade 5-in-1 on Google Play →",
+          arcslice_tag: "PRECISION ARCADE",
+          arcslice_desc: "Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless &amp; Levels 1–10. PRO adds 30 Levels, 4 Bosses, Daily Dial &amp; 20+ Chromatic Cosmetics.",
+          gemring_tag: "TWIST PUZZLE",
+          gemring_desc: "Twist concentric jewel rings for explosive Auto-Twist 2× Blasts &amp; Golden Chrono combos with <strong>7 high-contrast color palettes</strong> &amp; 5 gem styles. Free 60s Dash, ZEN Endless &amp; Levels 1–10. PRO adds 30 Levels, 5-Color Zen, Grid, Daily &amp; Chromatic Themes.",
+          orbitbreak_tag: "360° ACTION",
+          orbitbreak_desc: "360° radial brick breaker with <strong>12 animated arena backdrops</strong>, <strong>8 artistic brick palettes</strong>, rotating crown &amp; lock-on touch. Free Radial-Tetris Endless + Top-5 &amp; Sector I. PRO unlocks 60 Levels, 10 Bosses, Boss Rush, Daily Orbit &amp; 10 Skins.",
+          timeball_tag: "DUAL-REALITY MARBLE",
+          timeball_desc: "Tilt through <strong>42 time-travel stages</strong> featuring <strong>Day/Night Dual-Reality puzzles</strong> across 10 distinct architectures, a parallax cosmic starfield abyss &amp; Chrono-Crown clock-hand scrubbing. Free 21 Levels, Daily &amp; Unlimited Endless. PRO adds Eras 4–6 &amp; Chromatic Spheres.",
+          pinpulse_tag: "WATCH PINBALL",
+          pinpulse_desc: "<strong>10-world 2D labyrinth watch pinball (70 rooms)</strong> with drop targets, slingshots, captive balls, fair wireform rails, 360° Gem Reactors &amp; Boss Arenas. Free 5 Worlds, Daily Challenge &amp; 12 Trophies. PRO unlocks Worlds 6–10, 5-Ball Marathon &amp; 11 Chromatic Skins.",
+          price_pro: "Free • $2.99 PRO (One-Time)",
+          play_cta: "Google Play →",
+          feedback_pill: "PUBLIC BETA • 30-SECOND FEEDBACK",
+          feedback_title: "Help Shape ChronoPlay",
+          feedback_desc: "Testing on Wear OS? Report a bug, suggest a feature, or tell us how controls & difficulty feel on your smartwatch — no login required, takes 30 seconds.",
+          feedback_cta: "Open Beta Feedback Form →",
+          support_title: "Developer Support & Contact",
+          support_desc: "Questions, feedback, Wear OS device compatibility or purchase restore help? Reach ChronoPlay Games directly:",
+          footer_copy: "© 2026 ChronoPlay Games — Independent Wear OS Studio",
+          footer_feedback: "Beta Feedback",
+          footer_privacy: "Privacy Policy"
+        },
+        de: {
+          page_title: "ChronoPlay — Wear OS Arcade Studio (5 Einzelspiele & 5-in-1-Paket)",
+          page_desc: "Taktile, 100 % offline spielbare und werbefreie Wear-OS-Smartwatch-Spiele: ArcSlice, GemRing, OrbitBreak, TimeBall, PinPulse & ChronoPlay Arcade 5-in-1.",
+          hero_pill: "WEAR OS • 5 SPIELE • 100 % OFFLINE • ZERO WERBUNG",
+          hero_sub: "Präzise entwickelte Arcade-, Puzzle-, Tag/Nacht-Kugel- und Flipperspiele speziell für runde Wear-OS-Smartwatches — mit digitaler Krone, Lock-on-Touch, Neigungssteuerung & atmosphärischer Trance-/Deep-Chill-Musik.",
+          pill_watch: "⌚ Für runde Wear-OS-Uhren (3–6)",
+          pill_music: "🎵 Deep-Chill-, Ambient-, Arcade- & Synthwave-Musik",
+          pill_worlds: "✨ 12 gemeinsame animierte Welten",
+          pill_privacy: "🔒 Kein Tracking • Keine Werbung",
+          bundle_pill: "5-IN-1-PAKET • 33 % SPAREN • v2.3.0",
+          bundle_desc: "Alle 5 Wear-OS-Spiele — <strong>ArcSlice, GemRing, OrbitBreak, TimeBall &amp; PinPulse</strong> — in einem übersichtlichen Watch-Launcher mit gemeinsamen Audio-Einstellungen. Spiele alle 5 kostenlosen Modi oder schalte <strong>162+ handgefertigte Level, 10 Flipper-Labyrinth-Welten (70 Räume), 24+ Bosse, 5 tägliche Herausforderungen &amp; alle Chromatic-Skins/Themes</strong> mit einem rabattierten Einmalkauf für <strong>9,99 €</strong> frei (statt 14,95 € einzeln)!",
+          bundle_cta: "ChronoPlay Arcade 5-in-1 bei Google Play →",
+          arcslice_tag: "PRÄZISIONS-ARCADE",
+          arcslice_desc: "Schneide das Zifferblatt per drehbarer Krone frei und fange 5 Orb-Archetypen in <strong>12 animierten prozeduralen Welten</strong>. Gratis: Blitz 60s, Zen-Flow Endless &amp; Level 1–10. PRO bietet 30 Level, 4 Bosse, Daily Dial &amp; 20+ Chromatic-Skins.",
+          gemring_tag: "DREH-PUZZLE",
+          gemring_desc: "Drehe konzentrische Edelstein-Ringe für explosive Auto-Twist-2×-Blasts &amp; Goldene Chrono-Kombos mit <strong>7 hochkontrastigen Farbpaletten</strong> &amp; 5 Edelstein-Stilen. Gratis: 60s-Dash, ZEN Endless &amp; Level 1–10. PRO ergänzt 30 Level, 5-Farben-Zen, Raster, Daily &amp; Chromatic-Themes.",
+          orbitbreak_tag: "360°-ACTION",
+          orbitbreak_desc: "360°-Radial-Brick-Breaker mit <strong>12 animierten Arena-Hintergründen</strong>, <strong>8 künstlerischen Block-Paletten</strong>, Krone &amp; Lock-on-Touch. Gratis: Radial-Tetris Endless + Top-5 &amp; Sektor I. PRO schaltet 60 Level, 10 Bosse, Boss-Rush, Daily Orbit &amp; 10 Skins frei.",
+          timeball_tag: "TAG/NACHT-KUGELSPIEL",
+          timeball_desc: "Neige deine Uhr durch <strong>42 Zeitreise-Level</strong> mit <strong>Tag/Nacht-Dual-Realität-Rätseln</strong> auf 10 eigenständigen Architekturen, Parallax-Sternenhimmel-Abgrund &amp; Chrono-Krone. Gratis: 21 Level, Daily &amp; Endlos. PRO ergänzt Epochen 4–6 &amp; Chromatic-Kugeln.",
+          pinpulse_tag: "WATCH-FLIPPER",
+          pinpulse_desc: "<strong>10-Welten-2D-Labyrinth-Flipper (70 Räume)</strong> mit Drop-Targets, Slingshots, Captive-Balls, fairen Wireform-Bahnen, 360°-Edelstein-Reaktoren &amp; Boss-Arenen. Gratis: 5 Welten, Daily Challenge &amp; 12 Trophäen. PRO schaltet Welten 6–10, 5-Ball-Marathon &amp; 11 Chromatic-Skins frei.",
+          price_pro: "Gratis • 2,99 € PRO (Einmalkauf)",
+          play_cta: "Bei Google Play →",
+          feedback_pill: "PUBLIC BETA • 30-SEKUNDEN-FEEDBACK",
+          feedback_title: "Hilf mit, ChronoPlay perfekt zu machen",
+          feedback_desc: "Du testest auf Wear OS? Melde einen Bug, schlag ein Feature vor oder sag uns, wie sich Steuerung & Schwierigkeit auf deiner Uhr anfühlen — ohne Login, in 30 Sekunden erledigt.",
+          feedback_cta: "Beta-Feedback-Bogen öffnen →",
+          support_title: "Entwickler-Support & Kontakt",
+          support_desc: "Fragen, Feedback, Wear-OS-Kompatibilität oder Hilfe beim Wiederherstellen von Käufen? Schreib ChronoPlay Games direkt:",
+          footer_copy: "© 2026 ChronoPlay Games — Unabhängiges Wear-OS-Studio",
+          footer_feedback: "Beta-Feedback",
+          footer_privacy: "Datenschutzerklärung"
+        }
+      };
+
+      function detectInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get("lang") || "").toLowerCase();
+        if (urlLang === "de" || urlLang === "en") return urlLang;
+        try {
+          var saved = localStorage.getItem("chronoplay_lang");
+          if (saved === "de" || saved === "en") return saved;
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < langs.length; i++) {
+          if (String(langs[i]).toLowerCase().indexOf("de") === 0) return "de";
+        }
+        return "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        var dict = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+        document.title = dict.page_title;
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", dict.page_desc);
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-html");
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+
+        var fbUrl = FEEDBACK_URLS[lang] || FEEDBACK_URLS.en;
+        var fbCta = document.getElementById("feedback-cta");
+        var fbFooter = document.getElementById("footer-feedback-link");
+        if (fbCta) fbCta.setAttribute("href", fbUrl);
+        if (fbFooter) fbFooter.setAttribute("href", fbUrl);
+
+        var priv = document.getElementById("privacy-link");
+        if (priv) priv.setAttribute("href", "privacy.html?lang=" + lang);
+
+        document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === lang ? "true" : "false");
+        });
+
+        try { localStorage.setItem("chronoplay_lang", lang); } catch (e) {}
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          window.history.replaceState({}, "", url.toString());
+        }
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang-btn"), true);
+        });
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
 </body>
 </html>
