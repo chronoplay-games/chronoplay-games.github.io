@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChronoPlay — Wear OS Arcade Studio (5 Standalone Games &amp; 5-in-1 Collection)</title>
   <meta name="description" content="Tactile, 100% offline, ad-free Wear OS smartwatch games: ArcSlice, GemRing, OrbitBreak, TimeBall, PinPulse &amp; ChronoPlay Arcade 5-in-1 Collection." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chronoplay-games.github.io/" />
+  <meta property="og:title" content="ChronoPlay — 5 Offline, Ad-Free Wear OS Games (Free Beta + PRO Codes)" />
+  <meta property="og:description" content="Real smartwatch gameplay: PinPulse, OrbitBreak, ArcSlice, GemRing &amp; TimeBall. Join the Wear OS Beta in 20 seconds!" />
+  <meta property="og:image" content="https://chronoplay-games.github.io/assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://chronoplay-games.github.io/assets/og-preview.jpg" />
   <link rel="alternate" hreflang="en" href="https://chronoplay-games.github.io/?lang=en" />
   <link rel="alternate" hreflang="de" href="https://chronoplay-games.github.io/?lang=de" />
   <link rel="alternate" hreflang="x-default" href="https://chronoplay-games.github.io/" />
@@ -117,9 +126,21 @@
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
     }
     .beta-card h2 { margin: 10px 0 6px; font-size: 1.38rem; color: var(--text); }
+    .beta-layout {
+      display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; margin-top: 16px;
+    }
+    .trailer-box {
+      border-radius: 18px; overflow: hidden;
+      border: 1.5px solid rgba(255, 215, 64, 0.55);
+      background: #050810;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+    .trailer-box video {
+      width: 100%; aspect-ratio: 4 / 5; display: block; object-fit: cover; background: #050810;
+    }
     .beta-steps {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px; margin-top: 16px;
+      display: grid; grid-template-columns: 1fr;
+      gap: 12px;
     }
     .beta-step {
       background: rgba(5, 8, 20, 0.58);
@@ -165,6 +186,8 @@
     footer a, .support-card a.mail { color: var(--cyan); text-decoration: none; font-weight: 600; }
     @media (max-width: 780px) {
       .bundle { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .beta-layout { grid-template-columns: 1fr; }
+      .trailer-box { max-width: 340px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -195,7 +218,13 @@
       <span class="pill" style="border-color: rgba(52, 211, 153, 0.55); color: var(--emerald); background: rgba(52, 211, 153, 0.12);" data-i18n="beta_pill">CLOSED BETA • 20-SECOND SETUP</span>
       <h2 data-i18n="beta_title">Join the Free Wear OS Beta</h2>
       <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;" data-i18n="beta_sub">Google Play requires a 14-day closed test before public launch. Join once to unlock beta access to ChronoPlay Arcade and all 5 standalone apps:</p>
-      <div class="beta-steps">
+      <div class="beta-layout">
+        <div class="trailer-box">
+          <video autoplay muted loop playsinline controls preload="metadata" poster="assets/trailer-poster.jpg">
+            <source src="assets/trailer-web.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="beta-steps">
         <div class="beta-step">
           <div class="beta-step-num" data-i18n="beta_s1_num">STEP 1 · JOIN GROUP (ONCE)</div>
           <p data-i18n="beta_s1_desc">Join our Google Tester Group — use the same Google account that is signed into Play Store on your phone/watch.</p>
@@ -217,6 +246,7 @@
           <div class="beta-step-num" data-i18n="beta_s3_num">STEP 3 · INSTALL &amp; FREE PRO CODE</div>
           <p data-i18n-html="beta_s3_desc"><strong>Watch-only app:</strong> On your phone tap <em>"Install on more devices"</em> → pick your watch (or search <em>ChronoPlay Arcade</em> on your watch).<br /><strong>First 50 testers per app get a free PRO code!</strong> After joining, email us which app(s) you're testing, then redeem in Play Store on your phone → tap <em>"Restore"</em> on your watch.</p>
           <a class="btn" id="beta-pro-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Beta%20%E2%80%94%20Free%20PRO%20Code%20Request&amp;body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%20and%20installed%3A%20%5BChronoPlay%20Arcade%20%2F%20Standalone%20apps%5D.%0AWatch%20model%3A%20%0A%0APlease%20send%20me%20a%20free%20PRO%20code!">Claim Free PRO Code via Email →</a>
+        </div>
         </div>
       </div>
       <p class="beta-tip" data-i18n="beta_tip">Tip: Please keep the app installed for 14 days so Google counts your test toward the public Wear OS release. Thank you!</p>
