@@ -103,6 +103,40 @@
     }
     .btn-gold { background: var(--gold); color: #050814; }
     .btn-emerald { background: var(--emerald); color: #050814; }
+    .btn-ghost {
+      background: rgba(34, 211, 238, 0.1); color: #e2e8f0;
+      border: 1px solid rgba(34, 211, 238, 0.35); padding: 7px 13px; font-size: 0.82rem;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: #ffffff; }
+    .beta-card {
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.13), rgba(34, 211, 238, 0.10) 55%, rgba(255, 215, 64, 0.08));
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+    }
+    .beta-card h2 { margin: 10px 0 6px; font-size: 1.38rem; color: var(--text); }
+    .beta-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px; margin-top: 16px;
+    }
+    .beta-step {
+      background: rgba(5, 8, 20, 0.58);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .beta-step-num {
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; color: var(--emerald);
+    }
+    .beta-step p { margin: 0; color: #cbd5e1; font-size: 0.88rem; }
+    .beta-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .beta-tip {
+      margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.18);
+      color: var(--muted); font-size: 0.85rem;
+    }
     .feedback-card {
       margin-top: 34px;
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(192, 132, 252, 0.12));
@@ -157,6 +191,37 @@
       </div>
     </header>
 
+    <section id="beta" class="beta-card">
+      <span class="pill" style="border-color: rgba(52, 211, 153, 0.55); color: var(--emerald); background: rgba(52, 211, 153, 0.12);" data-i18n="beta_pill">CLOSED BETA • 20-SECOND SETUP</span>
+      <h2 data-i18n="beta_title">Join the Free Wear OS Beta</h2>
+      <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;" data-i18n="beta_sub">Google Play requires a 14-day closed test before public launch. Join once to unlock beta access to ChronoPlay Arcade and all 5 standalone apps:</p>
+      <div class="beta-steps">
+        <div class="beta-step">
+          <div class="beta-step-num" data-i18n="beta_s1_num">STEP 1 · JOIN GROUP (ONCE)</div>
+          <p data-i18n="beta_s1_desc">Join our Google Tester Group — use the same Google account that is signed into Play Store on your phone/watch.</p>
+          <a class="btn btn-emerald" data-i18n="beta_s1_cta" href="https://groups.google.com/g/chronoplay-testers" target="_blank" rel="noopener">1. Join Google Group →</a>
+        </div>
+        <div class="beta-step">
+          <div class="beta-step-num" data-i18n="beta_s2_num">STEP 2 · OPT IN &amp; INSTALL</div>
+          <p data-i18n="beta_s2_desc">Tap "Become a tester" for the 5-in-1 Arcade app (or any standalone game below), then install onto your watch:</p>
+          <div class="beta-links">
+            <a class="btn btn-gold" data-i18n="beta_s2_arcade" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">2. ChronoPlay Arcade (5-in-1) →</a>
+            <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.chronoplay.pinpulse" target="_blank" rel="noopener">PinPulse</a>
+            <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.chronoplay.orbitbreak" target="_blank" rel="noopener">OrbitBreak</a>
+            <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.chronoplay.arcslice" target="_blank" rel="noopener">ArcSlice</a>
+            <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.chronoplay.gemring" target="_blank" rel="noopener">GemRing</a>
+            <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.chronoplay.timeball" target="_blank" rel="noopener">TimeBall</a>
+          </div>
+        </div>
+        <div class="beta-step">
+          <div class="beta-step-num" data-i18n="beta_s3_num">STEP 3 · INSTALL &amp; FREE PRO CODE</div>
+          <p data-i18n-html="beta_s3_desc"><strong>Watch-only app:</strong> On your phone tap <em>"Install on more devices"</em> → pick your watch (or search <em>ChronoPlay Arcade</em> on your watch).<br /><strong>First 50 testers per app get a free PRO code!</strong> After joining, email us which app(s) you're testing, then redeem in Play Store on your phone → tap <em>"Restore"</em> on your watch.</p>
+          <a class="btn" id="beta-pro-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Beta%20%E2%80%94%20Free%20PRO%20Code%20Request&amp;body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%20and%20installed%3A%20%5BChronoPlay%20Arcade%20%2F%20Standalone%20apps%5D.%0AWatch%20model%3A%20%0A%0APlease%20send%20me%20a%20free%20PRO%20code!">Claim Free PRO Code via Email →</a>
+        </div>
+      </div>
+      <p class="beta-tip" data-i18n="beta_tip">Tip: Please keep the app installed for 14 days so Google counts your test toward the public Wear OS release. Thank you!</p>
+    </section>
+
     <section id="arcade" class="bundle">
       <img class="bundle-icon" src="assets/icon-arcade.png" alt="ChronoPlay Arcade 5-in-1 Icon" />
       <div>
@@ -165,7 +230,7 @@
         <p style="margin: 0 0 14px; color: #cbd5e1;" data-i18n-html="bundle_desc">
           All 5 Wear OS games — <strong>ArcSlice, GemRing, OrbitBreak, TimeBall &amp; PinPulse</strong> — in one sleek watch launcher with shared audio preferences. Play generous free modes across all five games, or unlock <strong>162+ handcrafted levels, 12 pinball labyrinth worlds (95 rooms), 26+ bosses, 5 daily challenges &amp; all chromatic skins/themes</strong> with one discounted <strong>$9.99 / €9.99</strong> purchase (instead of $14.95 separately)!
         </p>
-        <a class="btn btn-gold" data-i18n="bundle_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade">Get ChronoPlay Arcade 5-in-1 on Google Play →</a>
+        <a class="btn btn-gold" data-i18n="bundle_cta" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">Join ChronoPlay Arcade 5-in-1 Beta →</a>
       </div>
       <div class="watch-bezel">
         <img src="assets/shot-arcade.png" alt="ChronoPlay Arcade 5-in-1 Wear OS Screenshot" loading="lazy" />
@@ -186,7 +251,7 @@
         </div>
         <p class="desc" data-i18n-html="arcslice_desc">Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless &amp; Levels 1–10. PRO adds 30 Levels, 4 Bosses, Daily Dial &amp; 20+ Chromatic Cosmetics.</p>
         <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
-        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcslice">Google Play →</a>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/apps/testing/com.chronoplay.arcslice" target="_blank" rel="noopener">Join Beta on Google Play →</a>
       </article>
 
       <article id="gemring" class="card">
@@ -202,7 +267,7 @@
         </div>
         <p class="desc" data-i18n-html="gemring_desc">Twist concentric jewel rings for explosive Auto-Twist 2× Blasts &amp; Golden Chrono combos with <strong>7 high-contrast color palettes</strong> &amp; 5 gem styles. Free 60s Dash, ZEN Endless &amp; Levels 1–10. PRO adds 30 Levels, 5-Color Zen, Grid, Daily &amp; Chromatic Themes.</p>
         <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
-        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.gemring">Google Play →</a>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/apps/testing/com.chronoplay.gemring" target="_blank" rel="noopener">Join Beta on Google Play →</a>
       </article>
 
       <article id="orbitbreak" class="card">
@@ -218,7 +283,7 @@
         </div>
         <p class="desc" data-i18n-html="orbitbreak_desc">360° radial brick breaker with <strong>12 animated arena backdrops</strong>, <strong>8 artistic brick palettes</strong>, rotating crown &amp; lock-on touch. Free Radial-Tetris Endless + Top-5 &amp; Sector I. PRO unlocks 60 Levels, 10 Bosses, Boss Rush, Daily Orbit &amp; 10 Skins.</p>
         <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
-        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.orbitbreak">Google Play →</a>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/apps/testing/com.chronoplay.orbitbreak" target="_blank" rel="noopener">Join Beta on Google Play →</a>
       </article>
 
       <article id="timeball" class="card">
@@ -234,7 +299,7 @@
         </div>
         <p class="desc" data-i18n-html="timeball_desc">Tilt through <strong>42 time-travel stages</strong> featuring <strong>Day/Night Dual-Reality puzzles</strong> across 10 distinct architectures, a parallax cosmic starfield abyss &amp; Chrono-Crown clock-hand scrubbing. Free 21 Levels, Daily &amp; Unlimited Endless. PRO adds Eras 4–6 &amp; Chromatic Spheres.</p>
         <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
-        <a class="btn" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.timeball">Google Play →</a>
+        <a class="btn" data-i18n="play_cta" href="https://play.google.com/apps/testing/com.chronoplay.timeball" target="_blank" rel="noopener">Join Beta on Google Play →</a>
       </article>
 
       <article id="pinpulse" class="card" style="border-color: rgba(52, 211, 153, 0.45);">
@@ -250,7 +315,7 @@
         </div>
         <p class="desc" data-i18n-html="pinpulse_desc"><strong>12-world 2D labyrinth watch pinball (95 rooms)</strong> with rotating clockwork tables, Chrono-Hold magnet aim, drop targets, slingshots, fair wireform rails, 360° Gem Reactors &amp; 12 Boss Arenas (incl. Magnet-Hold Aegis Bosses). Free 4 Worlds, Daily Challenge &amp; 12 Trophies. PRO unlocks Worlds 5–12, 5-Ball Marathon &amp; 13 Chromatic Skins.</p>
         <div class="price" data-i18n="price_pro">Free • $2.99 PRO (One-Time)</div>
-        <a class="btn btn-emerald" data-i18n="play_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.pinpulse">Google Play →</a>
+        <a class="btn btn-emerald" data-i18n="play_cta" href="https://play.google.com/apps/testing/com.chronoplay.pinpulse" target="_blank" rel="noopener">Join Beta on Google Play →</a>
       </article>
     </section>
 
@@ -299,9 +364,22 @@
           pill_music: "🎵 Deep Chill, Ambient, Arcade & Synthwave Music",
           pill_worlds: "✨ 12 Shared Animated Worlds",
           pill_privacy: "🔒 Zero Tracking • Zero Ads",
+          beta_pill: "CLOSED BETA • 20-SECOND SETUP",
+          beta_title: "Join the Free Wear OS Beta",
+          beta_sub: "Google Play requires a 14-day closed test before public launch. Join once to unlock beta access to ChronoPlay Arcade and all 5 standalone apps:",
+          beta_s1_num: "STEP 1 · JOIN GROUP (ONCE)",
+          beta_s1_desc: "Join our Google Tester Group — use the same Google account that is signed into Play Store on your phone/watch.",
+          beta_s1_cta: "1. Join Google Group →",
+          beta_s2_num: "STEP 2 · OPT IN & INSTALL",
+          beta_s2_desc: "Tap \"Become a tester\" for the 5-in-1 Arcade app (or any standalone game below), then install onto your watch:",
+          beta_s2_arcade: "2. ChronoPlay Arcade (5-in-1) →",
+          beta_s3_num: "STEP 3 · INSTALL & FREE PRO CODE",
+          beta_s3_desc: "<strong>Watch-only app:</strong> On your phone tap <em>\"Install on more devices\"</em> → pick your watch (or search <em>ChronoPlay Arcade</em> on your watch).<br /><strong>First 50 testers per app get a free PRO code!</strong> After joining, email us which app(s) you're testing — redeem in Play Store on your phone → tap <em>\"Restore\"</em> on your watch.",
+          beta_s3_cta: "Claim Free PRO Code via Email →",
+          beta_tip: "Tip: Please keep the app installed for 14 days so Google counts your test toward the public Wear OS release. Thank you!",
           bundle_pill: "5-IN-1 COLLECTION • SAVE 33% • v2.3.3",
           bundle_desc: "All 5 Wear OS games — <strong>ArcSlice, GemRing, OrbitBreak, TimeBall &amp; PinPulse</strong> — in one sleek watch launcher with shared audio preferences. Play generous free modes across all five games, or unlock <strong>162+ handcrafted levels, 12 pinball labyrinth worlds (95 rooms), 26+ bosses, 5 daily challenges &amp; all chromatic skins/themes</strong> with one discounted <strong>$9.99</strong> purchase (instead of $14.95 separately)!",
-          bundle_cta: "Get ChronoPlay Arcade 5-in-1 on Google Play →",
+          bundle_cta: "Join ChronoPlay Arcade 5-in-1 Beta →",
           arcslice_tag: "PRECISION ARCADE",
           arcslice_desc: "Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless &amp; Levels 1–10. PRO adds 30 Levels, 4 Bosses, Daily Dial &amp; 20+ Chromatic Cosmetics.",
           gemring_tag: "TWIST PUZZLE",
@@ -313,7 +391,7 @@
           pinpulse_tag: "WATCH PINBALL",
           pinpulse_desc: "<strong>12-world 2D labyrinth watch pinball (95 rooms)</strong> with rotating clockwork tables, Chrono-Hold magnet aim, drop targets, slingshots, fair wireform rails, 360° Gem Reactors &amp; 12 Boss Arenas (incl. Magnet-Hold Aegis Bosses). Free 4 Worlds, Daily Challenge &amp; 12 Trophies. PRO unlocks Worlds 5–12, 5-Ball Marathon &amp; 13 Chromatic Skins.",
           price_pro: "Free • $2.99 PRO (One-Time)",
-          play_cta: "Google Play →",
+          play_cta: "Join Beta on Google Play →",
           feedback_pill: "PUBLIC BETA • 30-SECOND FEEDBACK",
           feedback_title: "Help Shape ChronoPlay",
           feedback_desc: "Testing on Wear OS? Report a bug, suggest a feature, or tell us how controls & difficulty feel on your smartwatch — no login required, takes 30 seconds.",
@@ -333,9 +411,22 @@
           pill_music: "🎵 Deep-Chill-, Ambient-, Arcade- & Synthwave-Musik",
           pill_worlds: "✨ 12 gemeinsame animierte Welten",
           pill_privacy: "🔒 Kein Tracking • Keine Werbung",
+          beta_pill: "CLOSED BETA • IN 20 SEKUNDEN DABEI",
+          beta_title: "Kostenloser Wear-OS-Beta beitreten",
+          beta_sub: "Google Play verlangt vor dem Start 14 Tage geschlossenen Test. Einmal beitreten schaltet sofort ChronoPlay Arcade und alle 5 Einzel-Apps frei:",
+          beta_s1_num: "SCHRITT 1 · GRUPPE BEITRETEN (EINMALIG)",
+          beta_s1_desc: "Tritt unserer Google-Tester-Gruppe bei — mit demselben Google-Konto, das im Play Store auf deinem Handy/deiner Uhr aktiv ist.",
+          beta_s1_cta: "1. Google-Gruppe beitreten →",
+          beta_s2_num: "SCHRITT 2 · ANMELDEN & INSTALLIEREN",
+          beta_s2_desc: "Tippe bei der 5-in-1 Arcade-App (oder den Einzelspielen) auf „Tester werden“ und installiere sie auf deiner Uhr:",
+          beta_s2_arcade: "2. ChronoPlay Arcade (5-in-1) →",
+          beta_s3_num: "SCHRITT 3 · INSTALL & GRATIS-PRO-CODE",
+          beta_s3_desc: "<strong>Reine Watch-App:</strong> Am Handy <em>„Auf weiteren Geräten installieren“</em> → deine Uhr wählen (oder auf der Uhr nach <em>ChronoPlay Arcade</em> suchen).<br /><strong>Die ersten 50 Tester pro App bekommen einen Gratis-PRO-Code!</strong> Schreib uns nach dem Beitritt kurz per Mail, welche App(s) du testest — Code am Handy im Play Store einlösen → auf der Uhr <em>„Wiederherstellen“</em> tippen.",
+          beta_s3_cta: "Gratis-PRO-Code per Mail anfordern →",
+          beta_tip: "Tipp: Bitte lass die App 14 Tage installiert, damit Google deinen Test für den öffentlichen Play-Store-Start zählt. Vielen Dank!",
           bundle_pill: "5-IN-1-PAKET • 33 % SPAREN • v2.3.3",
           bundle_desc: "Alle 5 Wear-OS-Spiele — <strong>ArcSlice, GemRing, OrbitBreak, TimeBall &amp; PinPulse</strong> — in einem übersichtlichen Watch-Launcher mit gemeinsamen Audio-Einstellungen. Spiele alle 5 kostenlosen Modi oder schalte <strong>162+ handgefertigte Level, 12 Flipper-Labyrinth-Welten (95 Räume), 26+ Bosse, 5 tägliche Herausforderungen &amp; alle Chromatic-Skins/Themes</strong> mit einem rabattierten Einmalkauf für <strong>9,99 €</strong> frei (statt 14,95 € einzeln)!",
-          bundle_cta: "ChronoPlay Arcade 5-in-1 bei Google Play →",
+          bundle_cta: "ChronoPlay Arcade 5-in-1 Beta beitreten →",
           arcslice_tag: "PRÄZISIONS-ARCADE",
           arcslice_desc: "Schneide das Zifferblatt per drehbarer Krone frei und fange 5 Orb-Archetypen in <strong>12 animierten prozeduralen Welten</strong>. Gratis: Blitz 60s, Zen-Flow Endless &amp; Level 1–10. PRO bietet 30 Level, 4 Bosse, Daily Dial &amp; 20+ Chromatic-Skins.",
           gemring_tag: "DREH-PUZZLE",
@@ -347,7 +438,7 @@
           pinpulse_tag: "WATCH-FLIPPER",
           pinpulse_desc: "<strong>12-Welten-2D-Labyrinth-Flipper (95 Räume)</strong> mit drehbarem Uhrwerk-Tisch, Magnet-Hold-Zielschuss, Drop-Targets, Slingshots, fairen Wireform-Bahnen, 360°-Edelstein-Reaktoren &amp; 12 Boss-Arenen (inkl. Magnet-Hold-Aegis-Bossen). Gratis: 4 Welten, Daily Challenge &amp; 12 Trophäen. PRO schaltet Welten 5–12, 5-Ball-Marathon &amp; 13 Chromatic-Skins frei.",
           price_pro: "Gratis • 2,99 € PRO (Einmalkauf)",
-          play_cta: "Bei Google Play →",
+          play_cta: "Beta bei Google Play →",
           feedback_pill: "PUBLIC BETA • 30-SEKUNDEN-FEEDBACK",
           feedback_title: "Hilf mit, ChronoPlay perfekt zu machen",
           feedback_desc: "Du testest auf Wear OS? Melde einen Bug, schlag ein Feature vor oder sag uns, wie sich Steuerung & Schwierigkeit auf deiner Uhr anfühlen — ohne Login, in 30 Sekunden erledigt.",
@@ -399,6 +490,15 @@
 
         var priv = document.getElementById("privacy-link");
         if (priv) priv.setAttribute("href", "privacy.html?lang=" + lang);
+        var proMail = document.getElementById("beta-pro-mail");
+        if (proMail) {
+          proMail.setAttribute(
+            "href",
+            lang === "de"
+              ? "mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Beta%20%E2%80%94%20Gratis-PRO-Code&body=Hallo%20ChronoPlay%2C%0A%0Aich%20bin%20der%20Tester-Gruppe%20beigetreten%20und%20teste%3A%20%5BChronoPlay%20Arcade%20%2F%20Einzel-Apps%5D.%0AUhr-Modell%3A%20%0A%0ABitte%20schickt%20mir%20einen%20Gratis-PRO-Code!"
+              : "mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Beta%20%E2%80%94%20Free%20PRO%20Code%20Request&body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%20and%20am%20testing%3A%20%5BChronoPlay%20Arcade%20%2F%20Standalone%20apps%5D.%0AWatch%20model%3A%20%0A%0APlease%20send%20me%20a%20free%20PRO%20code!"
+          );
+        }
 
         document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
           btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === lang ? "true" : "false");
