@@ -1,23 +1,12 @@
-# ChronoPlay Website & Remote Cross-Promo Feed (`chronoplay-games.github.io`)
+# ChronoPlay Arcade Website (`chronoplay-games.github.io`)
 
-Dieser Ordner enthält deine komplette, fix-und-fertige GitHub-Pages-Website für **alle 6 ChronoPlay Wear-OS-Apps** (5 Einzelspiele + 5-in-1 Bundle):
-- `index.html` – Offizielle ChronoPlay Studio-Landingpage mit allen 6 Wear-OS-Apps, Play-Store-Links & Support-Kontakt (`chronoplay.support@gmail.com`)
-- `privacy.html` – Zweisprachige Datenschutzerklärung (EN/DE) für **alle 6 Apps** inkl. Pflichtangaben & Entwickler-E-Mail (URL für Google Play Console: `https://chronoplay-games.github.io/privacy.html`)
-- `catalog.json` – Live-Katalogdatei für den „Mehr Spiele / 5-in-1 Paket“-Screen in allen 5 Einzelspielen (`https://chronoplay-games.github.io/catalog.json`)
-- `assets/icon-*.png` – Alle 6 abgestimmten 512×512 App-Icons (`arcslice`, `gemring`, `orbitbreak`, `timeball`, `pinpulse`, `arcade`)
-- `.nojekyll` – Aktiviert sofortige statische Auslieferung auf GitHub Pages
+Offizielle GitHub-Pages-Website für die Flaggschiff-Wear-OS-App **ChronoPlay Arcade (`com.chronoplay.arcade`)** — alle 5 werbefreien Offline-Smartwatch-Spiele (PinPulse, OrbitBreak, ArcSlice, GemRing & TimeBall) in einer App:
 
-## In 60 Sekunden live schalten (oder aktualisieren!)
-1. Melde dich bei GitHub als **`chronoplay-games`** an.
-2. Öffne (oder erstelle) das **Public Repository** mit dem exakten Namen: **`chronoplay-games.github.io`**.
-3. Klicke auf **„Add file → Upload files“** und ziehe den gesamten Inhalt dieses Ordners (`index.html`, `privacy.html`, `catalog.json`, `.nojekyll` und den Ordner `assets/`) hinein → **Commit changes**.
-4. Falls noch nicht aktiv: **Settings → Pages → Build and deployment → Branch: `main` / `/ (root)` → Save**.
-5. Nach ca. 1–2 Minuten sind alle URLs weltweit per HTTPS erreichbar:
-   - Website: `https://chronoplay-games.github.io/`
-   - Datenschutz (für alle 6 Play-Console-Einträge): `https://chronoplay-games.github.io/privacy.html`
-   - Cross-Promo-JSON (automatisch in allen 5 Einzel-Apps verknüpft): `https://chronoplay-games.github.io/catalog.json`
-   - Support-E-Mail: `chronoplay.support@gmail.com`
+- `index.html` – Zweisprachige (EN/DE) Landingpage für **ChronoPlay Arcade** mit Trailer, 20-Sekunden-Beta-Zugang, Übersicht aller 5 enthaltenen Spiele, Feedback-Formular & Support-Kontakt (`chronoplay.support@gmail.com`)
+- `privacy.html` – Zweisprachige Datenschutzerklärung (EN/DE) für Google Play (`https://chronoplay-games.github.io/privacy.html`)
+- `catalog.json` – Live-Katalog-Feed (`https://chronoplay-games.github.io/catalog.json`)
+- `assets/` – Icons, Watch-Screenshots, Trailer (`trailer-web.mp4`, `trailer-poster.jpg`, `og-preview.jpg`)
+- `.nojekyll` – Direkte statische Auslieferung auf GitHub Pages
 
-## Tipp: Spiele einzeln live schalten ohne App-Update
-Falls du z. B. erst **ArcSlice** und **PinPulse** veröffentlichst und die anderen Apps ein paar Tage später folgen:
-Bearbeite einfach direkt auf GitHub die Datei `catalog.json` und setze bei den noch nicht veröffentlichten Apps `"live": false`. Sobald ein Spiel im Play Store freigegeben ist, ändere es auf `"live": true` — alle bereits installierten Apps aktualisieren sich beim nächsten Öffnen automatisch!
+## Deployment
+Push auf Branch `main` im Repo `chronoplay-games/chronoplay-games.github.io` aktualisiert `https://chronoplay-games.github.io/` automatisch innerhalb von ~1 Minute.
