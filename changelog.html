@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronoPlay Arcade — Release Notes / Patch Notes</title>
+  <meta name="description" content="Latest updates, new features, and gameplay improvements for ChronoPlay Arcade on Wear OS." />
+  <link rel="alternate" hreflang="en" href="https://chronoplay-games.github.io/changelog.html?lang=en" />
+  <link rel="alternate" hreflang="de" href="https://chronoplay-games.github.io/changelog.html?lang=de" />
+  <link rel="alternate" hreflang="x-default" href="https://chronoplay-games.github.io/changelog.html" />
+  <style>
+    :root {
+      --bg: #050814; --card: #0d1629; --card-alt: #0a1222;
+      --cyan: #22d3ee; --gold: #ffd740; --emerald: #34d399; --violet: #c084fc;
+      --text: #f8fafc; --muted: #94a3b8;
+      --border: rgba(34, 211, 238, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.14), transparent 45%),
+        radial-gradient(circle at top, #0e1e40 0%, var(--bg) 56%);
+      color: var(--text); line-height: 1.62;
+    }
+    main {
+      max-width: 840px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 26px 26px 34px;
+    }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .lang-switch {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(5, 8, 20, 0.75); border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .lang-btn[aria-pressed="true"] { background: var(--cyan); color: #050814; }
+    h1 { margin: 10px 0 6px; color: var(--gold); letter-spacing: 0.03em; font-size: 1.85rem; }
+    .lead { margin: 0 0 22px; color: #cbd5e1; font-size: 0.96rem; }
+    a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12); border: 1px solid var(--border);
+      color: var(--cyan); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .release {
+      background: var(--card-alt);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .release.latest {
+      border-color: rgba(255, 215, 64, 0.45);
+      background: linear-gradient(180deg, rgba(255, 215, 64, 0.06), rgba(10, 18, 34, 0.95));
+    }
+    .rel-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .rel-ver {
+      font-size: 1.15rem; font-weight: 800; color: var(--text);
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .rel-date { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .tag-new { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .tag-imp { background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
+    .tag-latest { background: rgba(255, 215, 64, 0.18); color: var(--gold); border: 1px solid rgba(255, 215, 64, 0.45); }
+    ul { margin: 0; padding-left: 18px; }
+    li { color: #cbd5e1; margin-bottom: 6px; font-size: 0.94rem; }
+    li strong { color: var(--text); }
+    .cta-box {
+      margin-top: 24px; padding: 16px 18px; border-radius: 14px;
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.32);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .cta-box p { margin: 0; color: #cbd5e1; font-size: 0.92rem; }
+    .btn {
+      display: inline-block; padding: 9px 16px; border-radius: 999px;
+      background: var(--gold); color: #050814; font-weight: 800; font-size: 0.88rem;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .lang-section[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a id="home-link" href="index.html">← Back to ChronoPlay Arcade</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+
+    <section id="notes-en" class="lang-section" lang="en">
+      <div class="badge">CHRONOPLAY ARCADE • WEAR OS RELEASE NOTES</div>
+      <h1>What’s New</h1>
+      <p class="lead">
+        We actively polish ChronoPlay Arcade based on Wear OS beta tester feedback. Here are the highlights from our latest updates across all 5 games.
+      </p>
+
+      <article class="release latest">
+        <div class="rel-head">
+          <div class="rel-ver">v2.6.2 — Quality &amp; Performance Mode <span class="tag tag-latest">Latest</span></div>
+          <span class="rel-date">Dec 10, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>Studio-Wide Graphics Mode (Quality vs. Performance):</strong> Choose between <em>Quality</em> (60 FPS, full visual effects — default) and <em>Performance</em> (40 FPS Eco with lighter effects &amp; deeper AMOLED blacks) right in Settings — applies seamlessly across the Arcade Hub and all 5 games for longer battery life and silky gameplay on older watches.</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>Cleaner PinPulse Pause Menu:</strong> Moved battery/graphics control into unified Settings so all 5 games share one consistent, clutter-free pause layout.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.6.1 — PinPulse Overdrive Super-Launch &amp; Clear Rim View</div>
+          <span class="rel-date">Dec 9, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>PinPulse Overdrive Floor-2 Boost:</strong> Hold the plunger and release inside the golden maximum sweet spot (with a subtle haptic tick!) to rocket straight through Screen 1 directly into Floor 2 with a +1,000 bonus and 10s shield. Quick taps keep you safely in Screen 1.</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>Crystal-Clear Wall &amp; Ring Cutouts:</strong> Top HUD, bottom hints, and the right-side labyrinth mini-map now fade softly while calmly rotating the clockwork ring on the launcher or during Chrono-Hold, keeping every exit archway completely visible.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.6.0 — Flexible Modular PRO Unlocks</div>
+          <span class="rel-date">Dec 9, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>Unlock One Game or Save 33% on All 5:</strong> Unlock any individual favorite game inside ChronoPlay Arcade for a one-time $2.99 / €2.99 — or unlock all 5 games together for $9.99 / €9.99 (saving 33%).</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>Instant PRO Status in Hub:</strong> Individually unlocked games now display a star indicator directly in the Arcade launcher, with 100% offline entitlement restore.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.5.0 — Quick Rounds, Wear OS Tile, 2P Watch Duel &amp; Daily Pentathlon</div>
+          <span class="rel-date">Dec 9, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>1-Tap Quick Rounds &amp; Wear OS Tile:</strong> Jump into a 60-second round in one tap right from the Arcade Hub, the new Wear OS Quick-Launch Tile, or the Watch Face Streak Complication.</li>
+          <li><span class="tag tag-new">New</span> <strong>Free Daily Challenges &amp; Daily Pentathlon (0/5):</strong> Every game now includes a free daily challenge feeding into your Arcade Streak (with Weekly Streak-Freeze), 3 Quick Quests, and a 10-tier Studio Rank.</li>
+          <li><span class="tag tag-new">New</span> <strong>2P Pass-the-Watch Duel &amp; Offline QR Share:</strong> Challenge a friend locally on one watch or share ChronoPlay Arcade completely offline via QR code.</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>Adrenaline &amp; Flow Polish across All 5 Games:</strong> ArcSlice Greed Combos (up to 5×), GemRing Blazing Fever &amp; Final-10s Frenzy, OrbitBreak 10× Overdrive + crisp hitstop, PinPulse Plunge Skill-Shot (+2,500), TimeBall live PB split &amp; Chrono-Platinum medal, plus live Personal Best celebration chimes mid-run.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.4.1 — Separate SFX &amp; Music Volume Sliders</div>
+          <span class="rel-date">Dec 8, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>Independent SFX &amp; Music Volume (0%–100%):</strong> Fine-tune sound effects and background music separately in 10% steps with a watch-friendly loudness curve and quick-mute header across Arcade Settings, all 5 games, and every Pause menu.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.4.0 — Ice-Slide Puzzles, Top-5 Leaderboards &amp; Gameplay Feel Polish</div>
+          <span class="rel-date">Dec 8, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>TimeBall Ice-Slide Tiles &amp; 3-Life Challenge:</strong> Glide across brand-new zero-steering ice puzzles across 12 stages, paired with a crisp 3-life level challenge for higher stakes.</li>
+          <li><span class="tag tag-new">New</span> <strong>Unified Top-5 Leaderboards &amp; Expandable Help:</strong> Compare your top 5 scores consistently across games, and explore compact expandable guides for every special tile, brick, ball, and power-up.</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>PinPulse Seamless Room Transitions &amp; Quick Pacing:</strong> Ball transitions now preserve exact rim position, direction, and momentum between rooms, with snappy 1-ball arcade runs (5-ball stays in Marathon).</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>ArcSlice &amp; OrbitBreak Controls &amp; Audio:</strong> Direct Crown/Touch toggle inside ArcSlice’s Pause menu, non-blocking power-up countdown HUD, softer balanced OrbitBreak explosion audio, and clean power-up reset on life loss.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.3.1 – v2.3.3 — 12 PinPulse Worlds, Aim Precision &amp; Respawn Polish</div>
+          <span class="rel-date">Dec 7, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>PinPulse Expanded to 12 Worlds (95 Rooms):</strong> Added Magnet Sanctum &amp; Omega Orrery with Magnet-Hold Aegis Bosses and improved lower-table slingshot flow.</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>Sharper ArcSlice Crown Sightline &amp; Safer Touch Aiming:</strong> Higher-contrast rim pointers and refined touch-drag threshold for precision cuts on 40–46 mm watches.</li>
+          <li><span class="tag tag-imp">Improved</span> <strong>TimeBall Smart Respawn:</strong> Respawns always place your marble cleanly on the last safe same-side floor tile.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.3.0 — Wear OS Public Beta Launch</div>
+          <span class="rel-date">Dec 6, 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">New</span> <strong>5 Standalone-Quality Wear OS Games in One ~4.5 MB App:</strong> PinPulse, OrbitBreak, ArcSlice, GemRing &amp; TimeBall — 100% offline, zero ads, zero tracking, with Digital Crown, Bezel, Touch &amp; Tilt controls, 12 animated procedural worlds, Chromatic skins, and real-time synthesized music.</li>
+        </ul>
+      </article>
+
+      <div class="cta-box">
+        <p><strong>Testing on Wear OS?</strong> Your feedback directly shapes these updates — takes 30 seconds!</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfVdPbioNNme_EBiQewpJsJ5SxjvvwOoGOROTVTJXIqc_YcsQ/viewform" target="_blank" rel="noopener">Share Feedback →</a>
+      </div>
+    </section>
+
+    <section id="notes-de" class="lang-section" lang="de" hidden>
+      <div class="badge">CHRONOPLAY ARCADE • WEAR OS RELEASE NOTES</div>
+      <h1>Was ist neu?</h1>
+      <p class="lead">
+        Wir entwickeln ChronoPlay Arcade aktiv auf Basis von Beta-Tester-Feedback weiter. Hier sind die wichtigsten Neuerungen &amp; Verbesserungen über alle 5 Spiele.
+      </p>
+
+      <article class="release latest">
+        <div class="rel-head">
+          <div class="rel-ver">v2.6.2 — Qualitäts- &amp; Leistungs-Modus <span class="tag tag-latest">Aktuell</span></div>
+          <span class="rel-date">10. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>Arcade-weiter Grafik-Modus (Qualität vs. Leistung):</strong> Wähle direkt in den Einstellungen zwischen <em>Qualität</em> (60 FPS, volle Effekte — Standard) und <em>Leistung</em> (40 FPS • Akku mit leichteren Effekten &amp; tieferem AMOLED-Schwarz) — gilt sofort für den Hub und alle 5 Spiele für längere Akkulaufzeit und flüssiges Spielen auf älteren Uhren.</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>Aufgeräumtes PinPulse-Pausemenü:</strong> Die Energie-/Grafik-Option liegt jetzt konsistent in den zentralen Einstellungen statt einzeln im Pausemenü.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.6.1 — PinPulse Overdrive-Super-Start &amp; freie Rand-Sicht</div>
+          <span class="rel-date">9. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>PinPulse Overdrive-Boost in Ebene 2:</strong> Halte den Abstoß gedrückt und lass genau im goldenen Maximum los (inkl. spürbarem Haptik-Tick!) — die Kugel katapultiert sich mit Turbo-Schub, +1.000 Bonus &amp; 10s Schild direkt durch Screen 1 hinauf in Ebene 2! Kurzes Tippen startet entspannt in Screen 1.</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>Glasklare Sicht auf Wand- &amp; Ring-Öffnungen:</strong> Oberes HUD, Hinweise und rechte Mini-Map blenden sich beim ruhigen Drehen (am Launcher &amp; im Magnet-Hold) ultratransparent zurück, sodass alle Aussparungen perfekt sichtbar bleiben.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.6.0 — Flexibles modulares PRO-System</div>
+          <span class="rel-date">9. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>Einzelspiel freischalten oder 33 % bei allen 5 sparen:</strong> Schalte direkt in ChronoPlay Arcade jedes Lieblingsspiel einzeln für einmalig 2,99 € frei — oder hol dir alle 5 Spiele zusammen für 9,99 € (33 % günstiger!).</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>Klarer PRO-Status im Hub:</strong> Einzeln freigeschaltete Spiele erhalten direkt einen Stern-Indikator im Arcade-Hub — inkl. 100 % Offline-Wiederherstellung.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.5.0 — Schnellrunden, Wear-OS-Kachel, 2P-Duell &amp; Tages-Fünfkampf</div>
+          <span class="rel-date">9. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>1-Tap-Schnellrunden &amp; Wear-OS-Kachel:</strong> Starte mit einem Tipp direkt in eine 60-Sekunden-Runde — über den Arcade-Hub, die neue Wear-OS-Schnellstart-Kachel oder die Zifferblatt-Komplikation.</li>
+          <li><span class="tag tag-new">Neu</span> <strong>Gratis-Tages-Challenges &amp; Tages-Fünfkampf (0/5):</strong> Jedes Spiel bietet jetzt eine kostenlose Tages-Challenge für deine Arcade-Serie (inkl. wöchentlichem Streak-Schutz), 3 Kurz-Missionen und einen 10-stufigen Studio-Rang.</li>
+          <li><span class="tag tag-new">Neu</span> <strong>2P-Uhr-weitergeben-Duell &amp; Offline-QR-Teilen:</strong> Tritt lokal zu zweit auf einer Uhr gegeneinander an oder teile ChronoPlay Arcade komplett offline per QR-Code.</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>Noch mehr Flow in allen 5 Spielen:</strong> ArcSlice Greed-Combos (bis 5×), GemRing Blazing Fever &amp; Schluss-10s-Frenzy, OrbitBreak 10× Overdrive + knackiger Treffer-Impact, PinPulse Plunge-Skill-Shot (+2.500), TimeBall Live-Bestzeit-Vergleich &amp; Chrono-Platin-Medaille sowie Live-Rekord-Signale während der Runde.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.4.1 — Getrennte Lautstärkeregler für SFX &amp; Musik</div>
+          <span class="rel-date">8. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>Unabhängige SFX- &amp; Musik-Lautstärke (0 %–100 %):</strong> Regle Soundeffekte und Musik getrennt in 10 %-Schritten mit feiner Smartwatch-Lautstärkekurve und Schnell-Stummschaltung — einheitlich im Hub, in allen 5 Spielen und in jedem Pausemenü.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.4.0 — Eis-Rutschrätsel, Top-5-Bestenlisten &amp; Gameplay-Feinschliff</div>
+          <span class="rel-date">8. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>TimeBall Eis-Kacheln &amp; 3-Leben-Spannung:</strong> Gleite über neue Eis-Rutschkacheln in 12 überarbeiteten Leveln, kombiniert mit einer klaren 3-Leben-Regel pro Level.</li>
+          <li><span class="tag tag-new">Neu</span> <strong>Einheitliche Top-5-Bestenlisten &amp; aufklappbare Hilfe:</strong> Vergleiche deine Top-5-Scores über alle Score-Spiele hinweg und schlage alle Spezial-Kacheln, Steine, Kugeln und Extras kompakt in aufklappbaren Hilfe-Rubriken nach.</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>PinPulse nahtlose Raum-Übergänge &amp; knackige Runden:</strong> Kugel-Übergänge übernehmen jetzt Randposition, Richtung und Geschwindigkeit flüssig von Screen zu Screen; 1-Ball-Arcade-Tempo für schnelle Runden zwischendurch (5 Bälle im Marathon).</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>ArcSlice &amp; OrbitBreak Bedienung &amp; Sound:</strong> Direkter Krone/Touch-Umschalter im ArcSlice-Pausemenü, Power-up-Timer blockieren keine Tipps mehr, ausgewogenerer OrbitBreak-Explosionssound &amp; sauberer Extra-Reset bei Lebensverlust.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.3.1 – v2.3.3 — 12 PinPulse-Welten, Ziel-Präzision &amp; Respawn-Feinschliff</div>
+          <span class="rel-date">7. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>PinPulse auf 12 Welten (95 Räume) erweitert:</strong> Zwei neue Welten (Magnet-Sanktum &amp; Omega-Uhrwerk) mit Magnet-Hold-Aegis-Bossen und noch flüssigerem unterem Tisch-Flow.</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>Kontrastreichere ArcSlice-Ziellinie &amp; sicheres Touch-Zielen:</strong> Besser erkennbare Rand-Zeiger und fein abgestimmte Touch-Schwelle für präzise Schnitte auf 40–46-mm-Uhren.</li>
+          <li><span class="tag tag-imp">Verbessert</span> <strong>TimeBall sicherer Respawn:</strong> Die Kugel startet nach einem Sturz stets zuverlässig auf der letzten sicheren Bodenkachel derselben Seite.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="rel-head">
+          <div class="rel-ver">v2.3.0 — Wear-OS-Beta-Start</div>
+          <span class="rel-date">6. Dez. 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-new">Neu</span> <strong>5 handgefertigte Wear-OS-Spiele in einer ~4,5-MB-App:</strong> PinPulse, OrbitBreak, ArcSlice, GemRing &amp; TimeBall — 100 % offline, werbefrei, ohne Tracking, mit Krone, Lünette, Touch &amp; Neigung, 12 animierten Welten, Chroma-Skins &amp; Echtzeit-Musik.</li>
+        </ul>
+      </article>
+
+      <div class="cta-box">
+        <p><strong>Du testest auf Wear OS?</strong> Dein Feedback fließt direkt in die nächsten Updates — dauert nur 30 Sekunden!</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScM1xo9FugW9hjgD3-K6qgiPgUWjZ5bUivkVQJ6qY9-_7iK7Q/viewform" target="_blank" rel="noopener">Feedback geben →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      function detectInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get("lang") || "").toLowerCase();
+        if (urlLang === "de" || urlLang === "en") return urlLang;
+        try {
+          var saved = localStorage.getItem("chronoplay_lang");
+          if (saved === "de" || saved === "en") return saved;
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < langs.length; i++) {
+          if (String(langs[i]).toLowerCase().indexOf("de") === 0) return "de";
+        }
+        return "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        document.documentElement.lang = lang;
+        document.title = lang === "de"
+          ? "ChronoPlay Arcade — Release Notes / Was ist neu?"
+          : "ChronoPlay Arcade — Release Notes / What's New";
+        document.getElementById("notes-en").hidden = (lang !== "en");
+        document.getElementById("notes-de").hidden = (lang !== "de");
+        var home = document.getElementById("home-link");
+        if (home) {
+          home.textContent = lang === "de" ? "← Zurück zu ChronoPlay Arcade" : "← Back to ChronoPlay Arcade";
+          home.setAttribute("href", "index.html?lang=" + lang);
+        }
+        document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === lang ? "true" : "false");
+        });
+        try { localStorage.setItem("chronoplay_lang", lang); } catch (e) {}
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          window.history.replaceState({}, "", url.toString());
+        }
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang-btn"), true);
+        });
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
+</body>
+</html>
