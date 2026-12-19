@@ -1,6 +1,6 @@
 # ChronoPlay Arcade Website (`chronoplay-games.github.io`)
 
-Offizielle GitHub-Pages-Website für die Flaggschiff-Wear-OS-App **ChronoPlay Arcade (`com.chronoplay.arcade`)** — alle 5 werbefreien Offline-Smartwatch-Spiele (PinPulse, OrbitBreak, ArcSlice, GemRing & TimeBall) in einer App:
+Offizielle GitHub-Pages-Website für die Flaggschiff-Wear-OS-App **ChronoPlay Arcade (`com.chronoplay.arcade`)** — alle 7 werbefreien Offline-Smartwatch-Spiele (PinFlip, OrbitSmash, LaserCut, GemRing & TimeBall) in einer App:
 
 - `index.html` – Zweisprachige (EN/DE) Landingpage für **ChronoPlay Arcade** mit Trailer, 20-Sekunden-Beta-Zugang, Übersicht aller 5 enthaltenen Spiele, Feedback-Formular & Support-Kontakt (`chronoplay.support@gmail.com`)
 - `changelog.html` – Zweisprachige, spielerorientierte Release Notes / Patch Notes (`https://chronoplay-games.github.io/changelog.html`)

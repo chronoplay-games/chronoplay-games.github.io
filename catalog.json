@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "studio": "ChronoPlay",
   "website": "https://chronoplay-games.github.io/",
   "supportEmail": "chronoplay.support@gmail.com",
@@ -8,14 +8,14 @@
       "id": "arcade",
       "packageId": "com.chronoplay.arcade",
       "title": "ChronoPlay Arcade",
-      "taglineDe": "Alle 5 Wear-OS-Spiele in 1 App",
-      "taglineEn": "All 5 Wear OS Games in 1 App",
-      "priceLabelDe": "Gratis • 2,99 € / 9,99 € (-33%)",
-      "priceLabelEn": "Free • $2.99 / $9.99 (-33%)",
+      "taglineDe": "Alle 7 Wear-OS-Spiele in 1 App",
+      "taglineEn": "All 7 Wear OS Games in 1 App",
+      "priceLabelDe": "Gratis • 2,99 € / 13,99 € (-33%)",
+      "priceLabelEn": "Free • $2.99 / $13.99 (-33%)",
       "accentHex": "#FFD740",
       "isBundle": true,
-      "badgeDe": "5-IN-1 FLAGGSCHIFF",
-      "badgeEn": "5-IN-1 FLAGSHIP",
+      "badgeDe": "7 WELTEN FLAGGSCHIFF",
+      "badgeEn": "7 WORLDS FLAGSHIP",
       "live": true,
       "webUrl": "https://chronoplay-games.github.io/"
     }
