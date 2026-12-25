@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bumpi – Calm Learning App for Ages 2–6</title>
+  <meta name="description" content="12 picture-book worlds and 96 mini-games for ages 2–6. Offline, no ads, no tracking. Made by a dad in Austria." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chronoplay-games.github.io/bumpi/" />
+  <meta property="og:title" content="Bumpi – Calm Offline Learning App for Ages 2–6" />
+  <meta property="og:description" content="12 picture-book worlds, 96 mini-games &amp; 36 puzzles for ages 2–6. 0 ads, 0 tracking, 100% offline. Join the Closed Beta!" />
+  <meta property="og:image" content="https://chronoplay-games.github.io/bumpi/assets/og-preview.jpg?v=1" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://chronoplay-games.github.io/bumpi/assets/og-preview.jpg?v=1" />
+  <link rel="icon" type="image/png" href="assets/icon-bumpi.png" />
+  <link rel="apple-touch-icon" href="assets/icon-bumpi.png" />
+  <link rel="alternate" hreflang="en" href="https://chronoplay-games.github.io/bumpi/?lang=en" />
+  <link rel="alternate" hreflang="de" href="https://chronoplay-games.github.io/bumpi/?lang=de" />
+  <link rel="alternate" hreflang="x-default" href="https://chronoplay-games.github.io/bumpi/" />
+  <style>
+    :root {
+      --bg: #FFFBF2;
+      --bg-warm: #FFF5DC;
+      --card: #FFFFFF;
+      --cocoa: #2B2038;
+      --soft: #5C4B68;
+      --sage: #2F9E44;
+      --sage-dark: #1F7A32;
+      --sage-soft: #EBFBEE;
+      --gold: #FFD43B;
+      --gold-soft: #FFF8D6;
+      --gold-border: #F2C12E;
+      --border: #EAE0CA;
+      --shadow: 0 12px 32px rgba(43, 32, 56, 0.08);
+      --shadow-sm: 0 6px 18px rgba(43, 32, 56, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Nunito", "Quicksand", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(255, 212, 59, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(47, 158, 68, 0.12), transparent 36%),
+        linear-gradient(180deg, var(--bg-warm) 0%, var(--bg) 28%, #F6FAF5 100%);
+      color: var(--cocoa);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 64px; }
+
+    /* Topbar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .brand-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--soft); font-weight: 700; font-size: 0.88rem;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8); border: 1.5px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .brand-back:hover { border-color: var(--sage); color: var(--cocoa); }
+    .lang-switch {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: #FFFFFF; border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--soft); cursor: pointer;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
+      letter-spacing: 0.04em; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn[aria-pressed="true"] { background: var(--sage); color: #FFFFFF; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      padding: 32px 26px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .hero-brand {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      margin-bottom: 8px;
+    }
+    .hero-icon {
+      width: 96px; height: 96px; border-radius: 26px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(242, 193, 46, 0.28);
+      display: block;
+    }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: var(--gold-soft); border: 1.5px solid var(--gold-border);
+      color: var(--cocoa); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .pill-sage {
+      background: var(--sage-soft); border-color: var(--sage); color: var(--sage-dark);
+    }
+    h1 {
+      font-size: clamp(2rem, 4.6vw, 3rem);
+      line-height: 1.14;
+      margin: 8px 0 10px;
+      color: var(--cocoa);
+    }
+    .hero-sub {
+      color: var(--soft); max-width: 620px; margin: 0 auto 18px;
+      font-size: 1.08rem;
+    }
+    .trust-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-bottom: 22px;
+    }
+    .trust-pills span {
+      padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      background: var(--sage-soft); border: 1.5px solid rgba(47, 158, 68, 0.32); color: #1B5E20;
+    }
+    .hero-banner-wrap {
+      max-width: 820px; margin: 0 auto 20px;
+      border-radius: 22px; overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: 0 14px 30px rgba(43, 32, 56, 0.1);
+      background: var(--bg-warm);
+    }
+    .hero-banner-wrap img { width: 100%; height: auto; display: block; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-align: center; text-decoration: none; font-weight: 800;
+      padding: 12px 22px; border-radius: 999px; font-size: 0.94rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer; border: 0;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--sage); color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(47, 158, 68, 0.28);
+    }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-gold {
+      background: var(--gold); color: var(--cocoa);
+      box-shadow: 0 8px 18px rgba(242, 193, 46, 0.32);
+    }
+    .btn-gold:hover { background: #FBC924; }
+    .btn-ghost {
+      background: #FFFFFF; color: var(--cocoa);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--sage); color: var(--sage-dark); }
+
+    /* Beta Section */
+    .beta-card {
+      background: linear-gradient(135deg, #F0FBF1 0%, #FFFFFF 55%, #FFFBEB 100%);
+      border: 2px solid rgba(47, 158, 68, 0.45);
+      border-radius: 28px;
+      padding: 26px 24px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow);
+    }
+    .beta-card h2 { margin: 10px 0 4px; font-size: 1.6rem; }
+    .beta-sub { margin: 0 0 18px; color: var(--soft); font-size: 0.98rem; }
+    .beta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .beta-step {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .beta-step-num {
+      font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--sage-dark);
+    }
+    .beta-step p { margin: 0; color: var(--soft); font-size: 0.92rem; flex: 1; }
+    .beta-btn-row { display: flex; flex-direction: column; gap: 8px; }
+    .beta-step .btn { width: 100%; padding: 10px 14px; font-size: 0.88rem; }
+    .beta-tip {
+      margin: 16px 0 0; padding-top: 12px; border-top: 1.5px dashed var(--border);
+      color: var(--soft); font-size: 0.88rem;
+    }
+
+    /* Section Headers */
+    .sec-head { text-align: center; margin: 40px 0 20px; }
+    .sec-head h2 { margin: 0 0 4px; font-size: clamp(1.5rem, 3.2vw, 2rem); }
+    .sec-head p { margin: 0 auto; color: var(--soft); max-width: 560px; font-size: 0.98rem; }
+
+    /* Screenshots Gallery */
+    .shots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .shot-card {
+      margin: 0;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      cursor: zoom-in; transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .shot-card:hover { transform: translateY(-3px); border-color: var(--gold-border); }
+    .shot-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-warm); }
+    .shot-card figcaption {
+      padding: 10px 14px 12px; font-size: 0.9rem; font-weight: 700; color: var(--cocoa);
+      text-align: center;
+    }
+
+    /* 12 Worlds Grid */
+    .worlds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .world-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 14px 16px; box-shadow: var(--shadow-sm);
+      border-top: 5px solid var(--w-accent, var(--sage));
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .world-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .world-title { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--cocoa); }
+    .world-badge {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .badge-free { background: var(--sage-soft); color: var(--sage-dark); border: 1px solid rgba(47, 158, 68, 0.35); }
+    .badge-seasonal { background: #FFF0F6; color: #A61E4D; border: 1px solid rgba(214, 51, 108, 0.25); }
+    .world-card p { margin: 0; font-size: 0.88rem; color: var(--soft); }
+
+    /* Parent Pillars */
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .pillar {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 18px; box-shadow: var(--shadow-sm);
+    }
+    .pillar-icon {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: var(--gold-soft); border: 1.5px solid var(--gold-border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 8px;
+    }
+    .pillar h3 { margin: 0 0 4px; font-size: 1.02rem; color: var(--cocoa); }
+    .pillar p { margin: 0; font-size: 0.89rem; color: var(--soft); }
+
+    /* Support */
+    .support-card {
+      margin-top: 34px;
+      background: var(--card); border: 2px solid var(--border); border-radius: 24px;
+      padding: 22px 24px; box-shadow: var(--shadow-sm);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .support-card h3 { margin: 0 0 4px; font-size: 1.12rem; }
+    .support-card p { margin: 0; color: var(--soft); font-size: 0.94rem; }
+
+    /* Footer */
+    footer {
+      margin-top: 28px; padding-top: 18px; border-top: 1.5px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      color: var(--soft); font-size: 0.88rem;
+    }
+    footer a { color: var(--sage-dark); text-decoration: none; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(24, 18, 32, 0.86);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1020px; width: 100%; text-align: center; }
+    .lightbox-inner img {
+      width: 100%; height: auto; border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-caption { color: #FFFBF2; font-weight: 700; margin-top: 12px; font-size: 1rem; }
+
+    @media (max-width: 880px) {
+      .beta-grid, .worlds-grid, .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 22px 16px; }
+      .beta-card { padding: 20px 16px; }
+      .beta-grid, .shots-grid, .worlds-grid, .pillars-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Navigation and language">
+      <a class="brand-back" id="studio-back-link" href="../index.html">← ChronoPlay Games</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-brand">
+        <img class="hero-icon" src="assets/icon-bumpi.webp" alt="Bumpi Bear App Icon" width="96" height="96" />
+        <span class="pill" data-i18n="hero_pill">Made by a dad for his daughter</span>
+      </div>
+      <h1 data-i18n="hero_title">Small games for curious kids</h1>
+      <p class="hero-sub" data-i18n="hero_sub">12 picture-book worlds for ages 2–6. No ads. No internet. Made by a dad.</p>
+      <div class="trust-pills">
+        <span data-i18n="pill_age">Ages 2–6</span>
+        <span data-i18n="pill_offline">100% offline</span>
+        <span data-i18n="pill_price">Free world, no subscription</span>
+        <span data-i18n="pill_bilingual">English &amp; German voices</span>
+      </div>
+      <div class="hero-banner-wrap">
+        <img id="hero-banner" src="assets/hero-en.webp" alt="Bumpi 12 Picture-Book Worlds" width="1024" height="500" />
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#beta" data-i18n="hero_cta_beta">Join the Closed Beta ↓</a>
+        <a class="btn btn-ghost" href="#screenshots" data-i18n="hero_cta_peek">Peek inside ↓</a>
+      </div>
+    </header>
+
+    <section id="beta" class="beta-card">
+      <span class="pill pill-sage" data-i18n="beta_pill">Closed beta · Android</span>
+      <h2 data-i18n="beta_title">Help us test Bumpi</h2>
+      <p class="beta-sub" data-i18n="beta_sub">Help a dad launch Bumpi. Get the full version free.</p>
+      <div class="beta-grid">
+        <div class="beta-step">
+          <div class="beta-step-num" data-i18n="beta_s1_num">Step 1 · Join group</div>
+          <p data-i18n="beta_s1_desc">Join with the Google account on your phone.</p>
+          <div class="beta-btn-row">
+            <a class="btn btn-primary" data-i18n="beta_s1_cta" href="https://groups.google.com/g/bumpi-testers" target="_blank" rel="noopener">1. Join the group →</a>
+          </div>
+        </div>
+        <div class="beta-step">
+          <div class="beta-step-num" data-i18n="beta_s2_num">Step 2 · Opt in &amp; install</div>
+          <p data-i18n="beta_s2_desc">Tap the link, then “Become a tester”.</p>
+          <div class="beta-btn-row">
+            <a class="btn btn-gold" data-i18n="beta_s2_optin" href="https://play.google.com/apps/testing/com.chronoplay.bumpi" target="_blank" rel="noopener">2. Become a tester →</a>
+            <a class="btn btn-ghost" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.bumpi" target="_blank" rel="noopener">Open in Play Store →</a>
+          </div>
+        </div>
+        <div class="beta-step">
+          <div class="beta-step-num" data-i18n="beta_s3_num">Step 3 · 14 days &amp; free code</div>
+          <p data-i18n="beta_s3_desc">Keep Bumpi 14 days, then email me for your free full-version code (€3.99 value).</p>
+          <div class="beta-btn-row">
+            <a class="btn btn-ghost" id="beta-code-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com">Email for your free code →</a>
+          </div>
+        </div>
+      </div>
+      <p class="beta-tip" data-i18n="beta_tip">Link not working? Open it in Chrome with the same Google account.</p>
+    </section>
+
+    <section id="screenshots">
+      <div class="sec-head">
+        <h2 data-i18n="screens_title">A peek inside Bumpi</h2>
+        <p data-i18n="screens_sub">Real screens. Big pictures. Little fingers welcome.</p>
+      </div>
+      <div class="shots-grid">
+        <figure class="shot-card" data-shot="01"><img data-shot-img="01" src="assets/shot-01-en.webp" alt="Twelve worlds" loading="lazy" /><figcaption data-i18n="cap_1">Twelve worlds to explore</figcaption></figure>
+        <figure class="shot-card" data-shot="02"><img data-shot-img="02" src="assets/shot-02-en.webp" alt="Phonics A to Z" loading="lazy" /><figcaption data-i18n="cap_2">Phonics A–Z &amp; letter sounds</figcaption></figure>
+        <figure class="shot-card" data-shot="03"><img data-shot-img="03" src="assets/shot-03-en.webp" alt="Counting 1 to 10" loading="lazy" /><figcaption data-i18n="cap_3">Counting &amp; numbers 1–10</figcaption></figure>
+        <figure class="shot-card" data-shot="04"><img data-shot-img="04" src="assets/shot-04-en.webp" alt="36 Jigsaw Puzzles" loading="lazy" /><figcaption data-i18n="cap_4">36 puzzles from 4 to 20 pieces</figcaption></figure>
+        <figure class="shot-card" data-shot="05"><img data-shot-img="05" src="assets/shot-05-en.webp" alt="Logic and pre-coding" loading="lazy" /><figcaption data-i18n="cap_5">Logic, patterns &amp; pre-coding</figcaption></figure>
+        <figure class="shot-card" data-shot="06"><img data-shot-img="06" src="assets/shot-06-en.webp" alt="Creative studio and music" loading="lazy" /><figcaption data-i18n="cap_6">Painting, music &amp; imagination</figcaption></figure>
+        <figure class="shot-card" data-shot="07"><img data-shot-img="07" src="assets/shot-07-en.webp" alt="Bilingual typing" loading="lazy" /><figcaption data-i18n="cap_7">English, German &amp; first typing</figcaption></figure>
+        <figure class="shot-card" data-shot="08"><img data-shot-img="08" src="assets/shot-08-en.webp" alt="Parent corner" loading="lazy" /><figcaption data-i18n="cap_8">A quiet corner for parents</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="worlds">
+      <div class="sec-head">
+        <h2 data-i18n="worlds_title">Twelve worlds, one small app</h2>
+        <p data-i18n="worlds_sub">12 worlds, 96 mini-games, 36 puzzles.</p>
+      </div>
+      <div class="worlds-grid">
+        <article class="world-card" style="--w-accent:#40C057"><div class="world-head"><h3 class="world-title" data-i18n="w1_title">Forest Village</h3><span class="world-badge badge-free" data-i18n="free_badge">Free forever</span></div><p data-i18n="w1_desc">8 games in the woods — free forever.</p></article>
+        <article class="world-card" style="--w-accent:#22B8CF"><div class="world-head"><h3 class="world-title" data-i18n="w2_title">Animal Clinic</h3></div><p data-i18n="w2_desc">Little vets care for animal friends.</p></article>
+        <article class="world-card" style="--w-accent:#9775FA"><div class="world-head"><h3 class="world-title" data-i18n="w3_title">Magic Realm</h3></div><p data-i18n="w3_desc">Magic, potions &amp; music for big imaginations.</p></article>
+        <article class="world-card" style="--w-accent:#3B5BDB"><div class="world-head"><h3 class="world-title" data-i18n="w4_title">Space Explorers</h3></div><p data-i18n="w4_desc">Off to the stars — back by dinner!</p></article>
+        <article class="world-card" style="--w-accent:#0C8599"><div class="world-head"><h3 class="world-title" data-i18n="w5_title">Ocean Cove</h3></div><p data-i18n="w5_desc">Dive in and meet ocean friends.</p></article>
+        <article class="world-card" style="--w-accent:#E67700"><div class="world-head"><h3 class="world-title" data-i18n="w6_title">Sunny Farm</h3></div><p data-i18n="w6_desc">Good morning, farm! Animals, rhymes &amp; shop.</p></article>
+        <article class="world-card" style="--w-accent:#D6336C"><div class="world-head"><h3 class="world-title" data-i18n="w7_title">Creative Studio</h3></div><p data-i18n="w7_desc">Colours &amp; music — no mess on the table.</p></article>
+        <article class="world-card" style="--w-accent:#D9480F"><div class="world-head"><h3 class="world-title" data-i18n="w8_title">Helpers Town</h3></div><p data-i18n="w8_desc">Fire trucks, ice cream &amp; town heroes.</p></article>
+        <article class="world-card" style="--w-accent:#2B8A3E"><div class="world-head"><h3 class="world-title" data-i18n="w9_title">Dino Valley</h3></div><p data-i18n="w9_desc">For kids who say “Triceratops” before “please”.</p></article>
+        <article class="world-card" style="--w-accent:#C92A2A"><div class="world-head"><h3 class="world-title" data-i18n="w10_title">Christmas World</h3><span class="world-badge badge-seasonal" data-i18n="seasonal_badge">Seasonal</span></div><p data-i18n="w10_desc">Cosy waiting time until Christmas.</p></article>
+        <article class="world-card" style="--w-accent:#E64980"><div class="world-head"><h3 class="world-title" data-i18n="w11_title">Easter Meadow</h3><span class="world-badge badge-seasonal" data-i18n="seasonal_badge">Seasonal</span></div><p data-i18n="w11_desc">Spring eggs hiding in the grass.</p></article>
+        <article class="world-card" style="--w-accent:#AE3EC9"><div class="world-head"><h3 class="world-title" data-i18n="w12_title">Birthday Party</h3><span class="world-badge badge-seasonal" data-i18n="seasonal_badge">Seasonal</span></div><p data-i18n="w12_desc">Cake, candles &amp; a party for them.</p></article>
+      </div>
+    </section>
+
+    <section id="parents">
+      <div class="sec-head">
+        <h2 data-i18n="parents_title">Good for kids, easy on parents</h2>
+        <p data-i18n="parents_sub">Built the way I want it for kids.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🛡️</div><h3 data-i18n="p1_title">No ads, no tracking</h3><p data-i18n="p1_desc">0 ads. 0 tracking. Just play.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">✈️</div><h3 data-i18n="p2_title">Works without internet</h3><p data-i18n="p2_desc">Works on planes, in cars, at Grandma's.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">💛</div><h3 data-i18n="p3_title">Pay once, keep it forever</h3><p data-i18n="p3_desc">€3.99 once. No subscription. Parent math gate included.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🌙</div><h3 data-i18n="p4_title">A gentle end to playtime</h3><p data-i18n="p4_desc">Bedtime timer and calm evening mode for easier goodnights.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🎙️</div><h3 data-i18n="p5_title">Two languages, real voices</h3><p data-i18n="p5_desc">Real studio voices in German and English.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🌱</div><h3 data-i18n="p6_title">Play together, stay in the app</h3><p data-i18n="p6_desc">Montessori tips for you, kid-lock for little fingers.</p></div>
+      </div>
+    </section>
+
+    <section class="support-card" id="contact">
+      <div>
+        <h3 data-i18n="support_title">Questions? Just write to us</h3>
+        <p data-i18n="support_desc">Question or idea? Write to me: chronoplay.support@gmail.com</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:chronoplay.support@gmail.com">✉ chronoplay.support@gmail.com</a>
+    </section>
+
+    <footer>
+      <div data-i18n="footer_copy">© 2026 Bumpi by ChronoPlay. Made with love in Austria.</div>
+      <div>
+        <a id="privacy-link" data-i18n="footer_privacy" href="../bumpi-privacy.html#english">Privacy Policy &amp; Children's Privacy</a>
+        &nbsp;·&nbsp;
+        <a id="arcade-link" data-i18n="footer_arcade" href="../index.html">ChronoPlay Arcade (Wear OS)</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        en: {
+          page_title: "Bumpi – Calm Learning App for Ages 2–6",
+          page_desc: "12 picture-book worlds and 96 mini-games for ages 2–6. Offline, no ads, no tracking. Made by a dad in Austria.",
+          hero_pill: "Made by a dad for his daughter",
+          hero_title: "Small games for curious kids",
+          hero_sub: "12 picture-book worlds for ages 2–6. No ads. No internet. Made by a dad.",
+          pill_age: "Ages 2–6",
+          pill_offline: "100% offline",
+          pill_price: "Free world, no subscription",
+          pill_bilingual: "English & German voices",
+          hero_cta_beta: "Join the Closed Beta ↓",
+          hero_cta_peek: "Peek inside ↓",
+          beta_pill: "Closed beta · Android",
+          beta_title: "Help us test Bumpi",
+          beta_sub: "3 small steps for you — and the full version is my thank-you gift.",
+          beta_s1_num: "Step 1 · Join group",
+          beta_s1_desc: "Join with the Google account on your phone.",
+          beta_s1_cta: "1. Join the group →",
+          beta_s2_num: "Step 2 · Opt in & install",
+          beta_s2_desc: "Tap the link, then “Become a tester”.",
+          beta_s2_optin: "2. Become a tester →",
+          beta_s2_store: "Open in Play Store →",
+          beta_s3_num: "Step 3 · 14 days & free code",
+          beta_s3_desc: "Keep Bumpi 14 days, then email me for your free full-version code (€3.99 value).",
+          beta_s3_cta: "Email for your free code →",
+          beta_tip: "Link not working? Open it in Chrome with the same Google account.",
+          screens_title: "A peek inside Bumpi",
+          screens_sub: "Real screens. Big pictures. Little fingers welcome.",
+          cap_1: "Twelve worlds to explore",
+          cap_2: "Phonics A–Z & letter sounds",
+          cap_3: "Counting & numbers 1–10",
+          cap_4: "36 puzzles from 4 to 20 pieces",
+          cap_5: "Logic, patterns & pre-coding",
+          cap_6: "Painting, music & imagination",
+          cap_7: "English, German & first typing",
+          cap_8: "A quiet corner for parents",
+          worlds_title: "Twelve worlds, one small app",
+          worlds_sub: "12 worlds, 96 mini-games, 36 puzzles.",
+          free_badge: "Free forever",
+          seasonal_badge: "Seasonal",
+          w1_title: "Forest Village",
+          w2_title: "Animal Clinic",
+          w3_title: "Magic Realm",
+          w4_title: "Space Explorers",
+          w5_title: "Ocean Cove",
+          w6_title: "Sunny Farm",
+          w7_title: "Creative Studio",
+          w8_title: "Helpers Town",
+          w9_title: "Dino Valley",
+          w10_title: "Christmas World",
+          w11_title: "Easter Meadow",
+          w12_title: "Birthday Party",
+          w1_desc: "8 games in the woods — free forever.",
+          w2_desc: "Little vets care for animal friends.",
+          w3_desc: "Magic, potions & music for big imaginations.",
+          w4_desc: "Off to the stars — back by dinner!",
+          w5_desc: "Dive in and meet ocean friends.",
+          w6_desc: "Good morning, farm! Animals, rhymes & shop.",
+          w7_desc: "Colours & music — no mess on the table.",
+          w8_desc: "Fire trucks, ice cream & town heroes.",
+          w9_desc: "For kids who say “Triceratops” before “please”.",
+          w10_desc: "Cosy waiting time until Christmas.",
+          w11_desc: "Spring eggs hiding in the grass.",
+          w12_desc: "Cake, candles & a party for them.",
+          parents_title: "Good for kids, easy on parents",
+          parents_sub: "Built the way I want it for kids.",
+          p1_title: "No ads, no tracking",
+          p1_desc: "0 ads, 0 tracking, 0 data collected (COPPA & GDPR-K).",
+          p2_title: "Works without internet",
+          p2_desc: "Works on planes, in cars, at Grandma's.",
+          p3_title: "Pay once, keep it forever",
+          p3_desc: "€3.99 once. No subscription. Parent math gate included.",
+          p4_title: "A gentle end to playtime",
+          p4_desc: "Bedtime timer and calm evening mode for easier goodnights.",
+          p5_title: "Two languages, real voices",
+          p5_desc: "Warm studio voices in English & German (+ Bilingual Echo).",
+          p6_title: "Play together, stay in the app",
+          p6_desc: "Montessori tips for you, kid-lock for little fingers.",
+          support_title: "Questions? Just write to us",
+          support_desc: "Question or idea? Write to me: chronoplay.support@gmail.com",
+          footer_copy: "© 2026 Bumpi by ChronoPlay. Made with love in Austria.",
+          footer_privacy: "Privacy Policy & Children's Privacy",
+          footer_arcade: "ChronoPlay Arcade (Wear OS)"
+        },
+        de: {
+          page_title: "Bumpi – Ruhige Lern-App für Kinder 2–6",
+          page_desc: "12 Bilderbuch-Welten und 96 Minispiele für Kinder von 2 bis 6. Offline, ohne Werbung, ohne Tracking. Von einem Papa aus Österreich.",
+          hero_pill: "Vom Papa für seine Tochter gemacht",
+          hero_title: "Kleine Spiele für neugierige Kinder",
+          hero_sub: "12 Bilderbuch-Welten für Kinder von 2–6. Ohne Werbung, ohne Internet. Vom Papa gemacht.",
+          pill_age: "2–6 Jahre",
+          pill_offline: "100 % offline",
+          pill_price: "Gratis-Welt, kein Abo",
+          pill_bilingual: "Stimmen auf Deutsch & Englisch",
+          hero_cta_beta: "Zur geschlossenen Beta ↓",
+          hero_cta_peek: "Reinschauen ↓",
+          beta_pill: "Geschlossene Beta · Android",
+          beta_title: "Hilf uns, Bumpi zu testen",
+          beta_sub: "3 kleine Schritte für dich – und die Vollversion ist mein Dankeschön.",
+          beta_s1_num: "Schritt 1 · Gruppe beitreten",
+          beta_s1_desc: "Mit dem Google-Konto deines Handys beitreten.",
+          beta_s1_cta: "1. Gruppe beitreten →",
+          beta_s2_num: "Schritt 2 · Zusagen & installieren",
+          beta_s2_desc: "Link öffnen und „Tester werden“ antippen.",
+          beta_s2_optin: "2. Tester werden →",
+          beta_s2_store: "Im Play Store öffnen →",
+          beta_s3_num: "Schritt 3 · 14 Tage & Gratis-Code",
+          beta_s3_desc: "14 Tage installiert lassen, dann mailen: Gratis-Code für alle 12 Welten (Wert 3,99 €).",
+          beta_s3_cta: "Gratis-Code per E-Mail anfordern →",
+          beta_tip: "Link geht nicht? In Chrome öffnen, mit demselben Google-Konto.",
+          screens_title: "Ein Blick in Bumpi",
+          screens_sub: "Echte Bilder aus der App. Kleine Finger willkommen.",
+          cap_1: "Zwölf Welten zum Entdecken",
+          cap_2: "Buchstaben A–Z zum Hören",
+          cap_3: "Zählen & Zahlen 1–10",
+          cap_4: "36 Puzzles mit 4 bis 20 Teilen",
+          cap_5: "Logik, Muster & erste Pfade",
+          cap_6: "Malen, Musik & Fantasie",
+          cap_7: "Deutsch, Englisch & erstes Tippen",
+          cap_8: "Eine ruhige Ecke für Eltern",
+          worlds_title: "Zwölf Welten, eine kleine App",
+          worlds_sub: "12 Welten, 96 Minispiele, 36 Puzzles.",
+          free_badge: "Für immer gratis",
+          seasonal_badge: "Saisonal",
+          w1_title: "Wald-Dorf",
+          w2_title: "Tier-Praxis",
+          w3_title: "Zauber-Reich",
+          w4_title: "Entdecker-All",
+          w5_title: "Ozean-Bucht",
+          w6_title: "Sonnen-Bauernhof",
+          w7_title: "Künstler-Atelier",
+          w8_title: "Helfer-Stadt",
+          w9_title: "Dino-Forscher-Tal",
+          w10_title: "Weihnachts-Welt",
+          w11_title: "Oster-Wiese",
+          w12_title: "Geburtstags-Fest",
+          w1_desc: "8 Spiele im Wald – für immer gratis.",
+          w2_desc: "Kleine Tierärzte helfen tierischen Patienten.",
+          w3_desc: "Zaubertränke, Musik & viel Fantasie.",
+          w4_desc: "Ab zu den Sternen – zum Abendessen zurück!",
+          w5_desc: "Abtauchen zu den Freunden unter Wasser.",
+          w6_desc: "Tiere, Reime & der kleine Hofladen.",
+          w7_desc: "Farben & Musik – sauberer Küchentisch.",
+          w8_desc: "Feuerwehr, Eiswagen & Alltagshelden.",
+          w9_desc: "Für Kids, die „Triceratops“ vor „bitte“ sagen.",
+          w10_desc: "Gemütliches Warten aufs Christkind.",
+          w11_desc: "Bunte Eier im Frühlingsgras entdecken.",
+          w12_desc: "Torte, Kerzen & ein Fest fürs Kind.",
+          parents_title: "Schön für Kinder, entspannt für Eltern",
+          parents_sub: "So, wie ich es mir für Kinder wünsche.",
+          p1_title: "Keine Werbung, kein Tracking",
+          p1_desc: "0 Werbung, 0 Tracking, 0 Datenerhebung (COPPA & DSGVO).",
+          p2_title: "Läuft ganz ohne Internet",
+          p2_desc: "Läuft im Flugzeug, im Auto, bei Oma.",
+          p3_title: "Einmal zahlen, für immer behalten",
+          p3_desc: "Einmal 3,99 €. Kein Abo. Mit Rechen-Sperre für Eltern.",
+          p4_title: "Sanftes Ende der Spielzeit",
+          p4_desc: "Schlummer-Timer und ruhiger Abendmodus fürs leichtere Gutenacht.",
+          p5_title: "Zwei Sprachen, echte Stimmen",
+          p5_desc: "Warme Studio-Stimmen auf Deutsch & Englisch (+ Zweisprachig-Echo).",
+          p6_title: "Gemeinsam spielen, sicher in der App",
+          p6_desc: "Montessori-Tipps für dich, Kindersicherung für kleine Finger.",
+          support_title: "Fragen? Schreib uns einfach",
+          support_desc: "Frage oder Idee? Schreib mir: chronoplay.support@gmail.com",
+          footer_copy: "© 2026 Bumpi von ChronoPlay. Mit Liebe in Österreich gemacht.",
+          footer_privacy: "Datenschutz & Kinderschutz",
+          footer_arcade: "ChronoPlay Arcade (Wear OS)"
+        }
+      };
+
+      function detectInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get("lang") || "").toLowerCase();
+        if (urlLang === "de" || urlLang === "en") return urlLang;
+        try {
+          var saved = localStorage.getItem("bumpi_lang");
+          if (saved === "de" || saved === "en") return saved;
+        } catch (e) {}
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < langs.length; i++) {
+          if (String(langs[i]).toLowerCase().indexOf("de") === 0) return "de";
+        }
+        return "en";
+      }
+
+      function applyLang(lang, updateUrl) {
+        var dict = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+        document.title = dict.page_title;
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", dict.page_desc);
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        var heroImg = document.getElementById("hero-banner");
+        if (heroImg) heroImg.setAttribute("src", "assets/hero-" + lang + ".webp");
+        document.querySelectorAll("[data-shot-img]").forEach(function (img) {
+          var num = img.getAttribute("data-shot-img");
+          img.setAttribute("src", "assets/shot-" + num + "-" + lang + ".webp");
+        });
+
+        var priv = document.getElementById("privacy-link");
+        if (priv) priv.setAttribute("href", "../bumpi-privacy.html#" + (lang === "de" ? "deutsch" : "english"));
+        var arcade = document.getElementById("arcade-link");
+        if (arcade) arcade.setAttribute("href", "../index.html?lang=" + lang);
+        var back = document.getElementById("studio-back-link");
+        if (back) back.setAttribute("href", "../index.html?lang=" + lang);
+
+        var codeMail = document.getElementById("beta-code-mail");
+        if (codeMail) {
+          codeMail.setAttribute(
+            "href",
+            lang === "de"
+              ? "mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20%E2%80%94%20Gratis-Vollversions-Code&body=Hallo%20Bumpi%2C%0A%0Aich%20bin%20beim%20geschlossenen%20Test%20dabei%20und%20habe%20Bumpi%2014%20Tage%20getestet.%0AGer%C3%A4t%3A%20%0AFeedback%20%28optional%29%3A%20%0A%0ABitte%20schick%20mir%20meinen%20Gratis-Code%20f%C3%BCr%20alle%2012%20Welten!"
+              : "mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20%E2%80%94%20Free%20Full-Version%20Code&body=Hi%20Bumpi%2C%0A%0AI%20joined%20the%20closed%20beta%20and%20tested%20Bumpi%20for%2014%20days.%0ADevice%3A%20%0AFeedback%20%28optional%29%3A%20%0A%0APlease%20send%20me%20my%20free%20full-version%20code%20for%20all%2012%20worlds!"
+          );
+        }
+
+        document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === lang ? "true" : "false");
+        });
+
+        try { localStorage.setItem("bumpi_lang", lang); } catch (e) {}
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          window.history.replaceState({}, "", url.toString());
+        }
+      }
+
+      document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLang(btn.getAttribute("data-lang-btn"), true);
+        });
+      });
+
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbCap = document.getElementById("lightbox-caption");
+      document.querySelectorAll(".shot-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          var img = card.querySelector("img");
+          var cap = card.querySelector("figcaption");
+          if (!img) return;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = cap ? cap.textContent : "";
+          lb.classList.add("open");
+        });
+      });
+      lb.addEventListener("click", function () { lb.classList.remove("open"); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") lb.classList.remove("open");
+      });
+
+      applyLang(detectInitialLang(), false);
+    })();
+  </script>
+</body>
+</html>
