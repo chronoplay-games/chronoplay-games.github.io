@@ -158,6 +158,19 @@
       margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.18);
       color: var(--muted); font-size: 0.85rem;
     }
+    .iab-banner {
+      display: none;
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 215, 64, 0.2), rgba(245, 158, 11, 0.14));
+      border: 1.5px solid rgba(255, 215, 64, 0.65);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .iab-banner.show { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .iab-banner strong { color: var(--gold); }
+    .iab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .feedback-card {
       margin-top: 34px;
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(192, 132, 252, 0.12));
@@ -185,9 +198,17 @@
     }
     footer a, .support-card a.mail { color: var(--cyan); text-decoration: none; font-weight: 600; }
     @media (max-width: 780px) {
+      .wrap { padding: 14px 14px 44px; }
+      header { padding: 4px 0 18px; }
+      header h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); margin: 10px 0 8px; }
+      header p.sub { font-size: 0.94rem; margin-bottom: 12px; }
+      .studio-pills { gap: 6px; margin-bottom: 0; }
+      .studio-pills span { padding: 5px 10px; font-size: 0.76rem; }
+      .beta-card { padding: 18px 16px; margin-top: 14px; }
       .bundle { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .beta-layout { grid-template-columns: 1fr; }
-      .trailer-box { max-width: 340px; margin: 0 auto; }
+      .beta-steps { order: 1; }
+      .trailer-box { order: 2; max-width: 340px; margin: 4px auto 0; }
     }
   </style>
 </head>
@@ -200,11 +221,19 @@
       </div>
     </nav>
 
+    <div id="iab-banner" class="iab-banner" role="alert">
+      <span data-i18n-html="iab_msg"><strong>Opened inside Reddit/Facebook?</strong> Google Play beta links fail in in-app browsers. Open this page in your main browser (Chrome / Samsung Internet) first:</span>
+      <div class="iab-actions">
+        <a id="iab-chrome-btn" class="btn btn-gold" style="display:none; padding: 9px 14px; font-size: 0.85rem;" data-i18n="iab_open_chrome" href="#">Open in Browser →</a>
+        <button type="button" id="iab-copy-btn" class="btn btn-ghost" style="padding: 9px 14px; font-size: 0.85rem;" data-i18n="iab_copy">Copy Link</button>
+      </div>
+    </div>
+
     <header>
       <span class="pill" data-i18n="hero_pill">WEAR OS • 7 GAMES IN 1 APP • 100% OFFLINE • ZERO ADS</span>
       <h1>CHRONOPLAY ARCADE</h1>
       <p class="sub" data-i18n="hero_sub">
-        Seven handcrafted arcade, tower defense, space shooter, puzzle, dual-reality marble &amp; pinball games unified in one ultra-lightweight (~6.7 MB) Wear OS smartwatch app — with 339 levels, 59 bosses, 1-tap quick rounds, Wear OS Tile, digital crown, lock-on touch, tilt controls, Arcade Announcer &amp; dual Synth / Studio Hi-Fi soundtracks.
+        7 handcrafted offline Wear OS games (~6.7 MB) with 339 levels, 59 bosses, Quick-Launch Tile &amp; 2P Watch Duel — no ads, no tracking.
       </p>
       <div class="studio-pills">
         <span data-i18n="pill_watch">⌚ Built for Round Wear OS 3–6</span>
@@ -231,16 +260,16 @@
           <a class="btn btn-emerald" data-i18n="beta_s1_cta" href="https://groups.google.com/g/chronoplay-testers" target="_blank" rel="noopener">1. Join Google Group →</a>
         </div>
         <div class="beta-step">
-          <div class="beta-step-num" data-i18n="beta_s2_num">STEP 2 · OPT IN &amp; INSTALL</div>
-          <p data-i18n="beta_s2_desc">Tap "Become a tester" for ChronoPlay Arcade (all 7 games in 1 app), then install it onto your watch:</p>
+          <div class="beta-step-num" data-i18n="beta_s2_num">STEP 2 · OPT IN &amp; INSTALL ON WATCH</div>
+          <p data-i18n-html="beta_s2_desc">Tap <strong>"Become a tester"</strong>, then wait ~1 min. <strong>Watch-only app:</strong> if your phone says <em>"Not compatible"</em>, ignore it and tap <em>"Install on more devices"</em> → pick your watch (or search <strong>ChronoPlay Arcade</strong> in the Play Store on your watch).</p>
           <div class="beta-links">
-            <a class="btn btn-gold" data-i18n="beta_s2_arcade" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">2. Opt In: ChronoPlay Arcade →</a>
-            <a class="btn btn-ghost" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Direct Play Store Link →</a>
+            <a class="btn btn-gold" data-i18n="beta_s2_arcade" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">2. Opt In: Become a Tester →</a>
+            <a class="btn btn-ghost" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Install via Play Store ("More devices") →</a>
           </div>
         </div>
         <div class="beta-step">
-          <div class="beta-step-num" data-i18n="beta_s3_num">STEP 3 · INSTALL &amp; FREE ALL-7 PRO CODE</div>
-          <p data-i18n-html="beta_s3_desc"><strong>Watch-only app (after Step 2, wait ~1 min):</strong> Open Play Store <strong>directly on your watch</strong> and search <em>ChronoPlay Arcade</em> (or on your phone tap <em>"Install on more devices"</em> → pick your watch).<br /><strong>Free permanent All-7 PRO code ($13.99 value):</strong> Play 1 quick 60s round, then email <code>chronoplay.support@gmail.com</code> with your watch model &amp; favorite game → redeem on phone → tap <em>"Restore"</em> on your watch.</p>
+          <div class="beta-step-num" data-i18n="beta_s3_num">STEP 3 · PLAY 1 ROUND &amp; FREE ALL-7 PRO CODE</div>
+          <p data-i18n-html="beta_s3_desc">Play 1 quick 60s round on your watch, then email <code>chronoplay.support@gmail.com</code> (or reply to my post) with your watch model &amp; favorite game for a permanent <strong>All-7 PRO code ($13.99 value)</strong>. Redeem on your phone → open watch app → tap <em>"ALL 7 PRO"</em> → <em>"Restore Purchase"</em>.</p>
           <a class="btn" id="beta-pro-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20Beta%20%E2%80%94%20Free%20PRO%20Code&amp;body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%2C%20installed%20ChronoPlay%20Arcade%20on%20my%20watch%20and%20played%20a%20quick%20round.%0AWatch%20model%3A%20%0AFavorite%20%2F%20first%20game%20tried%3A%20%0A%0APlease%20send%20me%20a%20free%20All-7%20PRO%20code!">Claim Free PRO Code via Email →</a>
         </div>
         </div>
@@ -257,7 +286,7 @@
           All 7 Wear OS games — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — in one sleek ~6.7 MB watch app with our signature Horology Master Craft feel, 1-Tap Quick Rounds, Wear OS Tile, Watch Face Complication, 7-Day Streak &amp; 7×7 Jackpot, 100% Fair Bonus Shop &amp; Prestige Vault, Studio Rank, 2P Pass-the-Watch Duels, Arcade Announcer, Adaptive Synth &amp; Studio Hi-Fi soundtracks &amp; separate SFX/Music volume sliders. Play generously free across all 7 games, or unlock <strong>any single game PRO for $2.99</strong> — or <strong>ALL 7 GAMES PRO for $13.99 (Save 33%!)</strong>!
         </p>
         <div class="beta-links">
-          <a class="btn btn-gold" data-i18n="bundle_cta" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">Get ChronoPlay Arcade Beta →</a>
+          <a class="btn btn-gold" data-i18n="bundle_cta" href="#beta">Get ChronoPlay Arcade Beta ↑</a>
           <a class="btn btn-ghost" id="bundle-changelog-link" data-i18n="bundle_changelog_cta" href="changelog.html">What’s New (v8.2.3) →</a>
         </div>
       </div>
@@ -382,11 +411,14 @@
 
     <section class="feedback-card" id="feedback">
       <div>
-        <span class="pill" style="border-color: rgba(34, 211, 238, 0.5); color: var(--cyan); background: rgba(34, 211, 238, 0.12); margin-bottom: 8px;" data-i18n="feedback_pill">CLOSED BETA • 30-SECOND FEEDBACK</span>
-        <h3 data-i18n="feedback_title">Help Shape ChronoPlay</h3>
-        <p data-i18n="feedback_desc">Testing on Wear OS? Report a bug, suggest a feature, or tell us how controls &amp; difficulty feel on your smartwatch — no login required, takes 30 seconds.</p>
+        <span class="pill" style="border-color: rgba(34, 211, 238, 0.5); color: var(--cyan); background: rgba(34, 211, 238, 0.12); margin-bottom: 8px;" data-i18n="feedback_pill">CLOSED BETA • PLAY STORE PRIVATE FEEDBACK</span>
+        <h3 data-i18n="feedback_title">Leave 1 Sentence in Google Play (Helps Most!)</h3>
+        <p data-i18n-html="feedback_desc">Open the <strong>Google Play Store app</strong> on your phone (not Chrome) → search <strong>ChronoPlay Arcade</strong> (or tap below) → scroll down to <strong>"Private feedback to developer"</strong>. Even 1 honest sentence helps us pass Google's 14-day review!</p>
       </div>
-      <a class="btn btn-gold" id="feedback-cta" data-i18n="feedback_cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfVdPbioNNme_EBiQewpJsJ5SxjvvwOoGOROTVTJXIqc_YcsQ/viewform" target="_blank" rel="noopener">Open Beta Feedback Form →</a>
+      <div class="beta-links">
+        <a class="btn btn-gold" id="feedback-play-cta" data-i18n="feedback_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Open in Play Store App →</a>
+        <a class="btn btn-ghost" id="feedback-form-cta" data-i18n="feedback_form_cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfVdPbioNNme_EBiQewpJsJ5SxjvvwOoGOROTVTJXIqc_YcsQ/viewform" target="_blank" rel="noopener">Alternative: 20s Form →</a>
+      </div>
     </section>
 
     <section class="support-card" id="contact">
@@ -402,7 +434,7 @@
       <div>
         <a href="bumpi/">Bumpi (Kids 2–6)</a> &nbsp;·&nbsp;
         <a id="footer-changelog-link" data-i18n="footer_changelog" href="changelog.html">Release Notes</a> &nbsp;·&nbsp;
-        <a id="footer-feedback-link" data-i18n="footer_feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfVdPbioNNme_EBiQewpJsJ5SxjvvwOoGOROTVTJXIqc_YcsQ/viewform" target="_blank" rel="noopener">Beta Feedback</a> &nbsp;·&nbsp;
+        <a id="footer-feedback-link" data-i18n="footer_feedback" href="#feedback">Beta Feedback</a> &nbsp;·&nbsp;
         <a id="privacy-link" data-i18n="footer_privacy" href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
         <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a> &nbsp;·&nbsp;
         <a href="catalog.json">catalog.json</a>
@@ -422,28 +454,32 @@
           page_title: "ChronoPlay Arcade — 7 Offline, Ad-Free Wear OS Games in 1 Watch App",
           page_desc: "7 handcrafted, 100% offline, ad-free Wear OS smartwatch games in one lightweight app: PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin & SpaceCannon.",
           hero_pill: "WEAR OS • 7 GAMES IN 1 APP • 100% OFFLINE • ZERO ADS",
-          hero_sub: "Seven handcrafted arcade, puzzle, tower defense, space shooter, dual-reality marble & pinball games unified in one ultra-lightweight (~6.7 MB) Wear OS smartwatch app — with 339 levels, 59 bosses, 1-tap quick rounds, Wear OS Tile, digital crown, lock-on touch, tilt controls, Arcade Announcer & dual Synth / Studio Hi-Fi soundtracks.",
+          hero_sub: "7 handcrafted offline Wear OS games (~6.7 MB) with 339 levels, 59 bosses, Quick-Launch Tile & 2P Watch Duel — no ads, no tracking.",
+          iab_msg: "<strong>Opened inside Reddit/Facebook?</strong> Google Play beta links fail in in-app browsers. Open this page in your main browser (Chrome / Samsung Internet) first (or tap ⋮ → Open in Browser):",
+          iab_open_chrome: "Open in Browser →",
+          iab_copy: "Copy Link",
+          iab_copied: "Copied ✓",
           pill_watch: "⌚ Built for Round Wear OS 3–6",
           pill_music: "⚡ 60s Quick Rounds • 2P Watch Duel",
           pill_worlds: "✨ Daily 7×7 & 11 Languages",
           pill_privacy: "🔒 100% Offline • Zero Ads",
           beta_pill: "CLOSED BETA • 20-SECOND SETUP",
           beta_title: "Join the Free ChronoPlay Arcade Beta",
-          beta_sub: "Google Play requires a 14-day closed test before public launch. Opening from Reddit/Facebook? Tap ⋮ → Open in Chrome first so Play uses your watch's Google account:",
+          beta_sub: "Google Play requires a 14-day closed test before public launch. Opening from Reddit/Facebook? Tap ⋮ → Open in Browser first so Play uses your watch's Google account:",
           beta_s1_num: "STEP 1 · JOIN GROUP (ONCE)",
           beta_s1_desc: "Join our Google Tester Group — use the same Google account that is signed into Play Store on your phone/watch.",
           beta_s1_cta: "1. Join Google Group →",
-          beta_s2_num: "STEP 2 · OPT IN & INSTALL",
-          beta_s2_desc: "Tap \"Become a tester\" for ChronoPlay Arcade (all 7 games in 1 app), then install it onto your watch:",
-          beta_s2_arcade: "2. Opt In: ChronoPlay Arcade →",
-          beta_s2_store: "Direct Play Store Link →",
-          beta_s3_num: "STEP 3 · INSTALL & FREE ALL-7 PRO CODE",
-          beta_s3_desc: "<strong>Watch-only app (after Step 2, wait ~1 min):</strong> Open Play Store <strong>directly on your watch</strong> and search <em>ChronoPlay Arcade</em> (or on your phone tap <em>\"Install on more devices\"</em> → pick your watch).<br /><strong>Free permanent All-7 PRO code ($13.99 value):</strong> Play 1 quick 60s round, then email <code>chronoplay.support@gmail.com</code> with your watch model &amp; favorite game → redeem on phone → tap <em>\"Restore\"</em> on your watch.",
+          beta_s2_num: "STEP 2 · OPT IN & INSTALL ON WATCH",
+          beta_s2_desc: "Tap <strong>\"Become a tester\"</strong>, then wait ~1 min. <strong>Watch-only app:</strong> if your phone says <em>\"Not compatible\"</em>, ignore it and tap <em>\"Install on more devices\"</em> → pick your watch (or search <strong>ChronoPlay Arcade</strong> in the Play Store on your watch).",
+          beta_s2_arcade: "2. Opt In: Become a Tester →",
+          beta_s2_store: "Install via Play Store (\"More devices\") →",
+          beta_s3_num: "STEP 3 · PLAY 1 ROUND & FREE ALL-7 PRO CODE",
+          beta_s3_desc: "Play 1 quick 60s round on your watch, then email <code>chronoplay.support@gmail.com</code> (or reply to my post) with your watch model &amp; favorite game for a permanent <strong>All-7 PRO code ($13.99 value)</strong>. Redeem on your phone → open watch app → tap <em>\"ALL 7 PRO\"</em> → <em>\"Restore Purchase\"</em>.",
           beta_s3_cta: "Claim Free PRO Code via Email →",
-          beta_tip: "Tip: Add the ChronoPlay Tile on your watch, play a quick 60s Daily round every few days over 14 days, and leave a 1-sentence note in Play Store \"Private feedback to developer\" — thank you!",
+          beta_tip: "Tip: Add the ChronoPlay Tile on your watch, play a quick 60s Daily round every few days over 14 days, and leave a 1-sentence note in the Play Store app under \"Private feedback to developer\" — thank you!",
           bundle_pill: "ALL 7 GAMES IN 1 APP • ~6.7 MB • v8.2.3",
           bundle_desc: "All 7 Wear OS games — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — in one sleek ~6.7 MB watch app with our signature Horology Master Craft feel, 1-Tap Quick Rounds, Wear OS Tile, Watch Face Complication, 7-Day Streak &amp; 7×7 Jackpot, 100% Fair Bonus Shop &amp; Prestige Vault, Studio Rank, 2P Pass-the-Watch Duels, Arcade Announcer, Adaptive Synth &amp; Studio Hi-Fi soundtracks &amp; separate SFX/Music volume sliders. Play generously free across all 7 games, or unlock <strong>any single game PRO for $2.99</strong> — or <strong>ALL 7 GAMES PRO for $13.99 (Save 33%!)</strong>!",
-          bundle_cta: "Get ChronoPlay Arcade Beta →",
+          bundle_cta: "Get ChronoPlay Arcade Beta ↑",
           bundle_changelog_cta: "What’s New (v8.2.3) →",
           lasercut_tag: "INCLUDED · LASER SLICER",
           lasercut_desc: "Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless, Daily Dial &amp; Levels 1–10. PRO adds 42 Levels, 6 Bosses &amp; 20+ Chromatic Cosmetics.",
@@ -461,10 +497,11 @@
           spacecannon_desc: "<strong>60-sector 360° cosmic turret action</strong> with stackable Multishot, Plasma, Piercing &amp; Rocket upgrades, dynamic Health &amp; Armor rings, Hyper-Nova &amp; 8 space bosses. Free Sector I (10 levels), Daily &amp; Endless. PRO unlocks all 60 sectors &amp; hull skins.",
           price_pro: "Free in Arcade • $2.99 PRO or $13.99 All 7 (-33%)",
           play_cta: "Play in ChronoPlay Arcade ↑",
-          feedback_pill: "CLOSED BETA • 30-SECOND FEEDBACK",
-          feedback_title: "Help Shape ChronoPlay",
-          feedback_desc: "Testing on Wear OS? Report a bug, suggest a feature, or tell us how controls & difficulty feel on your smartwatch — no login required, takes 30 seconds.",
-          feedback_cta: "Open Beta Feedback Form →",
+          feedback_pill: "CLOSED BETA • PLAY STORE PRIVATE FEEDBACK",
+          feedback_title: "Leave 1 Sentence in Google Play (Helps Most!)",
+          feedback_desc: "Open the <strong>Google Play Store app</strong> on your phone (not Chrome) → search <strong>ChronoPlay Arcade</strong> (or tap below) → scroll down to <strong>\"Private feedback to developer\"</strong>. Even 1 honest sentence helps us pass Google's 14-day review!",
+          feedback_cta: "Open in Play Store App →",
+          feedback_form_cta: "Alternative: 20s Form →",
           support_title: "Developer Support & Contact",
           support_desc: "Questions, feedback, Wear OS device compatibility or purchase restore help? Reach ChronoPlay Games directly:",
           footer_copy: "© 2026 ChronoPlay Games — Independent Wear OS Studio",
@@ -476,28 +513,32 @@
           page_title: "ChronoPlay Arcade — 7 werbefreie Offline-Wear-OS-Spiele in 1 App",
           page_desc: "7 handgefertigte, 100 % offline spielbare und werbefreie Wear-OS-Smartwatch-Spiele in einer federleichten App: PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin & SpaceCannon.",
           hero_pill: "WEAR OS • 7 SPIELE IN 1 APP • 100 % OFFLINE • ZERO WERBUNG",
-          hero_sub: "Sieben handgefertigte Arcade-, Puzzle-, Tower-Defense-, Space-Shooter-, Kugel- und Flipperspiele vereint in einer federleichten (~6,7 MB) Wear-OS-App — mit 339 Leveln, 59 Bossen, 1-Tap-Schnellrunden, Wear-OS-Kachel, digitaler Krone, Lock-on-Touch, Neigungssteuerung, Arcade-Ansager & Dual-Sound-Engine (Synth / Studio Hi-Fi).",
+          hero_sub: "7 handgefertigte Offline-Wear-OS-Spiele (~6,7 MB) mit 339 Leveln, 59 Bossen, Quick-Launch-Kachel & 2P-Watch-Duell — ohne Werbung und Tracking.",
+          iab_msg: "<strong>In Reddit/Facebook geöffnet?</strong> Google-Play-Beta-Links scheitern oft im In-App-Browser. Öffne die Seite zuerst in deinem Browser (Chrome / Samsung Internet) oder tippe ⋮ → Im Browser öffnen:",
+          iab_open_chrome: "Im Browser öffnen →",
+          iab_copy: "Link kopieren",
+          iab_copied: "Kopiert ✓",
           pill_watch: "⌚ Für runde Wear-OS-Uhren (3–6)",
           pill_music: "⚡ 60s-Schnellrunden • 2P-Watch-Duell",
           pill_worlds: "✨ Daily 7×7 & 11 Sprachen",
           pill_privacy: "🔒 100 % Offline • Keine Werbung",
           beta_pill: "CLOSED BETA • IN 20 SEKUNDEN DABEI",
           beta_title: "Kostenloser ChronoPlay Arcade Beta beitreten",
-          beta_sub: "Google Play verlangt vor dem Start 14 Tage geschlossenen Test. Aus Reddit/Facebook geöffnet? Tippe erst ⋮ → In Chrome öffnen, damit Play dein Watch-Konto nutzt:",
+          beta_sub: "Google Play verlangt vor dem Start 14 Tage geschlossenen Test. Aus Reddit/Facebook geöffnet? Tippe erst ⋮ → Im Browser öffnen, damit Play dein Watch-Konto nutzt:",
           beta_s1_num: "SCHRITT 1 · GRUPPE BEITRETEN (EINMALIG)",
           beta_s1_desc: "Tritt unserer Google-Tester-Gruppe bei — mit demselben Google-Konto, das im Play Store auf deinem Handy/deiner Uhr aktiv ist.",
           beta_s1_cta: "1. Google-Gruppe beitreten →",
-          beta_s2_num: "SCHRITT 2 · ANMELDEN & INSTALLIEREN",
-          beta_s2_desc: "Tippe bei ChronoPlay Arcade (alle 7 Spiele in 1 App) auf „Tester werden“ und installiere sie auf deiner Uhr:",
-          beta_s2_arcade: "2. Anmelden: ChronoPlay Arcade →",
-          beta_s2_store: "Direkt im Play Store öffnen →",
-          beta_s3_num: "SCHRITT 3 · INSTALL & GRATIS ALL-7-PRO-CODE",
-          beta_s3_desc: "<strong>Reine Watch-App (nach Schritt 2 ca. 1 Min. warten):</strong> Öffne den Play Store <strong>direkt auf deiner Uhr</strong> und suche nach <em>ChronoPlay Arcade</em> (oder am Handy <em>„Auf weiteren Geräten installieren“</em> → deine Uhr wählen).<br /><strong>Dauerhafter Gratis-All-7-PRO-Code (13,99 €):</strong> 1 kurze 60s-Runde spielen &amp; Uhr-Modell + Lieblingsspiel an <code>chronoplay.support@gmail.com</code> mailen → am Handy einlösen → auf der Uhr <em>„Wiederherstellen“</em> tippen.",
+          beta_s2_num: "SCHRITT 2 · ANMELDEN & AUF UHR INSTALLIEREN",
+          beta_s2_desc: "Tippe auf <strong>„Tester werden“</strong> und warte ~1 Min. <strong>Reine Watch-App:</strong> falls am Handy <em>„Nicht kompatibel“</em> steht, einfach ignorieren und <em>„Auf weiteren Geräten installieren“</em> → deine Uhr wählen (oder auf der Uhr im Play Store <strong>ChronoPlay Arcade</strong> suchen).",
+          beta_s2_arcade: "2. Anmelden: Tester werden →",
+          beta_s2_store: "Im Play Store („Weitere Geräte“) →",
+          beta_s3_num: "SCHRITT 3 · 1 RUNDE SPIELEN & ALL-7-PRO-CODE",
+          beta_s3_desc: "Spiel 1 kurze 60s-Runde auf deiner Uhr, dann schick dein Uhr-Modell &amp; Lieblingsspiel an <code>chronoplay.support@gmail.com</code> (oder antworte auf meinen Post) für deinen dauerhaften <strong>All-7-PRO-Code (13,99 €)</strong>. Am Handy einlösen → Watch-App → <em>„ALLE 7 PRO“</em> → <em>„Kauf wiederherstellen“</em>.",
           beta_s3_cta: "Gratis-PRO-Code per Mail anfordern →",
-          beta_tip: "Tipp: Leg dir die ChronoPlay-Kachel (Tile) auf die Uhr, spiel über 14 Tage alle paar Tage eine 60s-Daily-Runde und lass 1 kurzen Satz im Play Store unter „Privates Feedback für den Entwickler“ da — danke!",
+          beta_tip: "Tipp: Leg dir die ChronoPlay-Kachel (Tile) auf die Uhr, spiel über 14 Tage alle paar Tage eine 60s-Daily-Runde und lass 1 kurzen Satz in der Play-Store-App unter „Privates Feedback für den Entwickler“ da — danke!",
           bundle_pill: "ALLE 7 SPIELE IN 1 APP • ~6,7 MB • v8.2.3",
           bundle_desc: "Alle 7 Wear-OS-Spiele — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — in einer federleichten ~6,7-MB-App mit Horology-Master-Craft-Spielgefühl, 1-Tap-Schnellrunden, Wear-OS-Kachel, Zifferblatt-Komplikation, 7-Tage-Streak &amp; 7×7-Jackpot, 100 % fairem Bonus-Shop &amp; Prestige-Tresor, Studio-Rang, 2P-Duell, Arcade-Ansager, Adaptiv-Synth &amp; Studio-Hi-Fi-Soundtracks sowie getrennten SFX-/Musik-Reglern. Spiele alle 7 Spiele gratis, oder schalte <strong>einzelne Spiele für 2,99 €</strong> — oder <strong>ALLE 7 SPIELE PRO für 13,99 € (33 % sparen!)</strong> frei!",
-          bundle_cta: "ChronoPlay Arcade Beta holen →",
+          bundle_cta: "ChronoPlay Arcade Beta holen ↑",
           bundle_changelog_cta: "Neu in v8.2.3 →",
           lasercut_tag: "ENTHALTEN · LASER-SLICER",
           lasercut_desc: "Schneide das Zifferblatt per drehbarer Krone frei und fange 5 Orb-Archetypen in <strong>12 animierten prozeduralen Welten</strong>. Gratis: Blitz 60s, Zen-Flow Endless, Daily Dial &amp; Level 1–10. PRO bietet 42 Level, 6 Bosse &amp; 20+ Chroma-Skins.",
@@ -515,10 +556,11 @@
           spacecannon_desc: "<strong>60-Sektoren-360°-Weltraum-Geschütz-Action</strong> mit stapelbaren Multishot-, Plasma-, Piercing- &amp; Raketen-Upgrades, dynamischen Lebens- &amp; Rüstungsringen, Hyper-Nova &amp; 8 Weltraum-Bossen. Gratis: Sektor I (10 Level), Daily &amp; Endlos. PRO schaltet alle 60 Sektoren &amp; Hüllen-Skins frei.",
           price_pro: "Gratis in Arcade • 2,99 € PRO oder 13,99 € Alle 7 (-33 %)",
           play_cta: "In ChronoPlay Arcade spielen ↑",
-          feedback_pill: "CLOSED BETA • 30-SEKUNDEN-FEEDBACK",
-          feedback_title: "Hilf mit, ChronoPlay perfekt zu machen",
-          feedback_desc: "Du testest auf Wear OS? Melde einen Bug, schlag ein Feature vor oder sag uns, wie sich Steuerung & Schwierigkeit auf deiner Uhr anfühlen — ohne Login, in 30 Sekunden erledigt.",
-          feedback_cta: "Beta-Feedback-Bogen öffnen →",
+          feedback_pill: "CLOSED BETA • PLAY STORE PRIVATES FEEDBACK",
+          feedback_title: "1 Satz im Google Play Store (hilft am meisten!)",
+          feedback_desc: "Öffne die <strong>Google Play Store App</strong> am Handy (nicht Chrome) → suche <strong>ChronoPlay Arcade</strong> (oder tippe unten) → scrolle zu <strong>„Privates Feedback für den Entwickler“</strong>. Schon 1 ehrlicher Satz hilft uns enorm durch Googles 14-Tage-Test!",
+          feedback_cta: "In Play Store App öffnen →",
+          feedback_form_cta: "Alternativ: 20s-Formular →",
           support_title: "Entwickler-Support & Kontakt",
           support_desc: "Fragen, Feedback, Wear-OS-Kompatibilität oder Hilfe beim Wiederherstellen von Käufen? Schreib ChronoPlay Games direkt:",
           footer_copy: "© 2026 ChronoPlay Games — Unabhängiges Wear-OS-Studio",
@@ -560,10 +602,23 @@
         });
 
         var fbUrl = FEEDBACK_URLS[lang] || FEEDBACK_URLS.en;
-        var fbCta = document.getElementById("feedback-cta");
-        var fbFooter = document.getElementById("footer-feedback-link");
-        if (fbCta) fbCta.setAttribute("href", fbUrl);
-        if (fbFooter) fbFooter.setAttribute("href", fbUrl);
+        var fbFormCta = document.getElementById("feedback-form-cta");
+        if (fbFormCta) fbFormCta.setAttribute("href", fbUrl);
+
+        var canonicalUrl = "https://chronoplay-games.github.io/?lang=" + lang;
+        var iabChrome = document.getElementById("iab-chrome-btn");
+        if (iabChrome) {
+          iabChrome.setAttribute(
+            "href",
+            "intent://chronoplay-games.github.io/?lang=" + lang + "#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(canonicalUrl) + ";end"
+          );
+        }
+        var iabCopy = document.getElementById("iab-copy-btn");
+        if (iabCopy) {
+          iabCopy.setAttribute("data-copy-url", canonicalUrl);
+          iabCopy.setAttribute("data-copied-label", dict.iab_copied || "Copied ✓");
+          iabCopy.setAttribute("data-default-label", dict.iab_copy || "Copy Link");
+        }
 
         var priv = document.getElementById("privacy-link");
         if (priv) priv.setAttribute("href", "privacy.html?lang=" + lang);
@@ -598,6 +653,54 @@
           applyLang(btn.getAttribute("data-lang-btn"), true);
         });
       });
+
+      (function initInAppBrowserHelper() {
+        var ua = navigator.userAgent || "";
+        var isIab = /Reddit|FBAN|FBAV|FB_IAB|Instagram|TikTok|BytedanceWebview|Line\/|Twitter|Snapchat|; wv\)/i.test(ua);
+        var banner = document.getElementById("iab-banner");
+        if (banner && isIab) {
+          banner.classList.add("show");
+          var chromeBtn = document.getElementById("iab-chrome-btn");
+          if (chromeBtn && /Android/i.test(ua)) {
+            chromeBtn.style.display = "inline-flex";
+          }
+        }
+        var copyBtn = document.getElementById("iab-copy-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var targetUrl = copyBtn.getAttribute("data-copy-url") || window.location.href;
+            var done = function () {
+              copyBtn.textContent = copyBtn.getAttribute("data-copied-label") || "Copied ✓";
+              setTimeout(function () {
+                copyBtn.textContent = copyBtn.getAttribute("data-default-label") || "Copy Link";
+              }, 2200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(targetUrl).then(done, function () {
+                var ta = document.createElement("textarea");
+                ta.value = targetUrl;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand("copy"); } catch (e) {}
+                document.body.removeChild(ta);
+                done();
+              });
+            } else {
+              var ta = document.createElement("textarea");
+              ta.value = targetUrl;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        }
+      })();
 
       applyLang(detectInitialLang(), false);
     })();
