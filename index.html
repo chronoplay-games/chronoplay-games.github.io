@@ -227,10 +227,17 @@
     </nav>
 
     <div id="iab-banner" class="iab-banner" role="alert">
-      <span data-i18n-html="iab_msg"><strong>Opened inside Reddit/Facebook?</strong> Google Play beta links fail in in-app browsers. Open this page in your main browser (Chrome / Samsung Internet) first:</span>
+      <span data-i18n-html="iab_msg"><strong>Opened inside Instagram, Facebook, Snapchat, LinkedIn or Reddit?</strong> Google Play beta links fail in in-app browsers. Open this page in Chrome first (or tap ⋮ / ⋯ → Open in Chrome):</span>
       <div class="iab-actions">
-        <a id="iab-chrome-btn" class="btn btn-gold" style="display:none; padding: 9px 14px; font-size: 0.85rem;" data-i18n="iab_open_chrome" href="#">Open in Browser →</a>
+        <a id="iab-chrome-btn" class="btn btn-gold" style="display:none; padding: 9px 14px; font-size: 0.85rem;" data-i18n="iab_open_chrome" href="#">Open in Chrome →</a>
         <button type="button" id="iab-copy-btn" class="btn btn-ghost" style="padding: 9px 14px; font-size: 0.85rem;" data-i18n="iab_copy">Copy Link</button>
+      </div>
+    </div>
+
+    <div id="ios-banner" class="iab-banner" role="status">
+      <span data-i18n-html="ios_msg"><strong>On iPhone or iPad?</strong> ChronoPlay Arcade is currently Android &amp; Wear OS only — feel free to forward this link to a friend with an Android phone!</span>
+      <div class="iab-actions">
+        <button type="button" id="ios-share-btn" class="btn btn-gold" style="padding: 9px 14px; font-size: 0.85rem;" data-i18n="ios_share">Forward to Android Friend →</button>
       </div>
     </div>
 
@@ -251,7 +258,7 @@
     <section id="beta" class="beta-card">
       <span class="pill" style="border-color: rgba(52, 211, 153, 0.55); color: var(--emerald); background: rgba(52, 211, 153, 0.12);" data-i18n="beta_pill">CLOSED BETA • 20-SECOND SETUP • NO SMARTWATCH REQUIRED</span>
       <h2 data-i18n="beta_title">Join the Free ChronoPlay Arcade Beta</h2>
-      <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;" data-i18n="beta_sub">Google Play requires a 14-day closed test before public launch. Now works directly on Android phones &amp; tablets (plus Wear OS watches!). Opening from Reddit/Facebook? Tap ⋮ → Open in Browser first:</p>
+      <p style="margin: 0; color: #cbd5e1; font-size: 0.94rem;" data-i18n="beta_sub">Google Play requires a 14-day closed test before public launch. Now works directly on Android phones &amp; tablets (plus Wear OS watches!). Opening from Instagram, Facebook, Snapchat, LinkedIn or Reddit? Tap ⋮ → Open in Chrome first:</p>
       <div class="beta-layout">
         <div class="trailer-box">
           <video autoplay muted loop playsinline controls preload="metadata" poster="assets/trailer-poster.jpg?v=82">
@@ -269,12 +276,12 @@
           <p data-i18n-html="beta_s2_desc">First tap <strong>"Become a tester"</strong>, then install <strong>ChronoPlay Arcade</strong> straight from Google Play onto your Android phone or tablet — no watch needed! Have a Wear OS watch? Install directly via the built-in 1-tap Watch Companion inside the phone app (progress syncs offline automatically).</p>
           <div class="beta-links">
             <a class="btn btn-gold" data-i18n="beta_s2_arcade" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">2. Opt In: Become a Tester →</a>
-            <a class="btn btn-ghost" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">3. Install on Google Play →</a>
+            <a class="btn btn-ghost" id="beta-store-cta" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">3. Install on Google Play →</a>
           </div>
         </div>
         <div class="beta-step">
           <div class="beta-step-num" data-i18n="beta_s3_num">STEP 3 · PLAY 1 ROUND &amp; FREE ALL-7 PRO CODE</div>
-          <p data-i18n-html="beta_s3_desc">Play 1 quick 60s round on your phone or watch, then email <code>chronoplay.support@gmail.com</code> (or reply to my post) with your device &amp; favorite game for a permanent <strong>All-7 PRO code ($13.99 value)</strong>. Redeem in Play Store → open app → tap <em>"ALL 7 PRO"</em> → <em>"Restore Purchase"</em>.</p>
+          <p data-i18n-html="beta_s3_desc">Play 1 quick 60s round on your phone or watch, then email <code>chronoplay.support@gmail.com</code> (or message me directly via WhatsApp/DM or reply to my post) with your device &amp; favorite game for a permanent <strong>All-7 PRO code ($13.99 value)</strong>. Redeem in Play Store → open app → tap <em>"ALL 7 PRO"</em> → <em>"Restore Purchase"</em>.</p>
           <a class="btn" id="beta-pro-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20Beta%20%E2%80%94%20Free%20PRO%20Code&amp;body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%2C%20installed%20ChronoPlay%20Arcade%20and%20played%20a%20quick%20round.%0ADevice%20(Phone%20%2F%20Tablet%20%2F%20Watch)%3A%20%0AFavorite%20%2F%20first%20game%20tried%3A%20%0A%0APlease%20send%20me%20a%20free%20All-7%20PRO%20code!">Claim Free PRO Code via Email →</a>
         </div>
         </div>
@@ -460,17 +467,20 @@
           page_desc: "7 handcrafted, 100% offline, ad-free arcade games for Android phones, tablets & Wear OS smartwatches: PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin & SpaceCannon.",
           hero_pill: "ANDROID PHONE, TABLET & WEAR OS • 7 GAMES IN 1 APP • ZERO ADS",
           hero_sub: "7 handcrafted offline arcade games with 339 levels & 59 bosses — playable on Android phones & tablets inside a watch-dial frame with Virtual Crown, AND on Wear OS watches!",
-          iab_msg: "<strong>Opened inside Reddit/Facebook?</strong> Google Play beta links fail in in-app browsers. Open this page in your main browser (Chrome / Samsung Internet) first (or tap ⋮ → Open in Browser):",
-          iab_open_chrome: "Open in Browser →",
+          iab_msg: "<strong>Opened inside Instagram, Facebook, Snapchat, LinkedIn or Reddit?</strong> Google Play beta links fail in in-app browsers. Open this page in Chrome first (or tap ⋮ / ⋯ → Open in Chrome):",
+          iab_open_chrome: "Open in Chrome →",
           iab_copy: "Copy Link",
           iab_copied: "Copied ✓",
+          ios_msg: "<strong>On iPhone or iPad?</strong> ChronoPlay Arcade is currently Android &amp; Wear OS only — feel free to forward this link to a friend with an Android phone!",
+          ios_share: "Forward to Android Friend →",
+          ios_shared: "Link Copied ✓",
           pill_watch: "📱 Android Phones, Tablets & ⌚ Wear OS",
           pill_music: "⚡ 60s Quick Rounds • 2P Pass-the-Device Duel",
           pill_worlds: "✨ Daily 7×7 & 11 Languages",
           pill_privacy: "🔒 100% Offline • Zero Ads",
           beta_pill: "CLOSED BETA • 20-SECOND SETUP • NO SMARTWATCH REQUIRED",
           beta_title: "Join the Free ChronoPlay Arcade Beta",
-          beta_sub: "Google Play requires a 14-day closed test before public launch. Now works directly on Android phones & tablets (plus Wear OS watches!). Opening from Reddit/Facebook? Tap ⋮ → Open in Browser first:",
+          beta_sub: "Google Play requires a 14-day closed test before public launch. Now works directly on Android phones & tablets (plus Wear OS watches!). Opening from Instagram, Facebook, Snapchat, LinkedIn or Reddit? Tap ⋮ → Open in Chrome first:",
           beta_s1_num: "STEP 1 · JOIN GROUP (ONCE)",
           beta_s1_desc: "Join our Google Tester Group — use the <strong>exact same Google account</strong> signed into Google Play on your Android phone/watch, then wait ~30 seconds before Step 2.",
           beta_s1_cta: "1. Join Google Group →",
@@ -479,7 +489,7 @@
           beta_s2_arcade: "2. Opt In: Become a Tester →",
           beta_s2_store: "3. Install on Google Play →",
           beta_s3_num: "STEP 3 · PLAY 1 ROUND & FREE ALL-7 PRO CODE",
-          beta_s3_desc: "Play 1 quick 60s round on your phone or watch, then email <code>chronoplay.support@gmail.com</code> (or reply to my post) with your device &amp; favorite game for a permanent <strong>All-7 PRO code ($13.99 value)</strong>. Redeem in Play Store → open app → tap <em>\"ALL 7 PRO\"</em> → <em>\"Restore Purchase\"</em>.",
+          beta_s3_desc: "Play 1 quick 60s round on your phone or watch, then email <code>chronoplay.support@gmail.com</code> (or message me directly via WhatsApp/DM or reply to my post) with your device &amp; favorite game for a permanent <strong>All-7 PRO code ($13.99 value)</strong>. Redeem in Play Store → open app → tap <em>\"ALL 7 PRO\"</em> → <em>\"Restore Purchase\"</em>.",
           beta_s3_cta: "Claim Free PRO Code via Email →",
           beta_tip: "Tip: Play a quick 60s Daily round every few days over 14 days and leave a 1-sentence note in the Play Store app under \"Private feedback to developer\" — thank you!",
           bundle_pill: "ALL 7 GAMES IN 1 APP • PHONE, TABLET & WEAR OS • v8.4.1",
@@ -519,17 +529,20 @@
           page_desc: "7 handgefertigte, 100 % offline spielbare und werbefreie Arcade-Spiele für Android-Smartphones, Tablets & Wear-OS-Smartwatches: PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin & SpaceCannon.",
           hero_pill: "ANDROID HANDY, TABLET & WEAR OS • 7 SPIELE IN 1 APP • ZERO WERBUNG",
           hero_sub: "7 handgefertigte Offline-Arcade-Spiele mit 339 Leveln & 59 Bossen — direkt spielbar auf Android-Handy & Tablet im Uhrenzifferblatt-Gehäuse mit Virtueller Krone UND auf Wear-OS-Uhren!",
-          iab_msg: "<strong>In Reddit/Facebook geöffnet?</strong> Google-Play-Beta-Links scheitern oft im In-App-Browser. Öffne die Seite zuerst in deinem Browser (Chrome / Samsung Internet) oder tippe ⋮ → Im Browser öffnen:",
-          iab_open_chrome: "Im Browser öffnen →",
+          iab_msg: "<strong>In Instagram, Facebook, Snapchat, LinkedIn oder Reddit geöffnet?</strong> Google-Play-Beta-Links scheitern im In-App-Browser. Öffne diese Seite zuerst in Chrome (oder tippe ⋮ / ⋯ → In Chrome öffnen):",
+          iab_open_chrome: "In Chrome öffnen →",
           iab_copy: "Link kopieren",
           iab_copied: "Kopiert ✓",
+          ios_msg: "<strong>Am iPhone oder iPad?</strong> ChronoPlay Arcade gibt es aktuell nur für Android &amp; Wear OS — leit den Link gern an jemanden mit Android-Handy weiter!",
+          ios_share: "An Android-Freund weiterleiten →",
+          ios_shared: "Link kopiert ✓",
           pill_watch: "📱 Android Handys, Tablets & ⌚ Wear OS",
           pill_music: "⚡ 60s-Schnellrunden • 2P-Duell",
           pill_worlds: "✨ Daily 7×7 & 11 Sprachen",
           pill_privacy: "🔒 100 % Offline • Keine Werbung",
           beta_pill: "CLOSED BETA • IN 20 SEKUNDEN DABEI • KEINE SMARTWATCH NÖTIG",
           beta_title: "Kostenloser ChronoPlay Arcade Beta beitreten",
-          beta_sub: "Google Play verlangt vor dem Start 14 Tage geschlossenen Test. Läuft jetzt direkt auf Android-Handys & Tablets (plus Wear-OS-Uhren!). Aus Reddit/Facebook geöffnet? Tippe erst ⋮ → Im Browser öffnen:",
+          beta_sub: "Google Play verlangt vor dem Start 14 Tage geschlossenen Test. Läuft jetzt direkt auf Android-Handys & Tablets (plus Wear-OS-Uhren!). Aus Instagram, Facebook, Snapchat, LinkedIn oder Reddit geöffnet? Tippe erst ⋮ → In Chrome öffnen:",
           beta_s1_num: "SCHRITT 1 · GRUPPE BEITRETEN (EINMALIG)",
           beta_s1_desc: "Tritt unserer Google-Tester-Gruppe bei — mit <strong>exakt demselben Google-Konto</strong>, das im Play Store auf deinem Android-Handy/deiner Uhr aktiv ist, und warte ca. 30 Sekunden vor Schritt 2.",
           beta_s1_cta: "1. Google-Gruppe beitreten →",
@@ -538,7 +551,7 @@
           beta_s2_arcade: "2. Anmelden: Tester werden →",
           beta_s2_store: "3. Im Google Play Store installieren →",
           beta_s3_num: "SCHRITT 3 · 1 RUNDE SPIELEN & ALL-7-PRO-CODE",
-          beta_s3_desc: "Spiel 1 kurze 60s-Runde auf deinem Handy oder deiner Uhr, dann schick dein Gerät &amp; Lieblingsspiel an <code>chronoplay.support@gmail.com</code> (oder antworte auf meinen Post) für deinen dauerhaften <strong>All-7-PRO-Code (13,99 €)</strong>. Im Play Store einlösen → App öffnen → <em>„ALLE 7 PRO“</em> → <em>„Kauf wiederherstellen“</em>.",
+          beta_s3_desc: "Spiel 1 kurze 60s-Runde auf deinem Handy oder deiner Uhr, dann schick dein Gerät &amp; Lieblingsspiel an <code>chronoplay.support@gmail.com</code> (oder schreib mir direkt per WhatsApp/DM bzw. unter meinem Post) für deinen dauerhaften <strong>All-7-PRO-Code (13,99 €)</strong>. Im Play Store einlösen → App öffnen → <em>„ALLE 7 PRO“</em> → <em>„Kauf wiederherstellen“</em>.",
           beta_s3_cta: "Gratis-PRO-Code per Mail anfordern →",
           beta_tip: "Tipp: Spiel über 14 Tage alle paar Tage eine 60s-Daily-Runde und lass 1 kurzen Satz in der Play-Store-App unter „Privates Feedback für den Entwickler“ da — danke!",
           bundle_pill: "ALLE 7 SPIELE IN 1 APP • HANDY, TABLET & WEAR OS • v8.4.1",
@@ -615,7 +628,7 @@
         if (iabChrome) {
           iabChrome.setAttribute(
             "href",
-            "intent://chronoplay-games.github.io/?lang=" + lang + "#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=" + encodeURIComponent(canonicalUrl) + ";end"
+            "intent://chronoplay-games.github.io/?lang=" + lang + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(canonicalUrl) + ";end"
           );
         }
         var iabCopy = document.getElementById("iab-copy-btn");
@@ -623,6 +636,13 @@
           iabCopy.setAttribute("data-copy-url", canonicalUrl);
           iabCopy.setAttribute("data-copied-label", dict.iab_copied || "Copied ✓");
           iabCopy.setAttribute("data-default-label", dict.iab_copy || "Copy Link");
+        }
+        var iosShare = document.getElementById("ios-share-btn");
+        if (iosShare) {
+          iosShare.setAttribute("data-share-url", canonicalUrl);
+          iosShare.setAttribute("data-share-title", dict.page_title || "ChronoPlay Arcade");
+          iosShare.setAttribute("data-shared-label", dict.ios_shared || "Link Copied ✓");
+          iosShare.setAttribute("data-default-label", dict.ios_share || "Forward to Android Friend →");
         }
 
         var priv = document.getElementById("privacy-link");
@@ -640,14 +660,16 @@
               : "mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20Beta%20%E2%80%94%20Free%20PRO%20Code&body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%2C%20installed%20ChronoPlay%20Arcade%20and%20played%20a%20quick%20round.%0ADevice%20(Phone%20%2F%20Tablet%20%2F%20Watch)%3A%20%0AFavorite%20%2F%20first%20game%20tried%3A%20%0A%0APlease%20send%20me%20a%20free%20All-7%20PRO%20code!"
           );
         }
-        var fbPlayCta = document.getElementById("feedback-play-cta");
-        if (fbPlayCta && /Android/i.test(navigator.userAgent || "")) {
-          fbPlayCta.setAttribute(
-            "href",
-            "intent://play.google.com/store/apps/details?id=com.chronoplay.arcade#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.chronoplay.arcade;end"
-          );
-          fbPlayCta.removeAttribute("target");
-          fbPlayCta.removeAttribute("rel");
+        if (/Android/i.test(navigator.userAgent || "")) {
+          var playStoreIntent = "intent://play.google.com/store/apps/details?id=com.chronoplay.arcade#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.chronoplay.arcade;end";
+          ["beta-store-cta", "feedback-play-cta"].forEach(function (ctaId) {
+            var el = document.getElementById(ctaId);
+            if (el) {
+              el.setAttribute("href", playStoreIntent);
+              el.removeAttribute("target");
+              el.removeAttribute("rel");
+            }
+          });
         }
 
         document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
@@ -670,47 +692,74 @@
 
       (function initInAppBrowserHelper() {
         var ua = navigator.userAgent || "";
-        var isIab = /Reddit|FBAN|FBAV|FB_IAB|Instagram|TikTok|BytedanceWebview|Line\/|Twitter|Snapchat|; wv\)/i.test(ua);
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var isIab = /Reddit|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|LinkedInApp|TikTok|BytedanceWebview|Line\/|Twitter|Snapchat|; wv\)/i.test(ua);
         var banner = document.getElementById("iab-banner");
-        if (banner && isIab) {
+        if (banner && isIab && !isIOS) {
           banner.classList.add("show");
           var chromeBtn = document.getElementById("iab-chrome-btn");
           if (chromeBtn && /Android/i.test(ua)) {
             chromeBtn.style.display = "inline-flex";
           }
         }
-        var copyBtn = document.getElementById("iab-copy-btn");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", function () {
-            var targetUrl = copyBtn.getAttribute("data-copy-url") || window.location.href;
-            var done = function () {
-              copyBtn.textContent = copyBtn.getAttribute("data-copied-label") || "Copied ✓";
-              setTimeout(function () {
-                copyBtn.textContent = copyBtn.getAttribute("data-default-label") || "Copy Link";
-              }, 2200);
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(targetUrl).then(done, function () {
-                var ta = document.createElement("textarea");
-                ta.value = targetUrl;
-                ta.style.position = "fixed";
-                ta.style.opacity = "0";
-                document.body.appendChild(ta);
-                ta.select();
-                try { document.execCommand("copy"); } catch (e) {}
-                document.body.removeChild(ta);
-                done();
-              });
-            } else {
+        var iosBanner = document.getElementById("ios-banner");
+        if (iosBanner && isIOS) {
+          iosBanner.classList.add("show");
+        }
+        function copyTextFallback(text, onDone) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onDone, function () {
               var ta = document.createElement("textarea");
-              ta.value = targetUrl;
+              ta.value = text;
               ta.style.position = "fixed";
               ta.style.opacity = "0";
               document.body.appendChild(ta);
               ta.select();
               try { document.execCommand("copy"); } catch (e) {}
               document.body.removeChild(ta);
-              done();
+              onDone();
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            onDone();
+          }
+        }
+        var copyBtn = document.getElementById("iab-copy-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var targetUrl = copyBtn.getAttribute("data-copy-url") || window.location.href;
+            copyTextFallback(targetUrl, function () {
+              copyBtn.textContent = copyBtn.getAttribute("data-copied-label") || "Copied ✓";
+              setTimeout(function () {
+                copyBtn.textContent = copyBtn.getAttribute("data-default-label") || "Copy Link";
+              }, 2200);
+            });
+          });
+        }
+        var iosShareBtn = document.getElementById("ios-share-btn");
+        if (iosShareBtn) {
+          iosShareBtn.addEventListener("click", function () {
+            var targetUrl = iosShareBtn.getAttribute("data-share-url") || window.location.href;
+            var title = iosShareBtn.getAttribute("data-share-title") || "ChronoPlay Arcade";
+            var flashCopied = function () {
+              iosShareBtn.textContent = iosShareBtn.getAttribute("data-shared-label") || "Link Copied ✓";
+              setTimeout(function () {
+                iosShareBtn.textContent = iosShareBtn.getAttribute("data-default-label") || "Forward to Android Friend →";
+              }, 2200);
+            };
+            if (navigator.share) {
+              navigator.share({ title: title, url: targetUrl }).catch(function () {
+                copyTextFallback(targetUrl, flashCopied);
+              });
+            } else {
+              copyTextFallback(targetUrl, flashCopied);
             }
           });
         }
