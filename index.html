@@ -444,7 +444,7 @@
     <footer>
       <div data-i18n="footer_copy">&copy; 2026 ChronoPlay Games — Independent Android &amp; Wear OS Studio</div>
       <div>
-        <a href="bumpi/">Bumpi (Kids 2–6)</a> &nbsp;·&nbsp;
+        <a id="footer-bumpi-link" href="bumpi/">Bumpi (Kids 2–6)</a> &nbsp;·&nbsp;
         <a id="footer-changelog-link" data-i18n="footer_changelog" href="changelog.html">Release Notes</a> &nbsp;·&nbsp;
         <a id="footer-feedback-link" data-i18n="footer_feedback" href="#feedback">Beta Feedback</a> &nbsp;·&nbsp;
         <a id="privacy-link" data-i18n="footer_privacy" href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
@@ -647,6 +647,8 @@
 
         var priv = document.getElementById("privacy-link");
         if (priv) priv.setAttribute("href", "privacy.html?lang=" + lang);
+        var bumpiFooter = document.getElementById("footer-bumpi-link");
+        if (bumpiFooter) bumpiFooter.setAttribute("href", "bumpi/?lang=" + lang);
         var clBundle = document.getElementById("bundle-changelog-link");
         if (clBundle) clBundle.setAttribute("href", "changelog.html?lang=" + lang);
         var clFooter = document.getElementById("footer-changelog-link");

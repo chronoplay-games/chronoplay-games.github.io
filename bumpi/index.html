@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFBF2" />
   <title>Bumpi – Calm Learning App for Ages 2–6</title>
   <meta name="description" content="12 picture-book worlds and 96 mini-games for ages 2–6. Offline, no ads, no tracking. Made by a dad in Austria." />
+  <link rel="canonical" href="https://chronoplay-games.github.io/bumpi/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chronoplay-games.github.io/bumpi/" />
   <meta property="og:title" content="Bumpi – Calm Offline Learning App for Ages 2–6" />
@@ -52,17 +54,9 @@
 
     /* Topbar */
     .topbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      margin-bottom: 20px;
+      display: flex; justify-content: flex-end; align-items: center; gap: 12px;
+      margin-bottom: 18px;
     }
-    .brand-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      text-decoration: none; color: var(--soft); font-weight: 700; font-size: 0.88rem;
-      padding: 6px 12px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.8); border: 1.5px solid var(--border);
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .brand-back:hover { border-color: var(--sage); color: var(--cocoa); }
     .lang-switch {
       display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
       background: #FFFFFF; border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
@@ -73,6 +67,25 @@
       letter-spacing: 0.04em; transition: background 0.15s ease, color 0.15s ease;
     }
     .lang-btn[aria-pressed="true"] { background: var(--sage); color: #FFFFFF; }
+
+    /* Smart In-App Browser & iOS Forward Banners */
+    .smart-banner {
+      display: none;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 16px 20px; border-radius: 22px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .smart-banner.show { display: flex; }
+    .iab-banner {
+      background: #FFF8D6; border: 2px solid var(--gold-border);
+    }
+    .ios-banner {
+      background: #EEF8FF; border: 2px solid #74C0FC;
+    }
+    .smart-banner-copy { flex: 1 1 260px; }
+    .smart-banner-title { margin: 0 0 2px; font-weight: 800; font-size: 0.98rem; color: var(--cocoa); }
+    .smart-banner-desc { margin: 0; font-size: 0.89rem; color: var(--soft); }
+    .smart-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* Hero */
     .hero {
@@ -155,13 +168,13 @@
     }
     .btn-ghost:hover { border-color: var(--sage); color: var(--sage-dark); }
 
-    /* Beta Section */
+    /* Beta & Feedback Cards */
     .beta-card {
       background: linear-gradient(135deg, #F0FBF1 0%, #FFFFFF 55%, #FFFBEB 100%);
       border: 2px solid rgba(47, 158, 68, 0.45);
       border-radius: 28px;
       padding: 26px 24px;
-      margin-bottom: 34px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow);
     }
     .beta-card h2 { margin: 10px 0 4px; font-size: 1.6rem; }
@@ -179,13 +192,27 @@
       font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
       letter-spacing: 0.06em; color: var(--sage-dark);
     }
-    .beta-step p { margin: 0; color: var(--soft); font-size: 0.92rem; flex: 1; }
+    .beta-step p { margin: 0; color: var(--soft); font-size: 0.91rem; flex: 1; }
     .beta-btn-row { display: flex; flex-direction: column; gap: 8px; }
     .beta-step .btn { width: 100%; padding: 10px 14px; font-size: 0.88rem; }
     .beta-tip {
       margin: 16px 0 0; padding-top: 12px; border-top: 1.5px dashed var(--border);
       color: var(--soft); font-size: 0.88rem;
     }
+
+    .feedback-card {
+      background: var(--card);
+      border: 2px solid var(--gold-border);
+      border-radius: 24px;
+      padding: 22px 24px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .feedback-copy { flex: 1 1 320px; }
+    .feedback-copy h3 { margin: 8px 0 4px; font-size: 1.18rem; color: var(--cocoa); }
+    .feedback-copy p { margin: 0; color: var(--soft); font-size: 0.93rem; }
+    .feedback-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* Section Headers */
     .sec-head { text-align: center; margin: 40px 0 20px; }
@@ -278,20 +305,40 @@
     }
     @media (max-width: 640px) {
       .hero { padding: 22px 16px; }
-      .beta-card { padding: 20px 16px; }
+      .beta-card, .feedback-card { padding: 20px 16px; }
       .beta-grid, .shots-grid, .worlds-grid, .pillars-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <nav class="topbar" aria-label="Navigation and language">
-      <a class="brand-back" id="studio-back-link" href="../index.html">← ChronoPlay Games</a>
+    <nav class="topbar" aria-label="Language switch">
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
         <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
       </div>
     </nav>
+
+    <div id="iab-banner" class="smart-banner iab-banner" role="region" aria-label="Open in Chrome">
+      <div class="smart-banner-copy">
+        <p class="smart-banner-title" data-i18n="iab_title">Quick switch: please open this page in Chrome</p>
+        <p class="smart-banner-desc" data-i18n-html="iab_desc">In-app browsers block Google sign-in, so please open this page in <strong>Chrome</strong>.</p>
+      </div>
+      <div class="smart-banner-actions">
+        <a id="iab-chrome-btn" class="btn btn-primary" style="display:none;" href="https://chronoplay-games.github.io/bumpi/?lang=en" data-i18n="iab_chrome">Open in Chrome →</a>
+        <button type="button" id="iab-copy-btn" class="btn btn-ghost" data-i18n="iab_copy">Copy Link</button>
+      </div>
+    </div>
+
+    <div id="ios-banner" class="smart-banner ios-banner" role="region" aria-label="Forward to Android">
+      <div class="smart-banner-copy">
+        <p class="smart-banner-title" data-i18n="ios_title">On an iPhone or iPad? Bumpi is made for Android</p>
+        <p class="smart-banner-desc" data-i18n="ios_desc">Send the link straight to your partner, your kid's Android tablet, or Grandma and Grandpa.</p>
+      </div>
+      <div class="smart-banner-actions">
+        <button type="button" id="ios-share-btn" class="btn btn-primary" data-i18n="ios_share">Forward to Android →</button>
+      </div>
+    </div>
 
     <header class="hero">
       <div class="hero-brand">
@@ -318,32 +365,44 @@
     <section id="beta" class="beta-card">
       <span class="pill pill-sage" data-i18n="beta_pill">Closed beta · Android</span>
       <h2 data-i18n="beta_title">Help us test Bumpi</h2>
-      <p class="beta-sub" data-i18n="beta_sub">Help a dad launch Bumpi. Get the full version free.</p>
+      <p class="beta-sub" data-i18n="beta_sub">Install Bumpi, play one quick round, and get your full-version code right away as a thank-you, whether or not you leave feedback.</p>
       <div class="beta-grid">
         <div class="beta-step">
           <div class="beta-step-num" data-i18n="beta_s1_num">Step 1 · Join group</div>
-          <p data-i18n="beta_s1_desc">Join with the Google account on your phone.</p>
+          <p data-i18n="beta_s1_desc">Join with your own grown-up Google account (not a Family Link child account), then wait 30–60 seconds.</p>
           <div class="beta-btn-row">
             <a class="btn btn-primary" data-i18n="beta_s1_cta" href="https://groups.google.com/g/bumpi-testers" target="_blank" rel="noopener">1. Join the group →</a>
           </div>
         </div>
         <div class="beta-step">
           <div class="beta-step-num" data-i18n="beta_s2_num">Step 2 · Opt in &amp; install</div>
-          <p data-i18n="beta_s2_desc">Tap the link, then “Become a tester”.</p>
+          <p data-i18n="beta_s2_desc">Tap “Become a tester,” then install Bumpi (~80 MB, best on Wi-Fi, then 100% offline). If the Play Store says “not found” at first, wait 10–15 minutes or close and reopen the Play Store.</p>
           <div class="beta-btn-row">
             <a class="btn btn-gold" data-i18n="beta_s2_optin" href="https://play.google.com/apps/testing/com.chronoplay.bumpi" target="_blank" rel="noopener">2. Become a tester →</a>
-            <a class="btn btn-ghost" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.bumpi" target="_blank" rel="noopener">Open in Play Store →</a>
+            <a id="beta-store-cta" class="btn btn-ghost" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.bumpi" target="_blank" rel="noopener">Open in Play Store →</a>
           </div>
         </div>
         <div class="beta-step">
-          <div class="beta-step-num" data-i18n="beta_s3_num">Step 3 · 14 days &amp; free code</div>
-          <p data-i18n="beta_s3_desc">Keep Bumpi 14 days, then email me for your free full-version code (€3.99 value).</p>
+          <div class="beta-step-num" data-i18n="beta_s3_num">Step 3 · Play &amp; free full version</div>
+          <p data-i18n="beta_s3_desc">Play one quick round in Forest Village and email me the name of your device. I'll send your permanent code for all 12 worlds right away, no feedback required. Please keep Bumpi installed for 14 days.</p>
           <div class="beta-btn-row">
-            <a class="btn btn-ghost" id="beta-code-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com">Email for your free code →</a>
+            <a class="btn btn-ghost" id="beta-code-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20%E2%80%94%20Free%20Full-Version%20Code&amp;body=Hi%20Bumpi%2C%0A%0AI%20joined%20the%20closed%20beta%2C%20installed%20Bumpi%20and%20played%20a%20round%20in%20Forest%20Village.%0ADevice%20%28phone%20%2F%20tablet%29%3A%20%0A%0APlease%20send%20me%20my%20free%20full-version%20code%20for%20all%2012%20worlds!">Email for free full-version code →</a>
           </div>
         </div>
       </div>
-      <p class="beta-tip" data-i18n="beta_tip">Link not working? Open it in Chrome with the same Google account.</p>
+      <p class="beta-tip" data-i18n="beta_tip">Tip for kids' tablets: Install Bumpi with a grown-up's Google account (Family Link child accounts can't join Google Groups) and stick with that same account for every step.</p>
+    </section>
+
+    <section id="feedback" class="feedback-card">
+      <div class="feedback-copy">
+        <span class="pill" data-i18n="feedback_pill">Optional · Helps Google's Review</span>
+        <h3 data-i18n="feedback_title">1 honest sentence in Google Play?</h3>
+        <p data-i18n-html="feedback_desc">Once your child has played a round, 1 honest sentence in the <strong>Google Play Store app</strong> (not Chrome) under <strong>Private feedback to developer</strong> helps a lot. It's completely optional, and your code doesn't depend on it.</p>
+      </div>
+      <div class="feedback-actions">
+        <a id="feedback-play-cta" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.chronoplay.bumpi" target="_blank" rel="noopener" data-i18n="feedback_play_cta">Open in Play Store App →</a>
+        <a class="btn btn-ghost" href="mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20Note" data-i18n="feedback_mail_cta">Or email me directly →</a>
+      </div>
     </section>
 
     <section id="screenshots">
@@ -365,7 +424,7 @@
 
     <section id="worlds">
       <div class="sec-head">
-        <h2 data-i18n="worlds_title">Twelve worlds, one small app</h2>
+        <h2 data-i18n="worlds_title">Twelve worlds, one calm app</h2>
         <p data-i18n="worlds_sub">12 worlds, 96 mini-games, 36 puzzles.</p>
       </div>
       <div class="worlds-grid">
@@ -375,10 +434,10 @@
         <article class="world-card" style="--w-accent:#3B5BDB"><div class="world-head"><h3 class="world-title" data-i18n="w4_title">Space Explorers</h3></div><p data-i18n="w4_desc">Off to the stars — back by dinner!</p></article>
         <article class="world-card" style="--w-accent:#0C8599"><div class="world-head"><h3 class="world-title" data-i18n="w5_title">Ocean Cove</h3></div><p data-i18n="w5_desc">Dive in and meet ocean friends.</p></article>
         <article class="world-card" style="--w-accent:#E67700"><div class="world-head"><h3 class="world-title" data-i18n="w6_title">Sunny Farm</h3></div><p data-i18n="w6_desc">Good morning, farm! Animals, rhymes &amp; shop.</p></article>
-        <article class="world-card" style="--w-accent:#D6336C"><div class="world-head"><h3 class="world-title" data-i18n="w7_title">Creative Studio</h3></div><p data-i18n="w7_desc">Colours &amp; music — no mess on the table.</p></article>
+        <article class="world-card" style="--w-accent:#D6336C"><div class="world-head"><h3 class="world-title" data-i18n="w7_title">Creative Studio</h3></div><p data-i18n="w7_desc">Colors &amp; music — no mess on the table.</p></article>
         <article class="world-card" style="--w-accent:#D9480F"><div class="world-head"><h3 class="world-title" data-i18n="w8_title">Helpers Town</h3></div><p data-i18n="w8_desc">Fire trucks, ice cream &amp; town heroes.</p></article>
         <article class="world-card" style="--w-accent:#2B8A3E"><div class="world-head"><h3 class="world-title" data-i18n="w9_title">Dino Valley</h3></div><p data-i18n="w9_desc">For kids who say “Triceratops” before “please”.</p></article>
-        <article class="world-card" style="--w-accent:#C92A2A"><div class="world-head"><h3 class="world-title" data-i18n="w10_title">Christmas World</h3><span class="world-badge badge-seasonal" data-i18n="seasonal_badge">Seasonal</span></div><p data-i18n="w10_desc">Cosy waiting time until Christmas.</p></article>
+        <article class="world-card" style="--w-accent:#C92A2A"><div class="world-head"><h3 class="world-title" data-i18n="w10_title">Christmas World</h3><span class="world-badge badge-seasonal" data-i18n="seasonal_badge">Seasonal</span></div><p data-i18n="w10_desc">Cozy waiting time until Christmas.</p></article>
         <article class="world-card" style="--w-accent:#E64980"><div class="world-head"><h3 class="world-title" data-i18n="w11_title">Easter Meadow</h3><span class="world-badge badge-seasonal" data-i18n="seasonal_badge">Seasonal</span></div><p data-i18n="w11_desc">Spring eggs hiding in the grass.</p></article>
         <article class="world-card" style="--w-accent:#AE3EC9"><div class="world-head"><h3 class="world-title" data-i18n="w12_title">Birthday Party</h3><span class="world-badge badge-seasonal" data-i18n="seasonal_badge">Seasonal</span></div><p data-i18n="w12_desc">Cake, candles &amp; a party for them.</p></article>
       </div>
@@ -390,11 +449,11 @@
         <p data-i18n="parents_sub">Built the way I want it for kids.</p>
       </div>
       <div class="pillars-grid">
-        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🛡️</div><h3 data-i18n="p1_title">No ads, no tracking</h3><p data-i18n="p1_desc">0 ads. 0 tracking. Just play.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🛡️</div><h3 data-i18n="p1_title">No ads, no tracking</h3><p data-i18n="p1_desc">0 ads, 0 tracking, 0 data collected (COPPA &amp; GDPR-K).</p></div>
         <div class="pillar"><div class="pillar-icon" aria-hidden="true">✈️</div><h3 data-i18n="p2_title">Works without internet</h3><p data-i18n="p2_desc">Works on planes, in cars, at Grandma's.</p></div>
-        <div class="pillar"><div class="pillar-icon" aria-hidden="true">💛</div><h3 data-i18n="p3_title">Pay once, keep it forever</h3><p data-i18n="p3_desc">€3.99 once. No subscription. Parent math gate included.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">💛</div><h3 data-i18n="p3_title">Pay once, keep it forever</h3><p data-i18n="p3_desc">One fair one-time purchase ($3.99 / €3.99). No subscription. Parent math gate included.</p></div>
         <div class="pillar"><div class="pillar-icon" aria-hidden="true">🌙</div><h3 data-i18n="p4_title">A gentle end to playtime</h3><p data-i18n="p4_desc">Bedtime timer and calm evening mode for easier goodnights.</p></div>
-        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🎙️</div><h3 data-i18n="p5_title">Two languages, real voices</h3><p data-i18n="p5_desc">Real studio voices in German and English.</p></div>
+        <div class="pillar"><div class="pillar-icon" aria-hidden="true">🎙️</div><h3 data-i18n="p5_title">Two languages, real voices</h3><p data-i18n="p5_desc">Warm studio voices in English &amp; German (+ Bilingual Echo).</p></div>
         <div class="pillar"><div class="pillar-icon" aria-hidden="true">🌱</div><h3 data-i18n="p6_title">Play together, stay in the app</h3><p data-i18n="p6_desc">Montessori tips for you, kid-lock for little fingers.</p></div>
       </div>
     </section>
@@ -408,11 +467,13 @@
     </section>
 
     <footer>
-      <div data-i18n="footer_copy">© 2026 Bumpi by ChronoPlay. Made with love in Austria.</div>
+      <div data-i18n="footer_copy">© 2026–2027 Bumpi by ChronoPlay. Made with love in Austria.</div>
       <div>
+        <a id="changelog-link" data-i18n="footer_changelog" href="changelog.html">Release Notes</a>
+        &nbsp;·&nbsp;
         <a id="privacy-link" data-i18n="footer_privacy" href="../bumpi-privacy.html#english">Privacy Policy &amp; Children's Privacy</a>
         &nbsp;·&nbsp;
-        <a id="arcade-link" data-i18n="footer_arcade" href="../index.html">ChronoPlay Arcade (Wear OS)</a>
+        <a id="arcade-link" data-i18n="footer_arcade" href="../index.html">ChronoPlay Arcade (Android &amp; Wear OS)</a>
       </div>
     </footer>
   </div>
@@ -430,6 +491,15 @@
         en: {
           page_title: "Bumpi – Calm Learning App for Ages 2–6",
           page_desc: "12 picture-book worlds and 96 mini-games for ages 2–6. Offline, no ads, no tracking. Made by a dad in Austria.",
+          iab_title: "Quick switch: please open this page in Chrome",
+          iab_desc: "In-app browsers block Google sign-in, so please open this page in <strong>Chrome</strong>.",
+          iab_chrome: "Open in Chrome →",
+          iab_copy: "Copy Link",
+          iab_copied: "Copied ✓",
+          ios_title: "On an iPhone or iPad? Bumpi is made for Android",
+          ios_desc: "Send the link straight to your partner, your kid's Android tablet, or Grandma and Grandpa.",
+          ios_share: "Forward to Android →",
+          ios_shared: "Link Copied ✓",
           hero_pill: "Made by a dad for his daughter",
           hero_title: "Small games for curious kids",
           hero_sub: "12 picture-book worlds for ages 2–6. No ads. No internet. Made by a dad.",
@@ -441,18 +511,23 @@
           hero_cta_peek: "Peek inside ↓",
           beta_pill: "Closed beta · Android",
           beta_title: "Help us test Bumpi",
-          beta_sub: "3 small steps for you — and the full version is my thank-you gift.",
+          beta_sub: "Install Bumpi, play one quick round, and get your full-version code right away as a thank-you, whether or not you leave feedback.",
           beta_s1_num: "Step 1 · Join group",
-          beta_s1_desc: "Join with the Google account on your phone.",
+          beta_s1_desc: "Join with your own grown-up Google account (not a Family Link child account), then wait 30–60 seconds.",
           beta_s1_cta: "1. Join the group →",
           beta_s2_num: "Step 2 · Opt in & install",
-          beta_s2_desc: "Tap the link, then “Become a tester”.",
+          beta_s2_desc: "Tap “Become a tester,” then install Bumpi (~80 MB, best on Wi-Fi, then 100% offline). If the Play Store says “not found” at first, wait 10–15 minutes or close and reopen the Play Store.",
           beta_s2_optin: "2. Become a tester →",
           beta_s2_store: "Open in Play Store →",
-          beta_s3_num: "Step 3 · 14 days & free code",
-          beta_s3_desc: "Keep Bumpi 14 days, then email me for your free full-version code (€3.99 value).",
-          beta_s3_cta: "Email for your free code →",
-          beta_tip: "Link not working? Open it in Chrome with the same Google account.",
+          beta_s3_num: "Step 3 · Play & free full version",
+          beta_s3_desc: "Play one quick round in Forest Village and email me the name of your device. I'll send your permanent code for all 12 worlds right away, no feedback required. Please keep Bumpi installed for 14 days.",
+          beta_s3_cta: "Email for free full-version code →",
+          beta_tip: "Tip for kids' tablets: Install Bumpi with a grown-up's Google account (Family Link child accounts can't join Google Groups) and stick with that same account for every step.",
+          feedback_pill: "Optional · Helps Google's Review",
+          feedback_title: "1 honest sentence in Google Play?",
+          feedback_desc: "Once your child has played a round, 1 honest sentence in the <strong>Google Play Store app</strong> (not Chrome) under <strong>Private feedback to developer</strong> helps a lot. It's completely optional, and your code doesn't depend on it.",
+          feedback_play_cta: "Open in Play Store App →",
+          feedback_mail_cta: "Or email me directly →",
           screens_title: "A peek inside Bumpi",
           screens_sub: "Real screens. Big pictures. Little fingers welcome.",
           cap_1: "Twelve worlds to explore",
@@ -463,7 +538,7 @@
           cap_6: "Painting, music & imagination",
           cap_7: "English, German & first typing",
           cap_8: "A quiet corner for parents",
-          worlds_title: "Twelve worlds, one small app",
+          worlds_title: "Twelve worlds, one calm app",
           worlds_sub: "12 worlds, 96 mini-games, 36 puzzles.",
           free_badge: "Free forever",
           seasonal_badge: "Seasonal",
@@ -485,10 +560,10 @@
           w4_desc: "Off to the stars — back by dinner!",
           w5_desc: "Dive in and meet ocean friends.",
           w6_desc: "Good morning, farm! Animals, rhymes & shop.",
-          w7_desc: "Colours & music — no mess on the table.",
+          w7_desc: "Colors & music — no mess on the table.",
           w8_desc: "Fire trucks, ice cream & town heroes.",
           w9_desc: "For kids who say “Triceratops” before “please”.",
-          w10_desc: "Cosy waiting time until Christmas.",
+          w10_desc: "Cozy waiting time until Christmas.",
           w11_desc: "Spring eggs hiding in the grass.",
           w12_desc: "Cake, candles & a party for them.",
           parents_title: "Good for kids, easy on parents",
@@ -498,7 +573,7 @@
           p2_title: "Works without internet",
           p2_desc: "Works on planes, in cars, at Grandma's.",
           p3_title: "Pay once, keep it forever",
-          p3_desc: "€3.99 once. No subscription. Parent math gate included.",
+          p3_desc: "One fair one-time purchase ($3.99 / €3.99). No subscription. Parent math gate included.",
           p4_title: "A gentle end to playtime",
           p4_desc: "Bedtime timer and calm evening mode for easier goodnights.",
           p5_title: "Two languages, real voices",
@@ -507,13 +582,23 @@
           p6_desc: "Montessori tips for you, kid-lock for little fingers.",
           support_title: "Questions? Just write to us",
           support_desc: "Question or idea? Write to me: chronoplay.support@gmail.com",
-          footer_copy: "© 2026 Bumpi by ChronoPlay. Made with love in Austria.",
+          footer_copy: "© 2026–2027 Bumpi by ChronoPlay. Made with love in Austria.",
+          footer_changelog: "Release Notes",
           footer_privacy: "Privacy Policy & Children's Privacy",
-          footer_arcade: "ChronoPlay Arcade (Wear OS)"
+          footer_arcade: "ChronoPlay Arcade (Android & Wear OS)"
         },
         de: {
           page_title: "Bumpi – Ruhige Lern-App für Kinder 2–6",
           page_desc: "12 Bilderbuch-Welten und 96 Minispiele für Kinder von 2 bis 6. Offline, ohne Werbung, ohne Tracking. Von einem Papa aus Österreich.",
+          iab_title: "Bitte kurz in Chrome aufmachen",
+          iab_desc: "In-App-Browser blockieren den Google-Login, also mach die Seite bitte in <strong>Chrome</strong> auf.",
+          iab_chrome: "In Chrome aufmachen →",
+          iab_copy: "Link kopieren",
+          iab_copied: "Kopiert ✓",
+          ios_title: "iPhone oder iPad? Bumpi gibt's für Android",
+          ios_desc: "Schick den Link einfach direkt an deinen Partner oder deine Partnerin, aufs Android-Tablet vom Kind oder an Oma und Opa.",
+          ios_share: "An Android weiterschicken →",
+          ios_shared: "Link kopiert ✓",
           hero_pill: "Vom Papa für seine Tochter gemacht",
           hero_title: "Kleine Spiele für neugierige Kinder",
           hero_sub: "12 Bilderbuch-Welten für Kinder von 2–6. Ohne Werbung, ohne Internet. Vom Papa gemacht.",
@@ -525,18 +610,23 @@
           hero_cta_peek: "Reinschauen ↓",
           beta_pill: "Geschlossene Beta · Android",
           beta_title: "Hilf uns, Bumpi zu testen",
-          beta_sub: "3 kleine Schritte für dich – und die Vollversion ist mein Dankeschön.",
+          beta_sub: "Bumpi installieren, eine kurze Runde spielen und als Dankeschön sofort den Vollversions-Code bekommen, ganz egal, ob du Feedback gibst.",
           beta_s1_num: "Schritt 1 · Gruppe beitreten",
-          beta_s1_desc: "Mit dem Google-Konto deines Handys beitreten.",
+          beta_s1_desc: "Tritt mit deinem eigenen Erwachsenen-Google-Konto bei (nicht mit einem Family-Link-Kinderkonto) und wart danach 30–60 Sekunden.",
           beta_s1_cta: "1. Gruppe beitreten →",
           beta_s2_num: "Schritt 2 · Zusagen & installieren",
-          beta_s2_desc: "Link öffnen und „Tester werden“ antippen.",
+          beta_s2_desc: "Tipp auf „Tester werden“ und installier dann Bumpi (~80 MB im WLAN laden, danach 100 % offline). Falls der Play Store zuerst „nicht gefunden“ zeigt: 10–15 Minuten warten oder den Play Store zumachen und neu aufmachen.",
           beta_s2_optin: "2. Tester werden →",
-          beta_s2_store: "Im Play Store öffnen →",
-          beta_s3_num: "Schritt 3 · 14 Tage & Gratis-Code",
-          beta_s3_desc: "14 Tage installiert lassen, dann mailen: Gratis-Code für alle 12 Welten (Wert 3,99 €).",
-          beta_s3_cta: "Gratis-Code per E-Mail anfordern →",
-          beta_tip: "Link geht nicht? In Chrome öffnen, mit demselben Google-Konto.",
+          beta_s2_store: "Im Play Store aufmachen →",
+          beta_s3_num: "Schritt 3 · Spielen & Vollversion gratis",
+          beta_s3_desc: "Spiel eine kurze Runde im Wald-Dorf und schreib mir, welches Gerät du hast. Ich schick dir sofort deinen dauerhaften Code für alle 12 Welten, ganz unabhängig von Feedback. Bitte lass Bumpi 14 Tage installiert.",
+          beta_s3_cta: "Gratis-Code per E-Mail holen →",
+          beta_tip: "Tipp für Kinder-Tablets: Installier Bumpi mit einem Erwachsenen-Google-Konto (Family-Link-Kinderkonten können Google Groups nicht beitreten) und bleib bei allen Schritten im selben Konto.",
+          feedback_pill: "Freiwillig · Hilft bei der Google-Prüfung",
+          feedback_title: "1 ehrlicher Satz in Google Play?",
+          feedback_desc: "Wenn dein Kind eine Runde gespielt hat, hilft mir 1 ehrlicher Satz in der <strong>Google Play Store App</strong> (nicht in Chrome) unter <strong>Privates Feedback an den Entwickler</strong> sehr. Das ist komplett freiwillig, dein Code hängt nicht davon ab.",
+          feedback_play_cta: "In der Play Store App aufmachen →",
+          feedback_mail_cta: "Oder schreib mir direkt →",
           screens_title: "Ein Blick in Bumpi",
           screens_sub: "Echte Bilder aus der App. Kleine Finger willkommen.",
           cap_1: "Zwölf Welten zum Entdecken",
@@ -547,7 +637,7 @@
           cap_6: "Malen, Musik & Fantasie",
           cap_7: "Deutsch, Englisch & erstes Tippen",
           cap_8: "Eine ruhige Ecke für Eltern",
-          worlds_title: "Zwölf Welten, eine kleine App",
+          worlds_title: "Zwölf Welten, eine ruhige App",
           worlds_sub: "12 Welten, 96 Minispiele, 36 Puzzles.",
           free_badge: "Für immer gratis",
           seasonal_badge: "Saisonal",
@@ -582,7 +672,7 @@
           p2_title: "Läuft ganz ohne Internet",
           p2_desc: "Läuft im Flugzeug, im Auto, bei Oma.",
           p3_title: "Einmal zahlen, für immer behalten",
-          p3_desc: "Einmal 3,99 €. Kein Abo. Mit Rechen-Sperre für Eltern.",
+          p3_desc: "Ein fairer Einmalkauf (3,99 €). Kein Abo. Mit Rechenaufgabe für Erwachsene als Kaufschutz.",
           p4_title: "Sanftes Ende der Spielzeit",
           p4_desc: "Schlummer-Timer und ruhiger Abendmodus fürs leichtere Gutenacht.",
           p5_title: "Zwei Sprachen, echte Stimmen",
@@ -591,9 +681,10 @@
           p6_desc: "Montessori-Tipps für dich, Kindersicherung für kleine Finger.",
           support_title: "Fragen? Schreib uns einfach",
           support_desc: "Frage oder Idee? Schreib mir: chronoplay.support@gmail.com",
-          footer_copy: "© 2026 Bumpi von ChronoPlay. Mit Liebe in Österreich gemacht.",
+          footer_copy: "© 2026–2027 Bumpi von ChronoPlay. Mit Liebe in Österreich gemacht.",
+          footer_changelog: "Neuigkeiten",
           footer_privacy: "Datenschutz & Kinderschutz",
-          footer_arcade: "ChronoPlay Arcade (Wear OS)"
+          footer_arcade: "ChronoPlay Arcade (Android & Wear OS)"
         }
       };
 
@@ -623,6 +714,10 @@
           var key = el.getAttribute("data-i18n");
           if (dict[key]) el.textContent = dict[key];
         });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-html");
+          if (dict[key]) el.innerHTML = dict[key];
+        });
 
         var heroImg = document.getElementById("hero-banner");
         if (heroImg) heroImg.setAttribute("src", "assets/hero-" + lang + ".webp");
@@ -631,21 +726,55 @@
           img.setAttribute("src", "assets/shot-" + num + "-" + lang + ".webp");
         });
 
+        var canonicalUrl = "https://chronoplay-games.github.io/bumpi/?lang=" + lang;
+        var iabChrome = document.getElementById("iab-chrome-btn");
+        if (iabChrome) {
+          iabChrome.setAttribute(
+            "href",
+            "intent://chronoplay-games.github.io/bumpi/?lang=" + lang + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(canonicalUrl) + ";end"
+          );
+        }
+        var iabCopy = document.getElementById("iab-copy-btn");
+        if (iabCopy) {
+          iabCopy.setAttribute("data-copy-url", canonicalUrl);
+          iabCopy.setAttribute("data-copied-label", dict.iab_copied || "Copied ✓");
+          iabCopy.setAttribute("data-default-label", dict.iab_copy || "Copy Link");
+        }
+        var iosShare = document.getElementById("ios-share-btn");
+        if (iosShare) {
+          iosShare.setAttribute("data-share-url", canonicalUrl);
+          iosShare.setAttribute("data-share-title", dict.page_title || "Bumpi");
+          iosShare.setAttribute("data-shared-label", dict.ios_shared || "Link Copied ✓");
+          iosShare.setAttribute("data-default-label", dict.ios_share || "Forward to Android →");
+        }
+
         var priv = document.getElementById("privacy-link");
         if (priv) priv.setAttribute("href", "../bumpi-privacy.html#" + (lang === "de" ? "deutsch" : "english"));
+        var cl = document.getElementById("changelog-link");
+        if (cl) cl.setAttribute("href", "changelog.html?lang=" + lang);
         var arcade = document.getElementById("arcade-link");
         if (arcade) arcade.setAttribute("href", "../index.html?lang=" + lang);
-        var back = document.getElementById("studio-back-link");
-        if (back) back.setAttribute("href", "../index.html?lang=" + lang);
 
         var codeMail = document.getElementById("beta-code-mail");
         if (codeMail) {
           codeMail.setAttribute(
             "href",
             lang === "de"
-              ? "mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20%E2%80%94%20Gratis-Vollversions-Code&body=Hallo%20Bumpi%2C%0A%0Aich%20bin%20beim%20geschlossenen%20Test%20dabei%20und%20habe%20Bumpi%2014%20Tage%20getestet.%0AGer%C3%A4t%3A%20%0AFeedback%20%28optional%29%3A%20%0A%0ABitte%20schick%20mir%20meinen%20Gratis-Code%20f%C3%BCr%20alle%2012%20Welten!"
-              : "mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20%E2%80%94%20Free%20Full-Version%20Code&body=Hi%20Bumpi%2C%0A%0AI%20joined%20the%20closed%20beta%20and%20tested%20Bumpi%20for%2014%20days.%0ADevice%3A%20%0AFeedback%20%28optional%29%3A%20%0A%0APlease%20send%20me%20my%20free%20full-version%20code%20for%20all%2012%20worlds!"
+              ? "mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20%E2%80%94%20Gratis-Vollversions-Code&body=Hallo%20Bumpi%2C%0A%0Aich%20bin%20der%20Tester-Gruppe%20beigetreten%2C%20hab%20Bumpi%20installiert%20und%20eine%20Runde%20im%20Wald-Dorf%20gespielt.%0AGer%C3%A4t%20%28Handy%20%2F%20Tablet%29%3A%20%0A%0ABitte%20schick%20mir%20meinen%20Gratis-Code%20f%C3%BCr%20alle%2012%20Welten!"
+              : "mailto:chronoplay.support@gmail.com?subject=Bumpi%20Beta%20%E2%80%94%20Free%20Full-Version%20Code&body=Hi%20Bumpi%2C%0A%0AI%20joined%20the%20closed%20beta%2C%20installed%20Bumpi%20and%20played%20a%20round%20in%20Forest%20Village.%0ADevice%20%28phone%20%2F%20tablet%29%3A%20%0A%0APlease%20send%20me%20my%20free%20full-version%20code%20for%20all%2012%20worlds!"
           );
+        }
+
+        if (/Android/i.test(navigator.userAgent || "")) {
+          var playStoreIntent = "intent://play.google.com/store/apps/details?id=com.chronoplay.bumpi#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.chronoplay.bumpi;end";
+          ["beta-store-cta", "feedback-play-cta"].forEach(function (ctaId) {
+            var el = document.getElementById(ctaId);
+            if (el) {
+              el.setAttribute("href", playStoreIntent);
+              el.removeAttribute("target");
+              el.removeAttribute("rel");
+            }
+          });
         }
 
         document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
@@ -665,6 +794,81 @@
           applyLang(btn.getAttribute("data-lang-btn"), true);
         });
       });
+
+      (function initInAppBrowserHelper() {
+        var ua = navigator.userAgent || "";
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var isIab = /Reddit|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|LinkedInApp|Pinterest|TikTok|BytedanceWebview|Line\/|Twitter|Snapchat|; wv\)/i.test(ua);
+        var banner = document.getElementById("iab-banner");
+        if (banner && isIab && !isIOS) {
+          banner.classList.add("show");
+          var chromeBtn = document.getElementById("iab-chrome-btn");
+          if (chromeBtn && /Android/i.test(ua)) {
+            chromeBtn.style.display = "inline-flex";
+          }
+        }
+        var iosBanner = document.getElementById("ios-banner");
+        if (iosBanner && isIOS) {
+          iosBanner.classList.add("show");
+        }
+        function copyTextFallback(text, onDone) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onDone, function () {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta);
+              onDone();
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            onDone();
+          }
+        }
+        var copyBtn = document.getElementById("iab-copy-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var targetUrl = copyBtn.getAttribute("data-copy-url") || window.location.href;
+            copyTextFallback(targetUrl, function () {
+              copyBtn.textContent = copyBtn.getAttribute("data-copied-label") || "Copied ✓";
+              setTimeout(function () {
+                copyBtn.textContent = copyBtn.getAttribute("data-default-label") || "Copy Link";
+              }, 2200);
+            });
+          });
+        }
+        var iosShareBtn = document.getElementById("ios-share-btn");
+        if (iosShareBtn) {
+          iosShareBtn.addEventListener("click", function () {
+            var targetUrl = iosShareBtn.getAttribute("data-share-url") || window.location.href;
+            var title = iosShareBtn.getAttribute("data-share-title") || "Bumpi";
+            var flashCopied = function () {
+              iosShareBtn.textContent = iosShareBtn.getAttribute("data-shared-label") || "Link Copied ✓";
+              setTimeout(function () {
+                iosShareBtn.textContent = iosShareBtn.getAttribute("data-default-label") || "Forward to Android →";
+              }, 2200);
+            };
+            if (navigator.share) {
+              navigator.share({ title: title, url: targetUrl }).catch(function () {
+                copyTextFallback(targetUrl, flashCopied);
+              });
+            } else {
+              copyTextFallback(targetUrl, flashCopied);
+            }
+          });
+        }
+      })();
 
       var lb = document.getElementById("lightbox");
       var lbImg = document.getElementById("lightbox-img");
