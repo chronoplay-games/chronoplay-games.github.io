@@ -10,14 +10,16 @@
       "title": "ChronoPlay Arcade",
       "taglineDe": "Alle 7 Android- & Wear-OS-Spiele in 1 App",
       "taglineEn": "All 7 Android & Wear OS Games in 1 App",
-      "priceLabelDe": "Gratis • 2,99 € / 9,99 € (-52%)",
-      "priceLabelEn": "Free • $2.99 / $9.99 (-52%)",
+      "priceLabelDe": "Gratis • 2,99 € / 9,99 € (-52 %, Upgrade 6,99 €)",
+      "priceLabelEn": "Free • $2.99 / $9.99 (-52%, Upgrade $6.99)",
       "accentHex": "#FFD740",
       "isBundle": true,
       "badgeDe": "7 WELTEN FLAGGSCHIFF",
       "badgeEn": "7 WORLDS FLAGSHIP",
       "live": true,
-      "webUrl": "https://chronoplay-games.github.io/"
+      "webUrl": "https://chronoplay-games.github.io/",
+      "iconUrl": "https://chronoplay-games.github.io/assets/icon-arcade.png?v=845b",
+      "screenshotUrl": "https://chronoplay-games.github.io/assets/shot-arcade.png?v=845b"
     }
   ]
 }

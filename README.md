@@ -1,12 +1,13 @@
 # ChronoPlay Arcade Website (`chronoplay-games.github.io`)
 
-Offizielle GitHub-Pages-Website für die Flaggschiff-Wear-OS-App **ChronoPlay Arcade (`com.chronoplay.arcade`)** — alle 7 werbefreien Offline-Smartwatch-Spiele (PinFlip, OrbitSmash, LaserCut, GemRing & TimeBall) in einer App:
+Offizielle GitHub-Pages-Website für die Flaggschiff-App **ChronoPlay Arcade (`com.chronoplay.arcade`, `v8.4.5`)** für **Android-Smartphones, Tablets & Wear OS** — alle **7 werbefreien Offline-Spiele** (`SpaceCannon`, `TowerSpin`, `PinFlip`, `OrbitSmash`, `LaserCut`, `GemRing` & `TimeBall`, 339 Level, 56 Bosse) in einer ~6,8-MB-App:
 
-- `index.html` – Zweisprachige (EN/DE) Landingpage für **ChronoPlay Arcade** mit Trailer, 20-Sekunden-Beta-Zugang, Übersicht aller 5 enthaltenen Spiele, Feedback-Formular & Support-Kontakt (`chronoplay.support@gmail.com`)
+- `index.html` – Zweisprachige (EN/DE) Landingpage für **ChronoPlay Arcade** mit `v8.4.5`-Trailer, 1-Minuten-Beta-Zugang, Phone-/Tablet-3D-Uhrengehäuse-Showcase, Übersicht aller 7 enthaltenen Spiele, Play-Store-Feedback-Anleitung & Support-Kontakt (`chronoplay.support@gmail.com`)
+- `de.html` – Deutscher Share-Einstieg mit dedizierter deutschsprachiger OpenGraph-Vorschaukarte (`assets/og-preview-de.jpg`)
 - `changelog.html` – Zweisprachige, spielerorientierte Release Notes / Patch Notes (`https://chronoplay-games.github.io/changelog.html`)
 - `privacy.html` – Zweisprachige Datenschutzerklärung (EN/DE) für Google Play (`https://chronoplay-games.github.io/privacy.html`)
 - `catalog.json` – Live-Katalog-Feed (`https://chronoplay-games.github.io/catalog.json`)
-- `assets/` – Icons, Watch-Screenshots, Trailer (`trailer-web.mp4`, `trailer-poster.jpg`, `og-preview.jpg`)
+- `assets/` – Icons (`icon-*.png`), native `v8.4.5` Zifferblatt- & Smartphone-Screenshots (`shot-*.png`, `phone-*-v845.webp`), Trailer (`trailer-web.mp4`, `trailer-poster-v845.jpg`) sowie Social-Preview-Cards (`og-preview.jpg`, `og-preview-de.jpg`)
 - `.nojekyll` – Direkte statische Auslieferung auf GitHub Pages
 
 ## Deployment
