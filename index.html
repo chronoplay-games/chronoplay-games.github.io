@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#050814" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=847" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png?v=847" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=847" />
-  <title>ChronoPlay Arcade — 7 Offline, Ad-Free Games for Android Phone, Tablet &amp; Wear OS</title>
-  <meta name="description" content="7 handcrafted, 100% offline, ad-free arcade games for Android phones, tablets &amp; Wear OS smartwatches: PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon." />
+  <title>ChronoPlay Arcade — Beta in 2 Steps (7 Offline Games for Android &amp; Wear OS)</title>
+  <meta name="description" content="7 handcrafted, 100% offline, ad-free arcade games for Android phones, tablets &amp; Wear OS smartwatches (~7.1 MB, no account). Join the beta in 2 steps — free full version!" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chronoplay-games.github.io/" />
-  <meta property="og:title" content="ChronoPlay Arcade — 7 Offline, Ad-Free Games for Android &amp; Wear OS" />
-  <meta property="og:description" content="7 offline, ad-free arcade games for Android phones, tablets &amp; Wear OS watches: SpaceCannon, TowerSpin, PinFlip, OrbitSmash, LaserCut, GemRing &amp; TimeBall. Join the Free Beta in ~1 min!" />
+  <meta property="og:title" content="ChronoPlay Arcade — Beta in 2 Steps (Android &amp; Wear OS)" />
+  <meta property="og:description" content="7 offline, ad-free arcade games for Android phones, tablets &amp; Wear OS watches (~7.1 MB, no account). Join the beta in 2 steps — free full version included!" />
   <meta property="og:image" content="https://chronoplay-games.github.io/assets/og-preview.jpg?v=847" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,6 +27,7 @@
     :root {
       --bg: #050814;
       --card: #0d1629;
+      --card-elev: #111d35;
       --border: rgba(34, 211, 238, 0.24);
       --cyan: #22d3ee;
       --gold: #ffd740;
@@ -35,104 +37,353 @@
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 10%, rgba(192, 132, 252, 0.14), transparent 45%),
-        radial-gradient(circle at top center, #0e1e40 0%, var(--bg) 58%);
+        radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.16), transparent 48%),
+        radial-gradient(circle at 80% 10%, rgba(192, 132, 252, 0.12), transparent 48%),
+        radial-gradient(circle at top center, #0e1e40 0%, var(--bg) 62%);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.45;
+      min-height: 100vh;
+      min-height: 100svh;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
-    .topbar {
-      display: flex; justify-content: flex-end; align-items: center; margin-bottom: 14px;
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(10px, 2.6vh, 28px) 14px 18px;
+    }
+    .narrow {
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Compact 1-Screen Brand Header */
+    .brand-head {
+      margin-bottom: 10px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 215, 64, 0.35);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.06rem, 4.3vw, 1.34rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-sub {
+      margin: 5px 0 0;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #cbd5e1;
     }
     .lang-switch {
-      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
-      background: rgba(13, 22, 41, 0.9); border: 1px solid var(--border);
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(13, 22, 41, 0.92);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
     .lang-btn {
-      border: 0; background: transparent; color: var(--muted); cursor: pointer;
-      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      letter-spacing: 0.05em; transition: background 0.15s ease, color 0.15s ease;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 5px 10px;
+      min-height: 30px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, color 0.15s ease;
     }
     .lang-btn[aria-pressed="true"] {
-      background: var(--cyan); color: #050814;
+      background: var(--cyan);
+      color: #050814;
     }
-    header { text-align: center; margin-bottom: 40px; }
-    .pill {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      border: 1px solid rgba(255, 215, 64, 0.45); background: rgba(255, 215, 64, 0.1);
-      color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
-    }
-    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin: 14px 0 8px; letter-spacing: 0.06em; }
-    .sub { color: var(--muted); max-width: 700px; margin: 0 auto 18px; font-size: 1.04rem; }
-    .studio-pills {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px;
-    }
-    .studio-pills span {
-      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.22); color: #cbd5e1;
-    }
-    .bundle {
-      display: grid; grid-template-columns: 140px 1fr 156px; gap: 24px; align-items: center;
-      background: linear-gradient(135deg, #241b06 0%, #0d1629 60%, #111d36 100%);
-      border: 1.5px solid var(--gold); border-radius: 22px; padding: 26px;
-      margin-bottom: 36px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
-    }
-    .bundle-icon { width: 132px; height: 132px; border-radius: 28px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
-    .watch-bezel {
-      width: 152px; height: 152px; border-radius: 50%; padding: 6px;
-      background: linear-gradient(145deg, #334155, #0f172a);
-      border: 2px solid rgba(255, 215, 64, 0.55);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.08);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .watch-bezel img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 20px; display: flex; flex-direction: column; gap: 12px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .card:hover { transform: translateY(-4px); border-color: var(--cyan); }
-    .card-top { display: flex; align-items: center; gap: 14px; }
-    .card-top img.app-icon { width: 62px; height: 62px; border-radius: 16px; flex-shrink: 0; }
-    .card h3 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
-    .ver {
-      font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14); color: #cbd5e1;
-    }
-    .tag { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--cyan); }
-    .shot-row { display: flex; justify-content: center; padding: 6px 0 2px; }
-    .card .watch-bezel { width: 148px; height: 148px; border-color: rgba(34, 211, 238, 0.35); }
-    .desc { color: var(--muted); font-size: 0.91rem; margin: 0; flex: 1; }
-    .price { font-weight: 700; font-size: 0.88rem; color: var(--emerald); }
+
+    /* Buttons */
     .btn {
-      display: inline-block; text-align: center; text-decoration: none; font-weight: 700;
-      padding: 10px 16px; border-radius: 999px; background: var(--cyan); color: #050814;
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--cyan);
+      color: #050814;
+      font-size: 0.92rem;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
+    .btn:active { transform: scale(0.985); }
     .btn-gold { background: var(--gold); color: #050814; }
     .btn-emerald { background: var(--emerald); color: #050814; }
     .btn-ghost {
-      background: rgba(34, 211, 238, 0.1); color: #e2e8f0;
-      border: 1px solid rgba(34, 211, 238, 0.35); padding: 7px 13px; font-size: 0.82rem;
+      background: rgba(34, 211, 238, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      border-radius: 12px;
     }
     .btn-ghost:hover { border-color: var(--cyan); color: #ffffff; }
-    .beta-card {
-      margin-bottom: 30px;
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.13), rgba(34, 211, 238, 0.10) 55%, rgba(255, 215, 64, 0.08));
-      border: 1.5px solid rgba(52, 211, 153, 0.55);
-      border-radius: 22px;
-      padding: 24px 26px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+
+    /* Conditional In-App Browser & iOS Banners */
+    .iab-banner {
+      display: none;
+      margin: 0 auto 10px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 215, 64, 0.22), rgba(245, 158, 11, 0.15));
+      border: 1.5px solid rgba(255, 215, 64, 0.72);
+      color: var(--text);
+      font-size: 0.85rem;
     }
-    .beta-card h2 { margin: 10px 0 6px; font-size: 1.38rem; color: var(--text); }
-    .beta-layout {
-      display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; margin-top: 16px;
+    .iab-banner.show {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .iab-banner strong { color: var(--gold); }
+    .iab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .iab-actions .btn-gold { flex: 1 1 170px; min-height: 44px; }
+
+    /* Monkey-Proof 2-Step Primary Card */
+    .beta-card {
+      background: linear-gradient(145deg, rgba(17, 29, 53, 0.96), rgba(10, 17, 34, 0.97));
+      border: 1.5px solid rgba(52, 211, 153, 0.5);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .beta-card.iab-dim {
+      border-color: rgba(148, 163, 184, 0.32);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .step-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .step-cta {
+      width: 100%;
+      min-height: 54px;
+      font-size: 1.04rem;
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .step-cta.btn-emerald {
+      box-shadow: 0 6px 20px rgba(52, 211, 153, 0.24);
+    }
+    .step-cta.btn-gold {
+      box-shadow: 0 6px 20px rgba(255, 215, 64, 0.22);
+    }
+    .step-hint {
+      margin: 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.32;
+    }
+    .step-hint strong {
+      color: #ffffff;
+    }
+
+    /* Step 1 Completed State (S1) */
+    .s1-done {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .s1-reopen {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #67e8f9;
+    }
+    #step1-box.is-done #beta-group-cta {
+      min-height: 40px;
+      padding: 7px 13px;
+      background: rgba(6, 24, 30, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+      font-size: 0.87rem;
+      box-shadow: none;
+    }
+    #step1-box.is-done .s1-default { display: none; }
+    #step1-box.is-done .s1-done { display: flex; }
+    #step1-box.is-done #step1-hint { display: none; }
+
+    /* Step 2 Highlighted Next-Action State (S1) & Post-Tap Helper (S2) */
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 64, 0.45), 0 8px 22px rgba(255, 215, 64, 0.28); }
+      50% { box-shadow: 0 0 0 5px rgba(255, 215, 64, 0.16), 0 10px 26px rgba(255, 215, 64, 0.36); }
+    }
+    #step2-box.is-next #beta-optin-cta {
+      animation: pulseGold 1.9s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lang-btn, .btn, .drawer > summary::after {
+        transition: none !important;
+      }
+      #step2-box.is-next #beta-optin-cta {
+        animation: none;
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+      }
+    }
+    .step2-post {
+      display: none;
+      margin-top: 4px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid rgba(255, 215, 64, 0.32);
+      flex-direction: column;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .step2-post.show { display: flex; }
+    .step2-post p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    /* Sleek 1-Tap Collapsible Drawers (<details>) */
+    .drawer {
+      background: rgba(13, 22, 41, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .drawer[open] {
+      border-color: rgba(34, 211, 238, 0.45);
+      background: rgba(13, 22, 41, 0.96);
+    }
+    .drawer.drawer-highlight[open] {
+      border-color: rgba(255, 215, 64, 0.65);
+    }
+    .drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 43px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      user-select: none;
+    }
+    .drawer > summary::-webkit-details-marker { display: none; }
+    .drawer > summary::after {
+      content: "▾";
+      color: var(--cyan);
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+    .drawer[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    .drawer-body {
+      padding: 2px 13px 13px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .drawer-body p { margin: 0; }
+    .drawer-body a.inline-link { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .help-item {
+      padding-top: 7px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .help-item:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    /* Showcase Drawer: narrow when closed, full 1040px width when open on desktop */
+    #showcase-details:not([open]),
+    #showcase-details[open] > summary {
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #showcase-details[open] {
+      background: transparent;
+      border: 0;
+      overflow: visible;
+    }
+    #showcase-details[open] > summary {
+      background: rgba(13, 22, 41, 0.96);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .showcase-body {
+      padding-top: 2px;
+    }
+
+    /* Showcase Content (0 px & 0 KB until opened) */
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 215, 64, 0.45); background: rgba(255, 215, 64, 0.1);
+      color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+    }
+    .trailer-wrap {
+      max-width: 340px;
+      margin: 0 auto 20px;
     }
     .trailer-box {
       border-radius: 18px; overflow: hidden;
@@ -143,382 +394,376 @@
     .trailer-box video {
       width: 100%; aspect-ratio: 4 / 5; display: block; object-fit: cover; background: #050810;
     }
-    .beta-steps {
-      display: grid; grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .beta-step {
-      background: rgba(5, 8, 20, 0.58);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .beta-step-num {
-      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; color: var(--emerald);
-    }
-    .beta-step p { margin: 0; color: #cbd5e1; font-size: 0.88rem; }
-    .beta-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-    .beta-tip {
-      margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.18);
-      color: var(--muted); font-size: 0.85rem;
-    }
-    .beta-tip a { color: var(--cyan); font-weight: 700; text-decoration: none; }
-    .step-timer {
-      display: none; font-size: 0.84rem; font-weight: 700; padding: 7px 12px; border-radius: 10px;
-      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--emerald);
-    }
-    .step-timer.show { display: inline-block; }
-    .browser-tip {
-      display: none; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px;
-      background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.35);
-      color: #cbd5e1; font-size: 0.84rem;
-    }
-    .browser-tip.show { display: block; }
     .trailer-cap {
       margin: 0; padding: 8px 12px; font-size: 0.78rem; color: #cbd5e1; text-align: center;
       background: rgba(13, 22, 41, 0.92); border-top: 1px solid rgba(148, 163, 184, 0.2);
     }
-    .iab-banner {
-      display: none;
-      margin: 0 0 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(255, 215, 64, 0.2), rgba(245, 158, 11, 0.14));
-      border: 1.5px solid rgba(255, 215, 64, 0.65);
-      color: var(--text);
-      font-size: 0.9rem;
+    .bundle {
+      display: grid; grid-template-columns: 120px 1fr 144px; gap: 20px; align-items: center;
+      background: linear-gradient(135deg, #241b06 0%, #0d1629 60%, #111d36 100%);
+      border: 1.5px solid var(--gold); border-radius: 20px; padding: 22px;
+      margin-bottom: 24px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
-    .iab-banner.show { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .iab-banner strong { color: var(--gold); }
-    .iab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .feedback-card {
-      margin-top: 34px;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(192, 132, 252, 0.12));
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
-      border-radius: 20px;
-      padding: 22px 26px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    .bundle-icon { width: 116px; height: 116px; border-radius: 26px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+    .watch-bezel {
+      width: 140px; height: 140px; border-radius: 50%; padding: 6px;
+      background: linear-gradient(145deg, #334155, #0f172a);
+      border: 2px solid rgba(255, 215, 64, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: center;
     }
-    .feedback-card h3 { margin: 0 0 4px; color: var(--text); font-size: 1.15rem; }
-    .feedback-card p { margin: 0; color: #cbd5e1; font-size: 0.92rem; max-width: 640px; }
-    .support-card {
-      margin-top: 22px;
-      background: rgba(13, 22, 41, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .support-card h3 { margin: 0 0 4px; color: var(--text); font-size: 1.05rem; }
-    .support-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .watch-bezel img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
     .device-showcase {
-      margin-bottom: 36px;
+      margin-bottom: 24px;
       background: linear-gradient(145deg, rgba(13, 22, 41, 0.94), rgba(8, 13, 28, 0.96));
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 24px 26px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+      border-radius: 20px;
+      padding: 20px;
     }
-    .device-showcase-head { text-align: center; margin-bottom: 18px; }
-    .device-showcase-head h2 { margin: 10px 0 6px; font-size: 1.38rem; color: var(--text); }
-    .device-showcase-head p { margin: 0 auto; max-width: 680px; color: var(--muted); font-size: 0.92rem; }
+    .device-showcase-head { text-align: center; margin-bottom: 16px; }
+    .device-showcase-head h2 { margin: 8px 0 6px; font-size: 1.24rem; color: var(--text); }
+    .device-showcase-head p { margin: 0 auto; max-width: 640px; color: var(--muted); font-size: 0.88rem; }
     .phone-strip {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start;
     }
     .phone-shot {
+      margin: 0;
       background: rgba(5, 8, 20, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 18px;
-      padding: 10px 10px 12px;
+      border-radius: 16px;
+      padding: 10px;
       text-align: center;
     }
     .phone-shot img {
-      width: 100%; max-width: 240px; aspect-ratio: 9 / 16; object-fit: cover;
-      border-radius: 12px; display: block; margin: 0 auto 8px;
+      width: 100%; max-width: 220px; aspect-ratio: 9 / 16; object-fit: cover;
+      border-radius: 10px; display: block; margin: 0 auto 8px;
       border: 1px solid rgba(34, 211, 238, 0.22);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
-    .phone-shot figcaption { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; }
+    .phone-shot figcaption { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .card-top img.app-icon { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; }
+    .card h3 { margin: 0; font-size: 1.12rem; }
+    .tag { font-size: 0.73rem; font-weight: 700; letter-spacing: 0.05em; color: var(--cyan); }
+    .shot-row { display: flex; justify-content: center; padding: 4px 0; }
+    .card .watch-bezel { width: 138px; height: 138px; border-color: rgba(34, 211, 238, 0.35); }
+    .desc { color: var(--muted); font-size: 0.88rem; margin: 0; flex: 1; }
+    .price { font-weight: 700; font-size: 0.83rem; color: var(--emerald); }
+
+    /* Micro-Footer */
     footer {
-      margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      color: var(--muted); font-size: 0.88rem;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.55;
     }
-    footer a, .support-card a.mail { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { color: var(--cyan); }
+    .footer-extra {
+      display: none;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    body.showcase-open .footer-extra,
+    main:has(#showcase-details[open]) ~ footer .footer-extra {
+      display: block;
+    }
+
     @media (max-width: 780px) {
-      .wrap { padding: 10px 14px 44px; }
-      .topbar { margin-bottom: 6px; }
-      header { padding: 0 0 4px; margin-bottom: 8px; }
-      header h1 { font-size: clamp(1.75rem, 7.5vw, 2.3rem); margin: 6px 0 6px; }
-      header p.sub { font-size: 0.9rem; margin-bottom: 6px; }
-      .studio-pills { display: none; }
-      .beta-card { padding: 16px 14px; margin-top: 4px; }
       .bundle { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-      .beta-layout { grid-template-columns: 1fr; }
-      .beta-steps { order: 1; }
-      .trailer-box { order: 2; max-width: 320px; margin: 4px auto 0; }
-      .phone-strip { grid-template-columns: 1fr; max-width: 280px; margin: 0 auto; }
+      .phone-strip { grid-template-columns: 1fr; max-width: 260px; margin: 0 auto; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <nav class="topbar" aria-label="Language switcher">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
-        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+    <header class="brand-head narrow">
+      <div class="brand-row">
+        <div class="brand-id">
+          <img class="brand-icon" src="assets/favicon-192x192.png?v=847" width="38" height="38" alt="ChronoPlay Arcade" />
+          <h1>ChronoPlay Arcade</h1>
+        </div>
+        <nav aria-label="Language switcher">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          </div>
+        </nav>
       </div>
-    </nav>
-
-    <div id="iab-banner" class="iab-banner" role="alert">
-      <span data-i18n-html="iab_msg"><strong>Opened inside Instagram, Facebook, Snapchat, LinkedIn or Reddit?</strong> Google Play beta links fail in in-app browsers. Open this page in Chrome first (or tap ⋮ / ⋯ → Open in Chrome):</span>
-      <div class="iab-actions">
-        <a id="iab-chrome-btn" class="btn btn-gold" style="display:none; padding: 9px 14px; font-size: 0.85rem;" data-i18n="iab_open_chrome" href="#">Open in Chrome →</a>
-        <button type="button" id="iab-copy-btn" class="btn btn-ghost" style="padding: 9px 14px; font-size: 0.85rem;" data-i18n="iab_copy">Copy Link</button>
-      </div>
-    </div>
-
-    <div id="ios-banner" class="iab-banner" role="status">
-      <span data-i18n-html="ios_msg"><strong>On iPhone or iPad?</strong> ChronoPlay Arcade is currently Android &amp; Wear OS only — feel free to forward this link to a friend with an Android phone!</span>
-      <div class="iab-actions">
-        <button type="button" id="ios-share-btn" class="btn btn-gold" style="padding: 9px 14px; font-size: 0.85rem;" data-i18n="ios_share">Forward to Android Friend →</button>
-      </div>
-    </div>
-
-    <header>
-      <span class="pill" data-i18n="hero_pill">ANDROID PHONE, TABLET &amp; WEAR OS • 7 GAMES IN 1 APP • ZERO ADS</span>
-      <h1>CHRONOPLAY ARCADE</h1>
-      <p class="sub" data-i18n="hero_sub">
-        7 handcrafted offline arcade games with 339 levels &amp; 56 bosses — playable on Android phones &amp; tablets inside customizable 3D watch-dial frames with Virtual Crown (or Frameless mode), AND on Wear OS watches!
-      </p>
-      <div class="studio-pills">
-        <span data-i18n="pill_watch">📱 Android Phones, Tablets &amp; ⌚ Wear OS</span>
-        <span data-i18n="pill_music">⚡ 60s Quick Rounds • 2P Pass-the-Device Duel</span>
-        <span data-i18n="pill_worlds">✨ Daily 7×7 &amp; 11 Languages</span>
-        <span data-i18n="pill_privacy">🔒 100% Offline • Zero Ads</span>
-      </div>
+      <p class="hero-sub" data-i18n="hero_sub">Beta in 2 steps · Free full version 🎁</p>
     </header>
 
-    <section id="beta" class="beta-card">
-      <span class="pill" style="border-color: rgba(52, 211, 153, 0.55); color: var(--emerald); background: rgba(52, 211, 153, 0.12);" data-i18n="beta_pill">CLOSED BETA • ~1 MINUTE SETUP • NO SMARTWATCH REQUIRED</span>
-      <h2 data-i18n="beta_title">Join the Free ChronoPlay Arcade Beta</h2>
-      <p style="margin: 0; color: #cbd5e1; font-size: 0.92rem;" data-i18n="beta_sub">Google Play requires a 14-day closed test before public launch. Runs directly on any Android phone or tablet (and Wear OS watches) — 100% free, zero ads, ~7.1 MB.</p>
-      <div id="browser-tip" class="browser-tip" data-i18n-html="browser_tip"><strong>Not using Chrome?</strong> If Google asks for your password, open this link in Chrome — you are usually already signed into your Play Store account there.</div>
-      <div class="beta-layout">
-        <div class="trailer-box">
-          <video muted loop playsinline controls preload="none" poster="assets/trailer-poster-v847.jpg?v=847">
-            <source src="assets/trailer-web.mp4?v=847" type="video/mp4" />
-          </video>
-          <p class="trailer-cap" data-i18n="trailer_cap">Runs natively on Android phones, tablets &amp; Wear OS watches</p>
-        </div>
-        <div class="beta-steps">
-        <div class="beta-step">
-          <div class="beta-step-num" data-i18n="beta_s1_num">STEP 1 · JOIN GROUP (ONCE)</div>
-          <p data-i18n-html="beta_s1_desc">Tap <strong>"Join group" twice</strong> (confirm in the popup) using the <strong>same Google account</strong> as Google Play (check your profile picture top-right). Then tap Back (or reopen this link) for Step 2.</p>
-          <a class="btn btn-emerald" id="beta-group-cta" data-i18n="beta_s1_cta" href="https://groups.google.com/g/chronoplay-testers" target="_blank" rel="noopener">1. Join Google Group →</a>
-        </div>
-        <div class="beta-step">
-          <div class="beta-step-num" data-i18n="beta_s2_num">STEP 2 · OPT IN &amp; INSTALL</div>
-          <p data-i18n-html="beta_s2_desc">Wait ~30s after Step 1, then tap <strong>"Become a tester"</strong> and install <strong>ChronoPlay Arcade</strong> from Google Play (on your Android phone or tablet — no watch needed! Wear OS watch owners can add it in 1 tap inside the phone app).</p>
-          <div id="step2-timer" class="step-timer" role="status" aria-live="polite"></div>
-          <div class="beta-links">
-            <a class="btn btn-gold" data-i18n="beta_s2_arcade" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">2. Become a Tester &amp; Install →</a>
-            <a class="btn btn-ghost" id="beta-store-cta" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Already a tester? Open Play Store →</a>
-          </div>
-          <p style="margin: 6px 0 0; font-size: 0.83rem; color: #cbd5e1;" data-i18n="beta_s2_retry">"Item not found" or "App not available"? That's normal: it can take up to 10 minutes after you become a tester. Then reopen the Play Store and check you're using the same Google account (top right).</p>
-        </div>
-        <div class="beta-step">
-          <div class="beta-step-num" data-i18n="beta_s3_num">OPTIONAL · FREE ALL-7 PRO CODE</div>
-          <p data-i18n-html="beta_s3_desc">Fully playable for free! As a thank-you for installing and trying a round (<strong>no feedback required</strong>), message whoever shared this link with you — or request a free All-7 PRO code by email.</p>
-          <a class="btn btn-ghost" id="beta-pro-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20Beta%20%E2%80%94%20Free%20PRO%20Code&amp;body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%2C%20installed%20ChronoPlay%20Arcade%20and%20played%20a%20quick%20round.%0ADevice%20(Phone%20%2F%20Tablet%20%2F%20Watch)%3A%20%0AFavorite%20%2F%20first%20game%20tried%3A%20%0A%0APlease%20send%20me%20a%20free%20All-7%20PRO%20code!">Request PRO Code via Email →</a>
-        </div>
-        </div>
+    <div id="iab-banner" class="iab-banner narrow" role="alert">
+      <span data-i18n-html="iab_msg"><strong>Installing won't work in here.</strong> Please open in Chrome:</span>
+      <div class="iab-actions">
+        <a id="iab-chrome-btn" class="btn btn-gold" style="display:none;" data-i18n="iab_open_chrome" href="#">Open in Chrome →</a>
+        <button type="button" id="iab-copy-btn" class="btn btn-ghost" data-i18n="iab_copy">Copy link</button>
       </div>
-      <p class="beta-tip" data-i18n-html="beta_tip">Tip: Keep the app installed for 14 days and play a quick 60s round every few days. After 2–3 days, 1 honest sentence helps a lot → <a href="#feedback">How to leave Play Store feedback ↓</a></p>
-    </section>
+    </div>
 
-    <section id="arcade" class="bundle">
-      <img class="bundle-icon" src="assets/icon-arcade.png?v=847" alt="ChronoPlay Arcade 7-Game Icon" />
+    <div id="ios-banner" class="iab-banner narrow" role="status">
+      <span data-i18n-html="ios_msg"><strong>On iPhone or iPad?</strong> Android &amp; Wear OS only — forward to a friend with Android:</span>
+      <div class="iab-actions">
+        <button type="button" id="ios-share-btn" class="btn btn-gold" data-i18n="ios_share">Share link →</button>
+      </div>
+    </div>
+
+    <main>
+      <section id="beta" class="beta-card narrow" aria-label="Beta setup">
+        <div id="step1-box" class="step-box">
+          <a class="btn btn-emerald step-cta" id="beta-group-cta" href="https://groups.google.com/g/chronoplay-testers" target="_blank" rel="noopener">
+            <span class="s1-default" data-i18n="beta_s1_cta">1. Join group →</span>
+            <span class="s1-done">
+              <span data-i18n="beta_s1_done">✓ 1. Group opened</span>
+              <span class="s1-reopen" data-i18n="beta_s1_reopen">Open again ↗</span>
+            </span>
+          </a>
+          <p class="step-hint" id="step1-hint" data-i18n-html="beta_s1_hint">Tap <strong>"Join group"</strong> twice, then come back ↩</p>
+        </div>
+
+        <div id="step2-box" class="step-box">
+          <a class="btn btn-gold step-cta" id="beta-optin-cta" data-i18n="beta_s2_arcade" href="https://play.google.com/apps/testing/com.chronoplay.arcade" target="_blank" rel="noopener">2. Install the app →</a>
+          <p class="step-hint" id="step2-hint" data-i18n-html="beta_s2_hint">Tap <strong>"Become a tester"</strong>, then install</p>
+          <div id="step2-post" class="step2-post" role="status" aria-live="polite">
+            <p data-i18n="beta_s2_retry">"Not found"? That's normal. Wait 2–10 min, then tap again.</p>
+            <a class="btn btn-ghost" id="beta-store-cta" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Open Play Store →</a>
+          </div>
+        </div>
+      </section>
+
+      <details id="pro-details" class="drawer narrow">
+        <summary><span data-i18n="pro_summary">🎁 Unlock full version</span></summary>
+        <div class="drawer-body">
+          <p data-i18n="beta_s3_desc">App installed? Reply to the message with the link, or get your code by email. No feedback required.</p>
+          <div class="drawer-actions">
+            <a class="btn btn-gold" id="beta-pro-mail" data-i18n="beta_s3_cta" href="mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20%E2%80%94%20Free%20PRO%20Code&amp;body=Hi%21%20I%20installed%20ChronoPlay%20Arcade%20%E2%80%94%20please%20send%20me%20a%20free%20PRO%20code%21">Get free code by email →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="help-details" class="drawer narrow">
+        <summary><span data-i18n="help_summary">❓ Not working?</span></summary>
+        <div class="drawer-body">
+          <div class="help-item">
+            <p data-i18n-html="help_1"><strong>"Not found"?</strong> This often takes 2–10 min. Wait a bit, then reopen the Play Store:</p>
+            <div class="drawer-actions">
+              <a class="btn btn-ghost" id="help-store-cta" data-i18n="beta_s2_store" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Open Play Store →</a>
+            </div>
+          </div>
+          <div class="help-item">
+            <p id="help-2-text" data-i18n-html="help_2"><strong>"Not available"?</strong> Check top-right that Steps 1 and 2 use the same Google account as your Play Store.</p>
+            <div class="drawer-actions" id="help-chrome-row" style="display:none;">
+              <a class="btn btn-gold" id="help-chrome-cta" data-i18n="iab_open_chrome" href="#">Open in Chrome →</a>
+            </div>
+          </div>
+          <div class="help-item">
+            <p data-i18n-html="help_3"><strong>Still stuck?</strong> Email <a class="inline-link" href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a>.</p>
+          </div>
+        </div>
+      </details>
+
+      <details id="feedback" class="drawer narrow">
+        <summary><span data-i18n="feedback_summary">💬 Give feedback</span></summary>
+        <div class="drawer-body">
+          <p data-i18n-html="feedback_desc">In the <strong>Play Store app</strong>, scroll down to <strong>"Private feedback to developer"</strong>. One honest sentence is enough and helps a ton:</p>
+          <div class="drawer-actions">
+            <a class="btn btn-gold" id="feedback-play-cta" data-i18n="feedback_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Open Play Store →</a>
+            <a class="btn btn-ghost" id="feedback-form-cta" data-i18n="feedback_form_cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfVdPbioNNme_EBiQewpJsJ5SxjvvwOoGOROTVTJXIqc_YcsQ/viewform" target="_blank" rel="noopener">Or: 20-second form →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="showcase-details" class="drawer">
+        <summary><span data-i18n="showcase_summary">🎮 7 games &amp; video</span></summary>
+        <div class="showcase-body">
+          <div class="trailer-wrap">
+            <div class="trailer-box">
+              <video id="showcase-video" muted loop playsinline controls preload="none" data-poster="assets/trailer-poster-v847.jpg?v=847">
+                <source src="assets/trailer-web.mp4?v=847" type="video/mp4" />
+              </video>
+              <p class="trailer-cap" data-i18n="trailer_cap">Runs natively on Android phones, tablets &amp; Wear OS watches</p>
+            </div>
+          </div>
+
+          <section id="arcade" class="bundle">
+            <img class="bundle-icon" src="assets/icon-arcade.png?v=847" width="116" height="116" alt="ChronoPlay Arcade 7-Game Icon" loading="lazy" decoding="async" />
+            <div>
+              <span class="pill" data-i18n="bundle_pill">ALL 7 GAMES IN 1 APP • PHONE, TABLET &amp; WEAR OS • v8.4.12</span>
+              <h2 style="margin: 8px 0 6px; color: var(--gold); font-size: 1.3rem;">ChronoPlay Arcade</h2>
+              <p style="margin: 0 0 12px; color: #cbd5e1; font-size: 0.9rem;" data-i18n-html="bundle_desc">
+                All 7 offline arcade games — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — in one compact <strong>~7.1 MB</strong> app for Android phones, tablets &amp; Wear OS watches (zero ads, no account, 339 levels, 56 bosses, 2P Duel &amp; offline Watch ↔ Phone sync). Free to play, and beta testers get the full version for free as a thank-you!
+              </p>
+              <div class="drawer-actions">
+                <a class="btn btn-gold" data-i18n="bundle_cta" href="#beta">Back to 2-Step Install ↑</a>
+                <a class="btn btn-ghost" id="bundle-changelog-link" data-i18n="bundle_changelog_cta" href="changelog.html">What’s New (v8.4.12) →</a>
+              </div>
+            </div>
+            <div class="watch-bezel">
+              <img src="assets/shot-arcade.png?v=847" width="128" height="128" alt="ChronoPlay Arcade 7-Game Screenshot" loading="lazy" decoding="async" />
+            </div>
+          </section>
+
+          <section id="phone-showcase" class="device-showcase">
+            <div class="device-showcase-head">
+              <span class="pill" data-i18n="showcase_pill">ANDROID PHONE &amp; TABLET EXPERIENCE • v8.4.12</span>
+              <h2 data-i18n="showcase_title">3D Watch Frames, Ambient Arenas &amp; Frameless Mode</h2>
+              <p data-i18n="showcase_sub">Play with collectible 3D watch cases &amp; a tactile Virtual Crown — or switch to Frameless mode anytime.</p>
+            </div>
+            <div class="phone-strip">
+              <figure class="phone-shot">
+                <img src="assets/phone-hub-v847.webp?v=847" alt="ChronoPlay Arcade Hub on Android Phone" loading="lazy" decoding="async" />
+                <figcaption data-i18n="showcase_c1">Arcade Hub • 7×7 Daily &amp; Virtual Crown</figcaption>
+              </figure>
+              <figure class="phone-shot">
+                <img src="assets/phone-pinflip-v847.webp?v=847" alt="PinFlip inside 3D Watch Frame on Android Phone" loading="lazy" decoding="async" />
+                <figcaption data-i18n="showcase_c2">PinFlip • 3D Watch Frame &amp; Arena</figcaption>
+              </figure>
+              <figure class="phone-shot">
+                <img src="assets/phone-lasercut-frameless-v847.webp?v=847" alt="LaserCut in Frameless Mode on Android Phone" loading="lazy" decoding="async" />
+                <figcaption data-i18n="showcase_c3">LaserCut • Optional Frameless Mode</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="grid">
+            <article id="pinflip" class="card" style="border-color: rgba(52, 211, 153, 0.45);">
+              <div class="card-top">
+                <img class="app-icon" src="assets/icon-pinflip.png?v=847" width="56" height="56" alt="PinFlip Icon" loading="lazy" decoding="async" />
+                <div>
+                  <div class="tag" style="color: var(--emerald);" data-i18n="pinflip_tag">INCLUDED · WATCH PINBALL</div>
+                  <h3>PinFlip</h3>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="watch-bezel" style="border-color: rgba(52, 211, 153, 0.45);"><img src="assets/shot-pinflip.png?v=847" width="126" height="126" alt="PinFlip Screenshot" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="desc" data-i18n-html="pinflip_desc"><strong>14-world 2D labyrinth pinball (111 rooms)</strong> with 360° rotating clockwork tables, magnet aim, wireform rails &amp; 14 Boss Arenas.</p>
+              <div class="price" data-i18n="price_pro">Included · Free full version for beta testers 🎁</div>
+              <a class="btn btn-emerald" data-i18n="play_cta" href="#beta">Install Beta ↑</a>
+            </article>
+
+            <article id="orbitsmash" class="card">
+              <div class="card-top">
+                <img class="app-icon" src="assets/icon-orbitsmash.png?v=847" width="56" height="56" alt="OrbitSmash Icon" loading="lazy" decoding="async" />
+                <div>
+                  <div class="tag" style="color: #00f0ff;" data-i18n="orbitsmash_tag">INCLUDED · 360° BRICK BREAKER</div>
+                  <h3>OrbitSmash</h3>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="watch-bezel" style="border-color: rgba(0, 240, 255, 0.45);"><img src="assets/shot-orbitsmash.png?v=847" width="126" height="126" alt="OrbitSmash Screenshot" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="desc" data-i18n-html="orbitsmash_desc">360° radial brick breaker with <strong>3D clockwork &amp; crystal bricks</strong>, 12 animated arenas, 66 levels &amp; 11 bosses.</p>
+              <div class="price" data-i18n="price_pro">Included · Free full version for beta testers 🎁</div>
+              <a class="btn" data-i18n="play_cta" href="#beta">Install Beta ↑</a>
+            </article>
+
+            <article id="lasercut" class="card">
+              <div class="card-top">
+                <img class="app-icon" src="assets/icon-lasercut.png?v=847" width="56" height="56" alt="LaserCut Icon" loading="lazy" decoding="async" />
+                <div>
+                  <div class="tag" style="color: var(--cyan);" data-i18n="lasercut_tag">INCLUDED · LASER SLICER</div>
+                  <h3>LaserCut</h3>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="watch-bezel"><img src="assets/shot-lasercut.png?v=847" width="126" height="126" alt="LaserCut Screenshot" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="desc" data-i18n-html="lasercut_desc">Slice open the dial to capture territory and trap 5 orb archetypes across <strong>42 levels &amp; 6 bosses</strong>.</p>
+              <div class="price" data-i18n="price_pro">Included · Free full version for beta testers 🎁</div>
+              <a class="btn" data-i18n="play_cta" href="#beta">Install Beta ↑</a>
+            </article>
+
+            <article id="gemring" class="card">
+              <div class="card-top">
+                <img class="app-icon" src="assets/icon-gemring.png?v=847" width="56" height="56" alt="GemRing Icon" loading="lazy" decoding="async" />
+                <div>
+                  <div class="tag" style="color: var(--violet);" data-i18n="gemring_tag">INCLUDED · TWIST PUZZLE</div>
+                  <h3>GemRing</h3>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="watch-bezel" style="border-color: rgba(192, 132, 252, 0.45);"><img src="assets/shot-gemring.png?v=847" width="126" height="126" alt="GemRing Screenshot" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="desc" data-i18n-html="gemring_desc">Twist concentric 3D jewel rings for explosive chain combos across <strong>48 levels, 6 bosses</strong> &amp; Zen mode.</p>
+              <div class="price" data-i18n="price_pro">Included · Free full version for beta testers 🎁</div>
+              <a class="btn" data-i18n="play_cta" href="#beta">Install Beta ↑</a>
+            </article>
+
+            <article id="timeball" class="card">
+              <div class="card-top">
+                <img class="app-icon" src="assets/icon-timeball.png?v=847" width="56" height="56" alt="TimeBall Icon" loading="lazy" decoding="async" />
+                <div>
+                  <div class="tag" style="color: var(--gold);" data-i18n="timeball_tag">INCLUDED · DUAL-REALITY MARBLE</div>
+                  <h3>TimeBall</h3>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="watch-bezel" style="border-color: rgba(255, 215, 64, 0.45);"><img src="assets/shot-timeball.png?v=847" width="126" height="126" alt="TimeBall Screenshot" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="desc" data-i18n-html="timeball_desc">Tilt or steer through <strong>49 time-travel stages</strong> with Day/Night Dual-Reality puzzles, portals &amp; ice tiles.</p>
+              <div class="price" data-i18n="price_pro">Included · Free full version for beta testers 🎁</div>
+              <a class="btn" data-i18n="play_cta" href="#beta">Install Beta ↑</a>
+            </article>
+
+            <article id="towerspin" class="card" style="border-color: rgba(245, 158, 11, 0.45);">
+              <div class="card-top">
+                <img class="app-icon" src="assets/icon-towerspin.png?v=847" width="56" height="56" alt="TowerSpin Icon" loading="lazy" decoding="async" />
+                <div>
+                  <div class="tag" style="color: #f59e0b;" data-i18n="towerspin_tag">NEW · 360° TOWER DEFENSE</div>
+                  <h3>TowerSpin</h3>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="watch-bezel" style="border-color: rgba(245, 158, 11, 0.5);"><img src="assets/shot-towerspin.png?v=847" width="126" height="126" alt="TowerSpin Screenshot" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="desc" data-i18n-html="towerspin_desc"><strong>60-level 360° rotating-gear tower defense</strong> with dual turret rings, 8 weapon types &amp; 8 Titan bosses.</p>
+              <div class="price" data-i18n="price_pro">Included · Free full version for beta testers 🎁</div>
+              <a class="btn btn-gold" data-i18n="play_cta" href="#beta">Install Beta ↑</a>
+            </article>
+
+            <article id="spacecannon" class="card" style="border-color: rgba(45, 212, 191, 0.45);">
+              <div class="card-top">
+                <img class="app-icon" src="assets/icon-spacecannon.png?v=847" width="56" height="56" alt="SpaceCannon Icon" loading="lazy" decoding="async" />
+                <div>
+                  <div class="tag" style="color: #2dd4bf;" data-i18n="spacecannon_tag">NEW · 360° SPACE SHOOTER</div>
+                  <h3>SpaceCannon</h3>
+                </div>
+              </div>
+              <div class="shot-row">
+                <div class="watch-bezel" style="border-color: rgba(45, 212, 191, 0.5);"><img src="assets/shot-spacecannon.png?v=847" width="126" height="126" alt="SpaceCannon Screenshot" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="desc" data-i18n-html="spacecannon_desc"><strong>60-sector 360° cosmic turret shooter</strong> with stackable Multishot, Plasma &amp; Rocket upgrades + 8 space bosses.</p>
+              <div class="price" data-i18n="price_pro">Included · Free full version for beta testers 🎁</div>
+              <a class="btn" data-i18n="play_cta" href="#beta">Install Beta ↑</a>
+            </article>
+          </section>
+        </div>
+      </details>
+    </main>
+
+    <footer id="contact" class="narrow">
       <div>
-        <span class="pill" data-i18n="bundle_pill">ALL 7 GAMES IN 1 APP • PHONE, TABLET &amp; WEAR OS • v8.4.12</span>
-        <h2 style="margin: 10px 0 6px; color: var(--gold);">ChronoPlay Arcade</h2>
-        <p style="margin: 0 0 14px; color: #cbd5e1;" data-i18n-html="bundle_desc">
-          All 7 arcade games — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — playable natively on Android phones &amp; tablets inside customizable 3D watch-dial frames with a tactile Virtual Crown AND on Wear OS watches (~7.1 MB) with offline Watch ↔ Phone sync &amp; <code>CP1</code> transfer codes. <strong>All 7 Endless World-Record modes &amp; Today's Daily stay 100% free &amp; fair</strong> (+ 35 free Act I levels, coin-unlockable Global Arenas, 3D Watch Frames &amp; Skins, and 2 free 2P Duel arenas). Upgrade anytime via one-time PRO: <strong>$2.99 per game</strong> or <strong>ALL 7 GAMES PRO for $9.99 (Save 52% — or $6.99 Upgrade!)</strong> for all 339 levels, 56-Boss Rush, WR Telemetry Lab &amp; Live ±PB Pace, 7-Day Daily Archive &amp; 2P Arcade Cup — shared across phone, tablet &amp; watch!
-        </p>
-        <div class="beta-links">
-          <a class="btn btn-gold" data-i18n="bundle_cta" href="#beta">Get ChronoPlay Arcade Beta ↑</a>
-          <a class="btn btn-ghost" id="bundle-changelog-link" data-i18n="bundle_changelog_cta" href="changelog.html">What’s New (v8.4.12) →</a>
-        </div>
+        <a id="privacy-link" data-i18n="footer_privacy" href="privacy.html">Privacy</a> &nbsp;·&nbsp;
+        <a id="footer-changelog-link" data-i18n="footer_changelog" href="changelog.html">Updates</a> &nbsp;·&nbsp;
+        <a id="footer-feedback-link" data-i18n="footer_feedback" href="#feedback">Feedback</a> &nbsp;·&nbsp;
+        <a id="footer-contact-link" data-i18n="footer_contact" href="mailto:chronoplay.support@gmail.com">Contact</a>
       </div>
-      <div class="watch-bezel">
-        <img src="assets/shot-arcade.png?v=847" alt="ChronoPlay Arcade 7-Game Screenshot" loading="lazy" />
-      </div>
-    </section>
-
-    <section id="phone-showcase" class="device-showcase">
-      <div class="device-showcase-head">
-        <span class="pill" data-i18n="showcase_pill">ANDROID PHONE &amp; TABLET EXPERIENCE • v8.4.12</span>
-        <h2 data-i18n="showcase_title">3D Horology Watch Frames, Ambient Arenas &amp; Frameless Mode</h2>
-        <p data-i18n="showcase_sub">Play with collectible 3D watch cases, ambient radial backdrops &amp; a tactile Virtual Crown — or toggle clean Frameless mode anytime.</p>
-      </div>
-      <div class="phone-strip">
-        <figure class="phone-shot">
-          <img src="assets/phone-hub-v847.webp?v=847" alt="ChronoPlay Arcade Hub &amp; 7x7 Daily Matrix on Android Phone" loading="lazy" />
-          <figcaption data-i18n="showcase_c1">Arcade Hub • 7×7 Daily Matrix &amp; Virtual Crown</figcaption>
-        </figure>
-        <figure class="phone-shot">
-          <img src="assets/phone-pinflip-v847.webp?v=847" alt="PinFlip 2D Labyrinth Pinball inside 3D Watch Frame on Android Phone" loading="lazy" />
-          <figcaption data-i18n="showcase_c2">PinFlip • 3D Watch Frame &amp; Ambient Arena</figcaption>
-        </figure>
-        <figure class="phone-shot">
-          <img src="assets/phone-lasercut-frameless-v847.webp?v=847" alt="LaserCut Territory Slicer in Clean Frameless Mode on Android Phone" loading="lazy" />
-          <figcaption data-i18n="showcase_c3">LaserCut • Optional Clean Frameless Mode</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="grid">
-      <article id="pinflip" class="card" style="border-color: rgba(52, 211, 153, 0.45);">
-        <div class="card-top">
-          <img class="app-icon" src="assets/icon-pinflip.png?v=847" alt="PinFlip Icon" />
-          <div>
-            <div class="tag" style="color: var(--emerald);" data-i18n="pinflip_tag">INCLUDED · WATCH PINBALL</div>
-            <h3>PinFlip</h3>
-          </div>
-        </div>
-        <div class="shot-row">
-          <div class="watch-bezel" style="border-color: rgba(52, 211, 153, 0.45);"><img src="assets/shot-pinflip.png?v=847" alt="PinFlip Screenshot" loading="lazy" /></div>
-        </div>
-        <p class="desc" data-i18n-html="pinflip_desc"><strong>14-world 2D labyrinth watch pinball (111 rooms)</strong> with 360° rotating clockwork tables, Chrono-Hold magnet aim, drop targets, wireform rails, 360° Gem Reactors &amp; 14 Boss Arenas. Free 2 Worlds, Quick 1-Ball Arcade, 5-Ball Marathon &amp; Daily. PRO unlocks Worlds 3–14, 14-Boss Rush, 2P Duel &amp; 13 Chromatic Skins.</p>
-        <div class="price" data-i18n="price_pro">Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)</div>
-        <a class="btn btn-emerald" data-i18n="play_cta" href="#beta">Play in ChronoPlay Arcade ↑</a>
-      </article>
-
-      <article id="orbitsmash" class="card">
-        <div class="card-top">
-          <img class="app-icon" src="assets/icon-orbitsmash.png?v=847" alt="OrbitSmash Icon" />
-          <div>
-            <div class="tag" style="color: #00f0ff;" data-i18n="orbitsmash_tag">INCLUDED · 360° BRICK BREAKER</div>
-            <h3>OrbitSmash</h3>
-          </div>
-        </div>
-        <div class="shot-row">
-          <div class="watch-bezel" style="border-color: rgba(0, 240, 255, 0.45);"><img src="assets/shot-orbitsmash.png?v=847" alt="OrbitSmash Screenshot" loading="lazy" /></div>
-        </div>
-        <p class="desc" data-i18n-html="orbitsmash_desc">360° radial brick breaker with <strong>12 animated arena backdrops</strong>, <strong>8 artistic brick palettes</strong>, rotating crown &amp; lock-on touch. Free Radial-Tetris Endless + Top-5, Daily Orbit &amp; Sector I (6 Levels). PRO unlocks 66 Levels, 11 Bosses, Boss Rush, 2P Duel &amp; 10 Skins.</p>
-        <div class="price" data-i18n="price_pro">Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)</div>
-        <a class="btn" data-i18n="play_cta" href="#beta">Play in ChronoPlay Arcade ↑</a>
-      </article>
-
-      <article id="lasercut" class="card">
-        <div class="card-top">
-          <img class="app-icon" src="assets/icon-lasercut.png?v=847" alt="LaserCut Icon" />
-          <div>
-            <div class="tag" style="color: var(--cyan);" data-i18n="lasercut_tag">INCLUDED · LASER SLICER</div>
-            <h3>LaserCut</h3>
-          </div>
-        </div>
-        <div class="shot-row">
-          <div class="watch-bezel"><img src="assets/shot-lasercut.png?v=847" alt="LaserCut Screenshot" loading="lazy" /></div>
-        </div>
-        <p class="desc" data-i18n-html="lasercut_desc">Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless, Daily Dial, 2P Duel &amp; Levels 1–5. PRO adds 42 Levels, 6 Bosses, Boss Rush &amp; 20+ Chromatic Cosmetics.</p>
-        <div class="price" data-i18n="price_pro">Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)</div>
-        <a class="btn" data-i18n="play_cta" href="#beta">Play in ChronoPlay Arcade ↑</a>
-      </article>
-
-      <article id="gemring" class="card">
-        <div class="card-top">
-          <img class="app-icon" src="assets/icon-gemring.png?v=847" alt="GemRing Icon" />
-          <div>
-            <div class="tag" style="color: var(--violet);" data-i18n="gemring_tag">INCLUDED · TWIST PUZZLE</div>
-            <h3>GemRing</h3>
-          </div>
-        </div>
-        <div class="shot-row">
-          <div class="watch-bezel" style="border-color: rgba(192, 132, 252, 0.45);"><img src="assets/shot-gemring.png?v=847" alt="GemRing Screenshot" loading="lazy" /></div>
-        </div>
-        <p class="desc" data-i18n-html="gemring_desc">Twist concentric jewel rings for explosive Auto-Twist 2× Blasts &amp; Golden Chrono combos with <strong>7 high-contrast color palettes</strong> &amp; 5 gem styles. Free 60s Dash, ZEN Endless, Daily, 2P Duel &amp; Levels 1–5. PRO adds 48 Levels, 6 Bosses, Boss Rush, 5-Color Zen, Grid &amp; Chromatic Themes.</p>
-        <div class="price" data-i18n="price_pro">Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)</div>
-        <a class="btn" data-i18n="play_cta" href="#beta">Play in ChronoPlay Arcade ↑</a>
-      </article>
-
-      <article id="timeball" class="card">
-        <div class="card-top">
-          <img class="app-icon" src="assets/icon-timeball.png?v=847" alt="TimeBall Icon" />
-          <div>
-            <div class="tag" style="color: var(--gold);" data-i18n="timeball_tag">INCLUDED · DUAL-REALITY MARBLE</div>
-            <h3>TimeBall</h3>
-          </div>
-        </div>
-        <div class="shot-row">
-          <div class="watch-bezel" style="border-color: rgba(255, 215, 64, 0.45);"><img src="assets/shot-timeball.png?v=847" alt="TimeBall Screenshot" loading="lazy" /></div>
-        </div>
-        <p class="desc" data-i18n-html="timeball_desc">Tilt your device (or use touch/crown) through <strong>49 time-travel stages</strong> featuring <strong>Day/Night Dual-Reality puzzles</strong>, Ice-Slide tiles, Shadow Spheres, cosmic starfield abyss &amp; Chrono-Crown scrubbing. Free Era I (7 Levels), Daily &amp; Unlimited Endless. PRO adds Eras 2–7, 3 Bosses, Boss Rush &amp; Chromatic Spheres.</p>
-        <div class="price" data-i18n="price_pro">Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)</div>
-        <a class="btn" data-i18n="play_cta" href="#beta">Play in ChronoPlay Arcade ↑</a>
-      </article>
-
-      <article id="towerspin" class="card" style="border-color: rgba(245, 158, 11, 0.45);">
-        <div class="card-top">
-          <img class="app-icon" src="assets/icon-towerspin.png?v=847" alt="TowerSpin Icon" />
-          <div>
-            <div class="tag" style="color: #f59e0b;" data-i18n="towerspin_tag">NEW · 360° TOWER DEFENSE</div>
-            <h3>TowerSpin</h3>
-          </div>
-        </div>
-        <div class="shot-row">
-          <div class="watch-bezel" style="border-color: rgba(245, 158, 11, 0.5);"><img src="assets/shot-towerspin.png?v=847" alt="TowerSpin Screenshot" loading="lazy" /></div>
-        </div>
-        <p class="desc" data-i18n-html="towerspin_desc"><strong>60-level 360° rotating-gear tower defense</strong> with dual independent turret rings, bridges, portals, 8 weapon archetypes &amp; synergies, epic swarms &amp; 8 Titan bosses. Free Citadel I (5 Levels), Daily Siege &amp; Endless. PRO unlocks all 60 Levels, Boss Rush, 2P Duel &amp; Gear Skins.</p>
-        <div class="price" data-i18n="price_pro">Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)</div>
-        <a class="btn btn-gold" data-i18n="play_cta" href="#beta">Play in ChronoPlay Arcade ↑</a>
-      </article>
-
-      <article id="spacecannon" class="card" style="border-color: rgba(45, 212, 191, 0.45);">
-        <div class="card-top">
-          <img class="app-icon" src="assets/icon-spacecannon.png?v=847" alt="SpaceCannon Icon" />
-          <div>
-            <div class="tag" style="color: #2dd4bf;" data-i18n="spacecannon_tag">NEW · 360° SPACE SHOOTER</div>
-            <h3>SpaceCannon</h3>
-          </div>
-        </div>
-        <div class="shot-row">
-          <div class="watch-bezel" style="border-color: rgba(45, 212, 191, 0.5);"><img src="assets/shot-spacecannon.png?v=847" alt="SpaceCannon Screenshot" loading="lazy" /></div>
-        </div>
-        <p class="desc" data-i18n-html="spacecannon_desc"><strong>60-sector 360° cosmic turret action</strong> with stackable Multishot, Plasma, Piercing &amp; Rocket upgrades, dynamic Health &amp; Armor rings, Hyper-Nova &amp; 8 space bosses. Free Sector I (5 Levels), Daily &amp; Endless. PRO unlocks all 60 Sectors, Boss Rush, 2P Duel &amp; Hull Skins.</p>
-        <div class="price" data-i18n="price_pro">Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)</div>
-        <a class="btn" data-i18n="play_cta" href="#beta">Play in ChronoPlay Arcade ↑</a>
-      </article>
-    </section>
-
-    <section class="feedback-card" id="feedback">
-      <div>
-        <span class="pill" style="border-color: rgba(34, 211, 238, 0.5); color: var(--cyan); background: rgba(34, 211, 238, 0.12); margin-bottom: 8px;" data-i18n="feedback_pill">CLOSED BETA • PLAY STORE PRIVATE FEEDBACK</span>
-        <h3 data-i18n="feedback_title">Leave 1 Sentence in Google Play (Helps Most!)</h3>
-        <p data-i18n-html="feedback_desc">Open the <strong>Google Play Store app</strong> on your phone (not Chrome) → search <strong>ChronoPlay Arcade</strong> (or tap below) → scroll down to <strong>"Private feedback to developer"</strong>. Even 1 honest sentence helps us pass Google's 14-day review!</p>
-      </div>
-      <div class="beta-links">
-        <a class="btn btn-gold" id="feedback-play-cta" data-i18n="feedback_cta" href="https://play.google.com/store/apps/details?id=com.chronoplay.arcade" target="_blank" rel="noopener">Open in Play Store App →</a>
-        <a class="btn btn-ghost" id="feedback-form-cta" data-i18n="feedback_form_cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfVdPbioNNme_EBiQewpJsJ5SxjvvwOoGOROTVTJXIqc_YcsQ/viewform" target="_blank" rel="noopener">Alternative: 20s Form →</a>
-      </div>
-    </section>
-
-    <section class="support-card" id="contact">
-      <div>
-        <h3 data-i18n="support_title">Developer Support &amp; Contact</h3>
-        <p data-i18n="support_desc">Questions, feedback, Android / Wear OS compatibility or purchase restore help? Reach ChronoPlay Games directly:</p>
-      </div>
-      <a class="mail" href="mailto:chronoplay.support@gmail.com">✉ chronoplay.support@gmail.com</a>
-    </section>
-
-    <footer>
-      <div data-i18n="footer_copy">&copy; 2026–2027 ChronoPlay Games — Independent Android &amp; Wear OS Studio</div>
-      <div>
-        <a id="footer-bumpi-link" data-i18n="footer_bumpi" href="bumpi/">Bumpi (Kids 2–6)</a> &nbsp;·&nbsp;
-        <a id="footer-changelog-link" data-i18n="footer_changelog" href="changelog.html">Release Notes</a> &nbsp;·&nbsp;
-        <a id="footer-feedback-link" data-i18n="footer_feedback" href="#feedback">Beta Feedback</a> &nbsp;·&nbsp;
-        <a id="privacy-link" data-i18n="footer_privacy" href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+      <div class="footer-extra">
+        <span data-i18n="footer_copy">&copy; 2026–2027 ChronoPlay Games</span> &nbsp;·&nbsp;
+        <a id="footer-bumpi-link" data-i18n="footer_bumpi" href="bumpi/">Bumpi</a> &nbsp;·&nbsp;
         <a href="mailto:chronoplay.support@gmail.com">chronoplay.support@gmail.com</a> &nbsp;·&nbsp;
         <a href="catalog.json">catalog.json</a>
       </div>
@@ -532,156 +777,177 @@
         en: "https://docs.google.com/forms/d/e/1FAIpQLSfVdPbioNNme_EBiQewpJsJ5SxjvvwOoGOROTVTJXIqc_YcsQ/viewform"
       };
 
+      var LEGACY_HASH_MAP = {
+        arcslice: "lasercut",
+        orbitbreak: "orbitsmash",
+        pinpulse: "pinflip",
+        rotorsiege: "towerspin",
+        sonardial: "spacecannon"
+      };
+
       var COPY = {
         en: {
-          page_title: "ChronoPlay Arcade — 7 Offline, Ad-Free Games for Android Phone, Tablet & Wear OS",
-          page_desc: "7 handcrafted, 100% offline, ad-free arcade games for Android phones, tablets & Wear OS smartwatches: PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin & SpaceCannon.",
-          hero_pill: "ANDROID PHONE, TABLET & WEAR OS • 7 GAMES IN 1 APP • ZERO ADS",
-          hero_sub: "7 handcrafted offline arcade games with 339 levels & 56 bosses — playable on Android phones & tablets inside customizable 3D watch-dial frames with Virtual Crown (or Frameless mode), AND on Wear OS watches!",
-          iab_msg: "<strong>Opened inside Instagram, Facebook, Snapchat, LinkedIn or Reddit?</strong> Google Play beta links fail in in-app browsers. Open this page in Chrome first (or tap ⋮ / ⋯ → Open in Chrome):",
+          page_title: "ChronoPlay Arcade — Beta in 2 Steps (7 Offline Games for Android & Wear OS)",
+          page_desc: "7 handcrafted, 100% offline, ad-free arcade games for Android phones, tablets & Wear OS smartwatches (~7.1 MB, no account). Join the beta in 2 steps — free full version!",
+          hero_sub: "Beta in 2 steps · Free full version 🎁",
+          iab_msg: "<strong>Installing won't work in here.</strong> Please open in Chrome:",
           iab_open_chrome: "Open in Chrome →",
-          iab_copy: "Copy Link",
+          iab_copy: "Copy link",
           iab_copied: "Copied ✓ (paste in Chrome)",
-          ios_msg: "<strong>On iPhone or iPad?</strong> ChronoPlay Arcade is currently Android &amp; Wear OS only — feel free to forward this link to a friend with an Android phone!",
-          ios_share: "Forward to Android Friend →",
-          ios_shared: "Link Copied ✓",
-          pill_watch: "📱 Android Phones, Tablets & ⌚ Wear OS",
-          pill_music: "⚡ 60s Quick Rounds • 2P Pass-the-Device Duel",
-          pill_worlds: "✨ Daily 7×7 & 11 Languages",
-          pill_privacy: "🔒 100% Offline • Zero Ads",
-          beta_pill: "CLOSED BETA • ~1 MINUTE SETUP • NO SMARTWATCH REQUIRED",
-          beta_title: "Join the Free ChronoPlay Arcade Beta",
-          beta_sub: "Google Play requires a 14-day closed test before public launch. Runs directly on any Android phone or tablet (and Wear OS watches) — 100% free, zero ads, ~7.1 MB.",
-          browser_tip: "<strong>Not using Chrome?</strong> If Google asks for your password, open this link in Chrome — you are usually already signed into your Play Store account there.",
+          ios_msg: "<strong>On iPhone or iPad?</strong> Android &amp; Wear OS only — forward to a friend with Android:",
+          ios_share: "Share link →",
+          ios_shared: "Link copied ✓",
+          beta_s1_cta: "1. Join group →",
+          beta_s1_hint: "Tap <strong>\"Join group\"</strong> twice, then come back ↩",
+          beta_s1_done: "✓ 1. Group opened",
+          beta_s1_reopen: "Open again ↗",
+          beta_s2_arcade: "2. Install the app →",
+          beta_s2_hint: "Tap <strong>\"Become a tester\"</strong>, then install",
+          beta_s2_store: "Open Play Store →",
+          beta_s2_retry: "\"Not found\"? That's normal. Wait 2–10 min, then tap again.",
+          pro_summary: "🎁 Unlock full version",
+          beta_s3_desc: "App installed? Reply to the message with the link, or get your code by email. No feedback required.",
+          beta_s3_cta: "Get free code by email →",
+          help_summary: "❓ Not working?",
+          help_1: "<strong>\"Not found\"?</strong> This often takes 2–10 min. Wait a bit, then reopen the Play Store:",
+          help_2: "<strong>\"Not available\"?</strong> Check top-right that Steps 1 and 2 use the same Google account as your Play Store.",
+          help_2_chrome: "<strong>\"Not available\" or asked for a password?</strong> Open this page in Chrome and use your Play Store Google account for both steps:",
+          help_3: "<strong>Still stuck?</strong> Email <a class=\"inline-link\" href=\"mailto:chronoplay.support@gmail.com\">chronoplay.support@gmail.com</a>.",
+          feedback_summary: "💬 Give feedback",
+          feedback_desc: "In the <strong>Play Store app</strong>, scroll down to <strong>\"Private feedback to developer\"</strong>. One honest sentence is enough and helps a ton:",
+          feedback_cta: "Open Play Store →",
+          feedback_form_cta: "Or: 20-second form →",
+          showcase_summary: "🎮 7 games & video",
           trailer_cap: "Runs natively on Android phones, tablets & Wear OS watches",
-          beta_s1_num: "STEP 1 · JOIN GROUP (ONCE)",
-          beta_s1_desc: "Tap <strong>\"Join group\" twice</strong> (confirm in the popup) using the <strong>same Google account</strong> as Google Play (check your profile picture top-right). Then tap Back (or reopen this link) for Step 2.",
-          beta_s1_cta: "1. Join Google Group →",
-          beta_s2_num: "STEP 2 · OPT IN & INSTALL",
-          beta_s2_desc: "Wait ~30s after Step 1, then tap <strong>\"Become a tester\"</strong> and install <strong>ChronoPlay Arcade</strong> from Google Play (on your Android phone or tablet — no watch needed! Wear OS watch owners can add it in 1 tap inside the phone app).",
-          beta_s2_arcade: "2. Become a Tester & Install →",
-          beta_s2_store: "Already a tester? Open Play Store →",
-          beta_s2_retry: "\"Item not found\" or \"App not available\"? That's normal: it can take up to 10 minutes after you become a tester. Then reopen the Play Store and check you're using the same Google account (top right).",
-          beta_s3_num: "OPTIONAL · FREE ALL-7 PRO CODE",
-          beta_s3_desc: "Fully playable for free! As a thank-you for installing and trying a round (<strong>no feedback required</strong>), message whoever shared this link with you — or request a free All-7 PRO code by email.",
-          beta_s3_cta: "Request PRO Code via Email →",
-          beta_tip: "Tip: Keep the app installed for 14 days and play a quick 60s round every few days. After 2–3 days, 1 honest sentence helps a lot → <a href=\"#feedback\">How to leave Play Store feedback ↓</a>",
-          timer_wait: "Step 1 tapped ✓ — wait ~{s}s, then tap Step 2",
-          timer_ready: "Step 1 tapped ✓ — ready for Step 2!",
           bundle_pill: "ALL 7 GAMES IN 1 APP • PHONE, TABLET & WEAR OS • v8.4.12",
-          bundle_desc: "All 7 arcade games — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — playable natively on Android phones &amp; tablets inside customizable 3D watch-dial frames with a tactile Virtual Crown AND on Wear OS watches (~7.1 MB) with offline Watch ↔ Phone sync &amp; <code>CP1</code> transfer codes. <strong>All 7 Endless World-Record modes &amp; Today's Daily stay 100% free &amp; fair</strong> (+ 35 free Act I levels, coin-unlockable Global Arenas, 3D Watch Frames &amp; Skins, and 2 free 2P Duel arenas). Upgrade anytime via one-time PRO: <strong>$2.99 per game</strong> or <strong>ALL 7 GAMES PRO for $9.99 (Save 52% — or $6.99 Upgrade!)</strong> for all 339 levels, 56-Boss Rush, WR Telemetry Lab &amp; Live ±PB Pace, 7-Day Daily Archive &amp; 2P Arcade Cup — shared across phone, tablet &amp; watch!",
-          bundle_cta: "Get ChronoPlay Arcade Beta ↑",
+          bundle_desc: "All 7 offline arcade games — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — in one compact <strong>~7.1 MB</strong> app for Android phones, tablets &amp; Wear OS watches (zero ads, no account, 339 levels, 56 bosses, 2P Duel &amp; offline Watch ↔ Phone sync). Free to play, and beta testers get the full version for free as a thank-you!",
+          bundle_cta: "Back to 2-Step Install ↑",
           bundle_changelog_cta: "What’s New (v8.4.12) →",
           showcase_pill: "ANDROID PHONE & TABLET EXPERIENCE • v8.4.12",
-          showcase_title: "3D Horology Watch Frames, Ambient Arenas & Frameless Mode",
-          showcase_sub: "Play with collectible 3D watch cases, ambient radial backdrops & a tactile Virtual Crown — or toggle clean Frameless mode anytime.",
-          showcase_c1: "Arcade Hub • 7×7 Daily Matrix & Virtual Crown",
-          showcase_c2: "PinFlip • 3D Watch Frame & Ambient Arena",
-          showcase_c3: "LaserCut • Optional Clean Frameless Mode",
-          lasercut_tag: "INCLUDED · LASER SLICER",
-          lasercut_desc: "Slice open the watch dial with your rotating crown to trap 5 orb archetypes across <strong>12 animated procedural worlds</strong>. Free Blitz 60s, Zen-Flow Endless, Daily Dial, 2P Duel &amp; Levels 1–5. PRO adds 42 Levels, 6 Bosses, Boss Rush &amp; 20+ Chromatic Cosmetics.",
-          gemring_tag: "INCLUDED · TWIST PUZZLE",
-          gemring_desc: "Twist concentric jewel rings for explosive Auto-Twist 2× Blasts &amp; Golden Chrono combos with <strong>7 high-contrast color palettes</strong> &amp; 5 gem styles. Free 60s Dash, ZEN Endless, Daily, 2P Duel &amp; Levels 1–5. PRO adds 48 Levels, 6 Bosses, Boss Rush, 5-Color Zen, Grid &amp; Chromatic Themes.",
-          orbitsmash_tag: "INCLUDED · 360° BRICK BREAKER",
-          orbitsmash_desc: "360° radial brick breaker with <strong>12 animated arena backdrops</strong>, <strong>8 artistic brick palettes</strong>, rotating crown &amp; lock-on touch. Free Radial-Tetris Endless + Top-5, Daily Orbit &amp; Sector I (6 Levels). PRO unlocks 66 Levels, 11 Bosses, Boss Rush, 2P Duel &amp; 10 Skins.",
-          timeball_tag: "INCLUDED · DUAL-REALITY MARBLE",
-          timeball_desc: "Tilt your device (or use touch/crown) through <strong>49 time-travel stages</strong> featuring <strong>Day/Night Dual-Reality puzzles</strong>, Ice-Slide tiles, Shadow Spheres, cosmic starfield abyss &amp; Chrono-Crown scrubbing. Free Era I (7 Levels), Daily &amp; Unlimited Endless. PRO adds Eras 2–7, 3 Bosses, Boss Rush &amp; Chromatic Spheres.",
+          showcase_title: "3D Watch Frames, Ambient Arenas & Frameless Mode",
+          showcase_sub: "Play with collectible 3D watch cases & a tactile Virtual Crown — or switch to Frameless mode anytime.",
+          showcase_c1: "Arcade Hub • 7×7 Daily & Virtual Crown",
+          showcase_c2: "PinFlip • 3D Watch Frame & Arena",
+          showcase_c3: "LaserCut • Optional Frameless Mode",
           pinflip_tag: "INCLUDED · WATCH PINBALL",
-          pinflip_desc: "<strong>14-world 2D labyrinth watch pinball (111 rooms)</strong> with 360° rotating clockwork tables, Chrono-Hold magnet aim, drop targets, wireform rails, 360° Gem Reactors &amp; 14 Boss Arenas. Free 2 Worlds, Quick 1-Ball Arcade, 5-Ball Marathon &amp; Daily. PRO unlocks Worlds 3–14, 14-Boss Rush, 2P Duel &amp; 13 Chromatic Skins.",
+          pinflip_desc: "<strong>14-world 2D labyrinth pinball (111 rooms)</strong> with 360° rotating clockwork tables, magnet aim, wireform rails &amp; 14 Boss Arenas.",
+          orbitsmash_tag: "INCLUDED · 360° BRICK BREAKER",
+          orbitsmash_desc: "360° radial brick breaker with <strong>3D clockwork &amp; crystal bricks</strong>, 12 animated arenas, 66 levels &amp; 11 bosses.",
+          lasercut_tag: "INCLUDED · LASER SLICER",
+          lasercut_desc: "Slice open the dial to capture territory and trap 5 orb archetypes across <strong>42 levels &amp; 6 bosses</strong>.",
+          gemring_tag: "INCLUDED · TWIST PUZZLE",
+          gemring_desc: "Twist concentric 3D jewel rings for explosive chain combos across <strong>48 levels, 6 bosses</strong> &amp; Zen mode.",
+          timeball_tag: "INCLUDED · DUAL-REALITY MARBLE",
+          timeball_desc: "Tilt or steer through <strong>49 time-travel stages</strong> with Day/Night Dual-Reality puzzles, portals &amp; ice tiles.",
           towerspin_tag: "NEW · 360° TOWER DEFENSE",
-          towerspin_desc: "<strong>60-level 360° rotating-gear tower defense</strong> with dual independent turret rings, bridges, portals, 8 weapon archetypes &amp; synergies, epic swarms &amp; 8 Titan bosses. Free Citadel I (5 Levels), Daily Siege &amp; Endless. PRO unlocks all 60 Levels, Boss Rush, 2P Duel &amp; Gear Skins.",
+          towerspin_desc: "<strong>60-level 360° rotating-gear tower defense</strong> with dual turret rings, 8 weapon types &amp; 8 Titan bosses.",
           spacecannon_tag: "NEW · 360° SPACE SHOOTER",
-          spacecannon_desc: "<strong>60-sector 360° cosmic turret action</strong> with stackable Multishot, Plasma, Piercing &amp; Rocket upgrades, dynamic Health &amp; Armor rings, Hyper-Nova &amp; 8 space bosses. Free Sector I (5 Levels), Daily &amp; Endless. PRO unlocks all 60 Sectors, Boss Rush, 2P Duel &amp; Hull Skins.",
-          price_pro: "Free in Arcade • $2.99 PRO or $9.99 All 7 (-52%)",
-          play_cta: "Play in ChronoPlay Arcade ↑",
-          feedback_pill: "CLOSED BETA • PLAY STORE PRIVATE FEEDBACK",
-          feedback_title: "Leave 1 Sentence in Google Play (Helps Most!)",
-          feedback_desc: "Open the <strong>Google Play Store app</strong> on your phone (not Chrome) → search <strong>ChronoPlay Arcade</strong> (or tap below) → scroll down to <strong>\"Private feedback to developer\"</strong>. Even 1 honest sentence helps us pass Google's 14-day review!",
-          feedback_cta: "Open in Play Store App →",
-          feedback_form_cta: "Alternative: 20s Form →",
-          support_title: "Developer Support & Contact",
-          support_desc: "Questions, feedback, Android / Wear OS compatibility or purchase restore help? Reach ChronoPlay Games directly:",
-          footer_copy: "© 2026–2027 ChronoPlay Games — Independent Android & Wear OS Studio",
-          footer_bumpi: "Bumpi (Kids 2–6)",
-          footer_changelog: "Release Notes",
-          footer_feedback: "Beta Feedback",
-          footer_privacy: "Privacy Policy"
+          spacecannon_desc: "<strong>60-sector 360° cosmic turret shooter</strong> with stackable Multishot, Plasma &amp; Rocket upgrades + 8 space bosses.",
+          price_pro: "Included · Free full version for beta testers 🎁",
+          play_cta: "Install Beta ↑",
+          footer_privacy: "Privacy",
+          footer_changelog: "Updates",
+          footer_feedback: "Feedback",
+          footer_contact: "Contact",
+          footer_copy: "© 2026–2027 ChronoPlay Games",
+          footer_bumpi: "Bumpi"
         },
         de: {
-          page_title: "ChronoPlay Arcade — 7 werbefreie Offline-Spiele für Android-Handy, Tablet & Wear OS",
-          page_desc: "7 handgefertigte, 100 % offline spielbare und werbefreie Arcade-Spiele für Android-Smartphones, Tablets & Wear-OS-Smartwatches: PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin & SpaceCannon.",
-          hero_pill: "ANDROID HANDY, TABLET & WEAR OS • 7 SPIELE IN 1 APP • OHNE WERBUNG",
-          hero_sub: "7 handgefertigte Offline-Arcade-Spiele mit 339 Leveln & 56 Bossen — direkt spielbar auf Android-Handy & Tablet in wählbaren 3D-Uhrengehäusen mit Virtueller Krone (oder Rahmenlos-Modus) UND auf Wear-OS-Uhren!",
-          iab_msg: "<strong>In Instagram, Facebook, Snapchat, LinkedIn oder Reddit geöffnet?</strong> Google-Play-Beta-Links scheitern im In-App-Browser. Öffne diese Seite zuerst in Chrome (oder tippe ⋮ / ⋯ → In Chrome öffnen):",
+          page_title: "ChronoPlay Arcade — Beta-Test in 2 Schritten (7 Offline-Spiele für Android & Wear OS)",
+          page_desc: "7 handgefertigte, 100 % offline spielbare und werbefreie Arcade-Spiele für Android-Smartphones, Tablets & Wear-OS-Smartwatches (~7,1 MB, kein Konto). Beta-Test in 2 Schritten — Vollversion gratis!",
+          hero_sub: "Beta-Test in 2 Schritten · Vollversion gratis 🎁",
+          iab_msg: "<strong>Hier klappt die Installation nicht.</strong> Bitte in Chrome öffnen:",
           iab_open_chrome: "In Chrome öffnen →",
           iab_copy: "Link kopieren",
           iab_copied: "Kopiert ✓ (in Chrome einfügen)",
-          ios_msg: "<strong>Am iPhone oder iPad?</strong> ChronoPlay Arcade gibt es aktuell nur für Android &amp; Wear OS — leit den Link einfach an jemanden mit Android-Handy weiter!",
-          ios_share: "An Android-Freund weiterleiten →",
+          ios_msg: "<strong>Am iPhone oder iPad?</strong> Aktuell nur für Android &amp; Wear OS — einfach an Android-Freunde weiterleiten:",
+          ios_share: "Link teilen →",
           ios_shared: "Link kopiert ✓",
-          pill_watch: "📱 Android Handys, Tablets & ⌚ Wear OS",
-          pill_music: "⚡ 60s-Schnellrunden • 2P-Duell",
-          pill_worlds: "✨ Daily 7×7 & 11 Sprachen",
-          pill_privacy: "🔒 100 % Offline • Keine Werbung",
-          beta_pill: "CLOSED BETA • IN 1 MINUTE DABEI • KEINE SMARTWATCH NÖTIG",
-          beta_title: "Kostenloser ChronoPlay Arcade Beta beitreten",
-          beta_sub: "Google Play verlangt vor dem Start 14 Tage geschlossenen Test. Läuft direkt auf jedem Android-Handy & Tablet (und Wear-OS-Uhren) — 100 % gratis, keine Werbung, ~7,1 MB.",
-          browser_tip: "<strong>Samsung Internet / Firefox?</strong> Falls Google nach einem Passwort fragt, öffne diesen Link kurz in Chrome — dort bist du meist schon im Play-Store-Konto angemeldet.",
+          beta_s1_cta: "1. Gruppe beitreten →",
+          beta_s1_hint: "2× <strong>„Gruppe beitreten“</strong> tippen, dann zurück ↩",
+          beta_s1_done: "✓ 1. Gruppe geöffnet",
+          beta_s1_reopen: "Nochmal öffnen ↗",
+          beta_s2_arcade: "2. App installieren →",
+          beta_s2_hint: "<strong>„Tester werden“</strong> tippen, dann installieren",
+          beta_s2_store: "Play Store öffnen →",
+          beta_s2_retry: "„Nicht gefunden“? Ganz normal. 2–10 Min. warten, dann nochmal tippen.",
+          pro_summary: "🎁 Vollversion freischalten",
+          beta_s3_desc: "App installiert? Antworte kurz auf die Nachricht mit dem Link oder hol dir den Code per Mail. Feedback ist keine Pflicht.",
+          beta_s3_cta: "Gratis-Code per Mail holen →",
+          help_summary: "❓ Klappt nicht?",
+          help_1: "<strong>„Nicht gefunden“?</strong> Das dauert oft 2–10 Min. Kurz warten, dann den Play Store neu öffnen:",
+          help_2: "<strong>„Nicht verfügbar“?</strong> Prüfe oben rechts, ob bei Schritt 1 und 2 dasselbe Google-Konto aktiv ist wie im Play Store.",
+          help_2_chrome: "<strong>„Nicht verfügbar“ oder Passwort-Frage?</strong> Öffne die Seite in Chrome und nimm für beide Schritte dasselbe Google-Konto wie im Play Store:",
+          help_3: "<strong>Hängst du noch?</strong> Schreib an <a class=\"inline-link\" href=\"mailto:chronoplay.support@gmail.com\">chronoplay.support@gmail.com</a>.",
+          feedback_summary: "💬 Feedback geben",
+          feedback_desc: "In der <strong>Play-Store-App</strong> hinunterscrollen zu <strong>„Privates Feedback für den Entwickler“</strong>. Ein ehrlicher Satz reicht und hilft enorm:",
+          feedback_cta: "Play Store öffnen →",
+          feedback_form_cta: "Oder: 20-Sekunden-Formular →",
+          showcase_summary: "🎮 7 Spiele & Video",
           trailer_cap: "Läuft direkt am Android-Handy, Tablet & auf Wear-OS-Uhren",
-          beta_s1_num: "SCHRITT 1 · GRUPPE BEITRETEN (EINMALIG)",
-          beta_s1_desc: "Tippe <strong>zweimal auf „Gruppe beitreten“</strong> (im Popup bestätigen) mit <strong>demselben Google-Konto</strong> wie im Play Store (Profilbild oben rechts prüfen). Danach mit Zurück (oder Link nochmal antippen) hierher für Schritt 2.",
-          beta_s1_cta: "1. Google-Gruppe beitreten →",
-          beta_s2_num: "SCHRITT 2 · TESTER WERDEN & INSTALLIEREN",
-          beta_s2_desc: "Nach Schritt 1 ca. 30 Sek. warten, dann auf <strong>„Tester werden“</strong> tippen und <strong>ChronoPlay Arcade</strong> direkt im Play Store laden (am Android-Handy oder Tablet — keine Smartwatch nötig! Wear-OS-Nutzer laden die Uhr per 1 Tipp direkt aus der Handy-App).",
-          beta_s2_arcade: "2. Tester werden & laden →",
-          beta_s2_store: "Schon Tester? Play Store öffnen →",
-          beta_s2_retry: "„Element nicht gefunden“ oder „App nicht verfügbar“? Ganz normal: Nach „Tester werden“ dauert es oft bis zu 10 Minuten. Dann Play Store neu öffnen und prüfen, ob oben rechts dasselbe Google-Konto aktiv ist.",
-          beta_s3_num: "OPTIONAL · GRATIS ALL-7-PRO-CODE",
-          beta_s3_desc: "Komplett kostenlos spielbar! Als Dankeschön fürs Installieren & Ausprobieren (<strong>unabhängig von Feedback</strong>) schreib einfach kurz der Person, die dir den Link geschickt hat — oder fordere den Gratis-PRO-Code per Mail an.",
-          beta_s3_cta: "Gratis-PRO-Code per Mail anfordern →",
-          beta_tip: "Tipp: Lass die App 14 Tage oben und spiel alle paar Tage eine 60s-Runde. Nach 2–3 Tagen hilft 1 ehrlicher Satz sehr → <a href=\"#feedback\">So geht Play-Store-Feedback ↓</a>",
-          timer_wait: "Schritt 1 geklickt ✓ — noch ~{s}s warten, dann Schritt 2",
-          timer_ready: "Schritt 1 geklickt ✓ — bereit für Schritt 2!",
           bundle_pill: "ALLE 7 SPIELE IN 1 APP • HANDY, TABLET & WEAR OS • v8.4.12",
-          bundle_desc: "Alle 7 Arcade-Spiele — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — direkt spielbar auf Android-Handys &amp; Tablets in wählbaren 3D-Uhrengehäusen mit Virtueller Krone UND auf Wear-OS-Uhren (~7,1 MB) inkl. Offline Watch ↔ Handy Sync &amp; <code>CP1</code>-Transfercodes. <strong>Alle 7 Endlos-Weltrekord-Modi &amp; das heutige Daily bleiben 100 % gratis &amp; fair</strong> (+ 35 kostenlose Akt-I-Level, freispielbare Globale Arenen, 3D-Uhr-Rahmen &amp; Münz-Skins sowie 2 freie 2P-Duell-Arenen). Optionaler Einmalkauf PRO: <strong>2,99 € pro Einzelspiel</strong> oder <strong>ALLE 7 SPIELE PRO für 9,99 € (52 % sparen — oder 6,99 € Upgrade!)</strong> mit allen 339 Leveln, 56-Boss-Rush, WR-Telemetrie-Labor &amp; Live-±PB-Tempo, 7-Tage-Daily-Archiv &amp; 2P-Arcade-Cup — gilt auf Handy, Tablet &amp; Uhr!",
-          bundle_cta: "ChronoPlay Arcade Beta holen ↑",
+          bundle_desc: "Alle 7 Offline-Arcade-Spiele — <strong>PinFlip, OrbitSmash, LaserCut, GemRing, TimeBall, TowerSpin &amp; SpaceCannon</strong> — in einer kompakten <strong>~7,1 MB</strong> App für Android-Handys, Tablets &amp; Wear-OS-Uhren (keine Werbung, kein Konto, 339 Level, 56 Bosse, 2P-Duell &amp; Offline-Sync). Kostenlos spielbar, und als Dankeschön gibt es die Vollversion für Tester gratis!",
+          bundle_cta: "Zurück zu den 2 Schritten ↑",
           bundle_changelog_cta: "Neu in v8.4.12 →",
           showcase_pill: "ANDROID-HANDY- & TABLET-ERLEBNIS • v8.4.12",
           showcase_title: "3D-Uhrengehäuse, Ambient-Arenen & Rahmenlos-Modus",
-          showcase_sub: "Spiel mit sammelbaren 3D-Uhrenrahmen, radialen Ambient-Hintergründen & Virtueller Krone — oder schalte jederzeit in den Rahmenlos-Modus.",
-          showcase_c1: "Arcade Hub • 7×7-Daily-Matrix & Virtuelle Krone",
-          showcase_c2: "PinFlip • 3D-Uhrengehäuse & Ambient-Arena",
+          showcase_sub: "Spiel mit sammelbaren 3D-Uhrenrahmen & Virtueller Krone — oder schalte jederzeit in den Rahmenlos-Modus.",
+          showcase_c1: "Arcade Hub • 7×7-Daily & Virtuelle Krone",
+          showcase_c2: "PinFlip • 3D-Uhrengehäuse & Arena",
           showcase_c3: "LaserCut • Optionaler Rahmenlos-Modus",
-          lasercut_tag: "ENTHALTEN · LASER-SLICER",
-          lasercut_desc: "Schneide das Zifferblatt per drehbarer Krone frei und fange 5 Orb-Archetypen in <strong>12 animierten prozeduralen Welten</strong>. Gratis: Blitz 60s, Zen-Flow Endless, Daily Dial, 2P-Duell &amp; Level 1–5. PRO bietet 42 Level, 6 Bosse, Boss-Rush &amp; 20+ Chroma-Skins.",
-          gemring_tag: "ENTHALTEN · DREH-PUZZLE",
-          gemring_desc: "Drehe konzentrische Edelstein-Ringe für explosive Auto-Twist-2×-Blasts &amp; Goldene Chrono-Kombos mit <strong>7 hochkontrastigen Farbpaletten</strong> &amp; 5 Edelstein-Stilen. Gratis: 60s-Dash, ZEN Endless, Daily, 2P-Duell &amp; Level 1–5. PRO ergänzt 48 Level, 6 Bosse, Boss-Rush, 5-Farben-Zen, Raster &amp; Chroma-Themes.",
-          orbitsmash_tag: "ENTHALTEN · 360° BRICK BREAKER",
-          orbitsmash_desc: "360°-Radial-Brick-Breaker mit <strong>12 animierten Arena-Hintergründen</strong>, <strong>8 künstlerischen Block-Paletten</strong>, Krone &amp; Lock-on-Touch. Gratis: Radial-Tetris Endless + Top-5, Daily Orbit &amp; Sektor I (6 Level). PRO schaltet 66 Level, 11 Bosse, Boss-Rush, 2P-Duell &amp; 10 Skins frei.",
-          timeball_tag: "ENTHALTEN · TAG/NACHT-KUGELSPIEL",
-          timeball_desc: "Neige dein Gerät (oder nutze Touch/Krone) durch <strong>49 Zeitreise-Level</strong> mit <strong>Tag/Nacht-Dual-Realität-Rätseln</strong>, Eis-Rutschkacheln, Schattenkugeln, Sternenhimmel-Abgrund &amp; Chrono-Krone. Gratis: Epoche I (7 Level), Daily &amp; Endlos. PRO ergänzt Epochen 2–7, 3 Bosse, Boss-Rush &amp; Chroma-Kugeln.",
           pinflip_tag: "ENTHALTEN · WATCH-FLIPPER",
-          pinflip_desc: "<strong>14-Welten-2D-Labyrinth-Flipper (111 Räume)</strong> mit drehbarem 360°-Uhrwerk, Magnet-Hold-Zielschuss, Drop-Targets, Wireform-Bahnen, 360°-Reaktoren &amp; 14 Boss-Arenen. Gratis: 2 Welten, Quick-1-Ball-Arcade, 5-Ball-Marathon &amp; Daily. PRO schaltet Welten 3–14, 14-Boss-Rush, 2P-Duell &amp; 13 Chroma-Skins frei.",
+          pinflip_desc: "<strong>14-Welten-2D-Labyrinth-Flipper (111 Räume)</strong> mit drehbarem 360°-Uhrwerk, Magnet-Zielschuss, Bahnen &amp; 14 Boss-Arenen.",
+          orbitsmash_tag: "ENTHALTEN · 360° BRICK BREAKER",
+          orbitsmash_desc: "360°-Radial-Brick-Breaker mit <strong>3D-Uhrwerk- &amp; Kristall-Blöcken</strong>, 12 animierten Arenen, 66 Leveln &amp; 11 Bossen.",
+          lasercut_tag: "ENTHALTEN · LASER-SLICER",
+          lasercut_desc: "Schneide das Zifferblatt frei und fange 5 Orb-Archetypen in <strong>42 Leveln &amp; 6 Bossen</strong>.",
+          gemring_tag: "ENTHALTEN · DREH-PUZZLE",
+          gemring_desc: "Drehe konzentrische 3D-Edelstein-Ringe für explosive Ketten-Kombos in <strong>48 Leveln, 6 Bossen</strong> &amp; Zen-Modus.",
+          timeball_tag: "ENTHALTEN · TAG/NACHT-KUGELSPIEL",
+          timeball_desc: "Neige oder steuere die Kugel durch <strong>49 Zeitreise-Level</strong> mit Tag/Nacht-Dual-Realität, Portalen &amp; Eiskacheln.",
           towerspin_tag: "NEU · 360° TOWER DEFENSE",
-          towerspin_desc: "<strong>60-Level-360°-Zahnrad-Tower-Defense</strong> mit zwei unabhängigen Geschützringen, Brücken, Portalen, 8 Waffen-Archetypen &amp; Synergien, epischen Schwärmen &amp; 8 Titanen-Bossen. Gratis: Zitadelle I (5 Level), Daily Siege &amp; Endlos. PRO schaltet alle 60 Level, Boss-Rush, 2P-Duell &amp; Zahnrad-Skins frei.",
+          towerspin_desc: "<strong>60-Level-360°-Zahnrad-Tower-Defense</strong> mit zwei Geschützringen, 8 Waffentypen &amp; 8 Titanen-Bossen.",
           spacecannon_tag: "NEU · 360° SPACE SHOOTER",
-          spacecannon_desc: "<strong>60-Sektoren-360°-Weltraum-Geschütz-Action</strong> mit stapelbaren Multishot-, Plasma-, Piercing- &amp; Raketen-Upgrades, dynamischen Lebens- &amp; Rüstungsringen, Hyper-Nova &amp; 8 Weltraum-Bossen. Gratis: Sektor I (5 Level), Daily &amp; Endlos. PRO schaltet alle 60 Sektoren, Boss-Rush, 2P-Duell &amp; Hüllen-Skins frei.",
-          price_pro: "Gratis in Arcade • 2,99 € PRO oder 9,99 € Alle 7 (-52 %)",
-          play_cta: "In ChronoPlay Arcade spielen ↑",
-          feedback_pill: "CLOSED BETA • PLAY STORE PRIVATES FEEDBACK",
-          feedback_title: "1 Satz im Google Play Store (hilft am meisten!)",
-          feedback_desc: "Öffne die <strong>Google Play Store App</strong> am Handy (nicht Chrome) → suche <strong>ChronoPlay Arcade</strong> (oder tippe unten) → scrolle zu <strong>„Privates Feedback für den Entwickler“</strong>. Schon 1 ehrlicher Satz hilft uns enorm durch Googles 14-Tage-Test!",
-          feedback_cta: "In Play Store App öffnen →",
-          feedback_form_cta: "Alternativ: 20s-Formular →",
-          support_title: "Entwickler-Support & Kontakt",
-          support_desc: "Fragen, Feedback, Android-/Wear-OS-Kompatibilität oder Hilfe beim Wiederherstellen von Käufen? Schreib ChronoPlay Games direkt:",
-          footer_copy: "© 2026–2027 ChronoPlay Games — Unabhängiges Android- & Wear-OS-Studio",
-          footer_bumpi: "Bumpi (Kinder 2–6)",
-          footer_changelog: "Release Notes",
-          footer_feedback: "Beta-Feedback",
-          footer_privacy: "Datenschutzerklärung"
+          spacecannon_desc: "<strong>60-Sektoren-360°-Weltraum-Shooter</strong> mit stapelbaren Multishot-, Plasma- &amp; Raketen-Upgrades + 8 Bossen.",
+          price_pro: "Enthalten · Vollversion für Beta-Tester gratis 🎁",
+          play_cta: "Beta installieren ↑",
+          footer_privacy: "Datenschutz",
+          footer_changelog: "Updates",
+          footer_feedback: "Feedback",
+          footer_contact: "Kontakt",
+          footer_copy: "© 2026–2027 ChronoPlay Games",
+          footer_bumpi: "Bumpi"
         }
       };
+
+      var currentLang = "en";
+      var STEP1_KEY = "chronoplay_step1_ts";
+      var STEP2_KEY = "chronoplay_step2_ts";
+      var STEP1_TTL_MS = 1209600000; // 14 days
+      var STEP2_TTL_MS = 7200000;    // 2 hours
+      var memStep1Ts = 0;
+      var memStep2Ts = 0;
+
+      function readTs(key, memVal) {
+        var stored = 0;
+        try { stored = parseInt(localStorage.getItem(key) || "0", 10) || 0; } catch (e) {}
+        return stored > 0 ? stored : (memVal || 0);
+      }
+
+      function getTargetSectionSlug() {
+        var rawHash = (window.location.hash || "").replace(/^#/, "");
+        var params = new URLSearchParams(window.location.search);
+        var slug = (rawHash || params.get("section") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "");
+        return LEGACY_HASH_MAP[slug] || slug;
+      }
+
+      function buildChromeIntentHref(lang) {
+        var slug = getTargetSectionSlug();
+        var hashPart = slug ? "#" + slug : "";
+        var sectionQuery = slug ? "&section=" + encodeURIComponent(slug) : "";
+        var directLangUrl = "https://chronoplay-games.github.io/?lang=" + lang + "&ext=1" + hashPart;
+        return "intent://chronoplay-games.github.io/?lang=" + lang + sectionQuery + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(directLangUrl) + ";end";
+      }
 
       function detectInitialLang() {
         var params = new URLSearchParams(window.location.search);
@@ -718,30 +984,29 @@
         var fbFormCta = document.getElementById("feedback-form-cta");
         if (fbFormCta) fbFormCta.setAttribute("href", fbUrl);
 
-        var curHash = window.location.hash || "";
+        var slug = getTargetSectionSlug();
+        var hashSuffix = slug ? "#" + slug : "";
         var shareUrl = (lang === "de"
           ? "https://chronoplay-games.github.io/de.html"
-          : "https://chronoplay-games.github.io/?lang=en") + curHash;
-        var directLangUrl = "https://chronoplay-games.github.io/?lang=" + lang + "&ext=1" + curHash;
-        var iabChrome = document.getElementById("iab-chrome-btn");
-        if (iabChrome) {
-          iabChrome.setAttribute(
-            "href",
-            "intent://chronoplay-games.github.io/?lang=" + lang + curHash + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(directLangUrl) + ";end"
-          );
-        }
+          : "https://chronoplay-games.github.io/?lang=en") + hashSuffix;
+        var chromeIntentHref = buildChromeIntentHref(lang);
+        ["iab-chrome-btn", "help-chrome-cta"].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (btn) btn.setAttribute("href", chromeIntentHref);
+        });
+
         var iabCopy = document.getElementById("iab-copy-btn");
         if (iabCopy) {
           iabCopy.setAttribute("data-copy-url", shareUrl);
           iabCopy.setAttribute("data-copied-label", dict.iab_copied || "Copied ✓");
-          iabCopy.setAttribute("data-default-label", dict.iab_copy || "Copy Link");
+          iabCopy.setAttribute("data-default-label", dict.iab_copy || "Copy link");
         }
         var iosShare = document.getElementById("ios-share-btn");
         if (iosShare) {
           iosShare.setAttribute("data-share-url", shareUrl);
           iosShare.setAttribute("data-share-title", dict.page_title || "ChronoPlay Arcade");
-          iosShare.setAttribute("data-shared-label", dict.ios_shared || "Link Copied ✓");
-          iosShare.setAttribute("data-default-label", dict.ios_share || "Forward to Android Friend →");
+          iosShare.setAttribute("data-shared-label", dict.ios_shared || "Link copied ✓");
+          iosShare.setAttribute("data-default-label", dict.ios_share || "Share link →");
         }
 
         var priv = document.getElementById("privacy-link");
@@ -757,8 +1022,8 @@
           proMail.setAttribute(
             "href",
             lang === "de"
-              ? "mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20Beta%20%E2%80%94%20Gratis-PRO-Code&body=Hallo%20ChronoPlay%2C%0A%0Aich%20bin%20der%20Tester-Gruppe%20beigetreten%2C%20habe%20ChronoPlay%20Arcade%20installiert%20und%20eine%20kurze%20Runde%20gespielt.%0AGer%C3%A4t%20(Handy%20%2F%20Tablet%20%2F%20Uhr)%3A%20%0ALieblingsspiel%20%2F%20zuerst%20gespielt%3A%20%0A%0ABitte%20schick%20mir%20einen%20Gratis-All-7-PRO-Code!"
-              : "mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20Beta%20%E2%80%94%20Free%20PRO%20Code&body=Hi%20ChronoPlay%2C%0A%0AI%20joined%20the%20beta%20group%2C%20installed%20ChronoPlay%20Arcade%20and%20played%20a%20quick%20round.%0ADevice%20(Phone%20%2F%20Tablet%20%2F%20Watch)%3A%20%0AFavorite%20%2F%20first%20game%20tried%3A%20%0A%0APlease%20send%20me%20a%20free%20All-7%20PRO%20code!"
+              ? "mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20%E2%80%94%20Gratis-PRO-Code&body=Hallo%21%20Ich%20habe%20ChronoPlay%20Arcade%20installiert%20%E2%80%94%20bitte%20schick%20mir%20einen%20Gratis-PRO-Code%21"
+              : "mailto:chronoplay.support@gmail.com?subject=ChronoPlay%20Arcade%20%E2%80%94%20Free%20PRO%20Code&body=Hi%21%20I%20installed%20ChronoPlay%20Arcade%20%E2%80%94%20please%20send%20me%20a%20free%20PRO%20code%21"
           );
         }
         document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
@@ -766,7 +1031,7 @@
         });
 
         currentLang = lang;
-        renderStepTimer();
+        syncStepState(false);
 
         try { localStorage.setItem("chronoplay_lang", lang); } catch (e) {}
         if (updateUrl && window.history && window.history.replaceState) {
@@ -776,45 +1041,107 @@
         }
       }
 
-      var currentLang = "en";
-      var STEP1_KEY = "chronoplay_step1_ts";
-      var stepTimerId = null;
-
-      function renderStepTimer() {
-        var el = document.getElementById("step2-timer");
-        if (!el) return;
-        var ts = 0;
-        try { ts = parseInt(localStorage.getItem(STEP1_KEY) || "0", 10) || 0; } catch (e) {}
+      function syncStepState(allowAutoOpenPro) {
         var now = Date.now();
-        if (!ts || now - ts > 1800000) {
-          el.classList.remove("show");
-          if (stepTimerId) { clearInterval(stepTimerId); stepTimerId = null; }
-          return;
-        }
-        var remaining = Math.ceil((ts + 30000 - now) / 1000);
-        var dict = COPY[currentLang] || COPY.en;
-        el.classList.add("show");
-        if (remaining > 0) {
-          el.textContent = (dict.timer_wait || "Step 1 tapped ✓ — wait ~{s}s, then tap Step 2").replace("{s}", String(remaining));
-          if (!stepTimerId) {
-            stepTimerId = setInterval(renderStepTimer, 1000);
-          }
-        } else {
-          el.textContent = dict.timer_ready || "Step 1 tapped ✓ — ready for Step 2!";
-          if (stepTimerId) { clearInterval(stepTimerId); stepTimerId = null; }
+        var ts1 = readTs(STEP1_KEY, memStep1Ts);
+        var ts2 = readTs(STEP2_KEY, memStep2Ts);
+        var step1Done = ts1 > 0 && (now - ts1 <= STEP1_TTL_MS);
+        var step2Recent = ts2 > 0 && (now - ts2 <= STEP2_TTL_MS) && (!step1Done || ts2 >= ts1);
+
+        var s1Box = document.getElementById("step1-box");
+        var s2Box = document.getElementById("step2-box");
+        var s2Post = document.getElementById("step2-post");
+        if (s1Box) s1Box.classList.toggle("is-done", step1Done);
+        if (s2Box) s2Box.classList.toggle("is-next", step1Done && !step2Recent);
+        if (s2Post) s2Post.classList.toggle("show", step2Recent);
+
+        if (allowAutoOpenPro && step1Done && step2Recent && !getTargetSectionSlug()) {
+          var proDetails = document.getElementById("pro-details");
+          if (proDetails) proDetails.open = true;
         }
       }
 
       var groupCta = document.getElementById("beta-group-cta");
       if (groupCta) {
         groupCta.addEventListener("click", function () {
-          try { localStorage.setItem(STEP1_KEY, String(Date.now())); } catch (e) {}
-          renderStepTimer();
+          memStep1Ts = Date.now();
+          memStep2Ts = 0;
+          try {
+            localStorage.setItem(STEP1_KEY, String(memStep1Ts));
+            localStorage.removeItem(STEP2_KEY);
+          } catch (e) {}
+          var proDetails = document.getElementById("pro-details");
+          if (proDetails) proDetails.open = false;
+          setTimeout(function () { syncStepState(false); }, 450);
         });
       }
-      window.addEventListener("pageshow", renderStepTimer);
+
+      var optinCta = document.getElementById("beta-optin-cta");
+      if (optinCta) {
+        optinCta.addEventListener("click", function () {
+          memStep2Ts = Date.now();
+          try { localStorage.setItem(STEP2_KEY, String(memStep2Ts)); } catch (e) {}
+          setTimeout(function () { syncStepState(true); }, 600);
+        });
+      }
+
+      function onTabReturn() { syncStepState(true); }
+      window.addEventListener("pageshow", onTabReturn);
+      window.addEventListener("focus", onTabReturn);
       document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) renderStepTimer();
+        if (!document.hidden) onTabReturn();
+      });
+
+      var showcaseDetails = document.getElementById("showcase-details");
+      if (showcaseDetails) {
+        showcaseDetails.addEventListener("toggle", function () {
+          document.body.classList.toggle("showcase-open", showcaseDetails.open);
+          if (showcaseDetails.open) {
+            var vid = document.getElementById("showcase-video");
+            if (vid && !vid.getAttribute("poster") && vid.getAttribute("data-poster")) {
+              vid.setAttribute("poster", vid.getAttribute("data-poster"));
+            }
+          }
+        });
+      }
+
+      function handleHashNavigation(smooth, explicitSlug) {
+        var slug = explicitSlug || getTargetSectionSlug();
+        if (!slug) return;
+        var el = document.getElementById(slug);
+        if (!el) return;
+        var d = el.closest ? el.closest("details") : null;
+        while (d) {
+          d.open = true;
+          d.classList.add("drawer-highlight");
+          d = d.parentElement && d.parentElement.closest ? d.parentElement.closest("details") : null;
+        }
+        var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        requestAnimationFrame(function () {
+          el.scrollIntoView({ behavior: (smooth && !reduced) ? "smooth" : "auto", block: slug === "feedback" ? "center" : "start" });
+        });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var raw = (link.getAttribute("href") || "").replace(/^#/, "").toLowerCase();
+          var slug = LEGACY_HASH_MAP[raw] || raw;
+          if (slug && document.getElementById(slug)) {
+            e.preventDefault();
+            if (window.history && window.history.replaceState) {
+              var u = new URL(window.location.href);
+              u.hash = "#" + slug;
+              window.history.replaceState({}, "", u.toString());
+            }
+            applyLang(currentLang, false);
+            handleHashNavigation(true, slug);
+          }
+        });
+      });
+
+      window.addEventListener("hashchange", function () {
+        applyLang(currentLang, false);
+        handleHashNavigation(true);
       });
 
       document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
@@ -824,15 +1151,20 @@
       });
 
       applyLang(detectInitialLang(), false);
+      handleHashNavigation(false);
 
       (function initInAppBrowserHelper() {
         var ua = navigator.userAgent || "";
         var isAndroid = /Android/i.test(ua);
         var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
         var isIab = /Reddit|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Barcelona|Telegram|Signal|LinkedInApp|TikTok|BytedanceWebview|Line\/|Twitter|Snapchat|; wv\)/i.test(ua);
+        var isNonChromeAndroid = isAndroid && !isIab && !isIOS && (/SamsungBrowser|Firefox|DuckDuckGo|OPR|EdgA|MiuiBrowser/i.test(ua) || typeof navigator.brave !== "undefined");
+
         var banner = document.getElementById("iab-banner");
+        var betaCard = document.getElementById("beta");
         if (banner && isIab && !isIOS) {
           banner.classList.add("show");
+          if (betaCard && isAndroid) betaCard.classList.add("iab-dim");
           var chromeBtn = document.getElementById("iab-chrome-btn");
           if (chromeBtn && isAndroid) {
             chromeBtn.style.display = "inline-flex";
@@ -842,14 +1174,21 @@
         if (iosBanner && isIOS) {
           iosBanner.classList.add("show");
         }
-        var browserTip = document.getElementById("browser-tip");
-        var isNonChromeAndroid = isAndroid && !isIab && !isIOS && (/SamsungBrowser|Firefox|DuckDuckGo|OPR|EdgA|MiuiBrowser/i.test(ua) || typeof navigator.brave !== "undefined");
-        if (browserTip && isNonChromeAndroid) {
-          browserTip.classList.add("show");
+
+        var helpChromeRow = document.getElementById("help-chrome-row");
+        if (helpChromeRow && isAndroid && (isIab || isNonChromeAndroid)) {
+          helpChromeRow.style.display = "flex";
+          var help2Text = document.getElementById("help-2-text");
+          if (help2Text) {
+            help2Text.setAttribute("data-i18n-html", "help_2_chrome");
+            var activeDict = COPY[currentLang] || COPY.en;
+            if (activeDict.help_2_chrome) help2Text.innerHTML = activeDict.help_2_chrome;
+          }
         }
+
         if (isAndroid && !isIab && /Chrome\/|SamsungBrowser/i.test(ua) && !/Firefox|DuckDuckGo|MiuiBrowser/i.test(ua)) {
           var playStoreIntent = "intent://play.google.com/store/apps/details?id=com.chronoplay.arcade#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.chronoplay.arcade;end";
-          ["beta-store-cta", "feedback-play-cta"].forEach(function (ctaId) {
+          ["beta-store-cta", "help-store-cta", "feedback-play-cta"].forEach(function (ctaId) {
             var el = document.getElementById(ctaId);
             if (el) {
               el.setAttribute("href", playStoreIntent);
@@ -858,37 +1197,52 @@
             }
           });
         }
-        function copyTextFallback(text, onDone) {
+
+        function execCopyViaTextarea(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = !!document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function copyTextFallback(text, onDone, onFail) {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(onDone, function () {
-              var ta = document.createElement("textarea");
-              ta.value = text;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              try { document.execCommand("copy"); } catch (e) {}
-              document.body.removeChild(ta);
-              onDone();
+              if (execCopyViaTextarea(text)) {
+                onDone();
+              } else if (onFail) {
+                onFail();
+              }
             });
-          } else {
-            var ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand("copy"); } catch (e) {}
-            document.body.removeChild(ta);
+          } else if (execCopyViaTextarea(text)) {
             onDone();
+          } else if (onFail) {
+            onFail();
           }
         }
+
         var copyBtn = document.getElementById("iab-copy-btn");
-        if (isIab && window.location.search.indexOf("ext=1") !== -1 && copyBtn) {
+        if ((isIab || isNonChromeAndroid) && window.location.search.indexOf("ext=1") !== -1 && copyBtn) {
           var fbTarget = copyBtn.getAttribute("data-copy-url") || window.location.href.replace(/[?&]ext=1/, "");
-          copyTextFallback(fbTarget, function () {
-            copyBtn.textContent = copyBtn.getAttribute("data-copied-label") || "Copied ✓ (paste in Chrome)";
-          });
+          copyTextFallback(
+            fbTarget,
+            function () {
+              copyBtn.textContent = copyBtn.getAttribute("data-copied-label") || "Copied ✓ (paste in Chrome)";
+            },
+            function () {
+              var chromeBtn = document.getElementById("iab-chrome-btn");
+              if (chromeBtn) chromeBtn.style.display = "none";
+              copyBtn.classList.remove("btn-ghost");
+              copyBtn.classList.add("btn-gold");
+            }
+          );
         }
         if (copyBtn) {
           copyBtn.addEventListener("click", function () {
@@ -896,20 +1250,21 @@
             copyTextFallback(targetUrl, function () {
               copyBtn.textContent = copyBtn.getAttribute("data-copied-label") || "Copied ✓";
               setTimeout(function () {
-                copyBtn.textContent = copyBtn.getAttribute("data-default-label") || "Copy Link";
+                copyBtn.textContent = copyBtn.getAttribute("data-default-label") || "Copy link";
               }, 2200);
             });
           });
         }
+
         var iosShareBtn = document.getElementById("ios-share-btn");
         if (iosShareBtn) {
           iosShareBtn.addEventListener("click", function () {
             var targetUrl = iosShareBtn.getAttribute("data-share-url") || window.location.href;
             var title = iosShareBtn.getAttribute("data-share-title") || "ChronoPlay Arcade";
             var flashCopied = function () {
-              iosShareBtn.textContent = iosShareBtn.getAttribute("data-shared-label") || "Link Copied ✓";
+              iosShareBtn.textContent = iosShareBtn.getAttribute("data-shared-label") || "Link copied ✓";
               setTimeout(function () {
-                iosShareBtn.textContent = iosShareBtn.getAttribute("data-default-label") || "Forward to Android Friend →";
+                iosShareBtn.textContent = iosShareBtn.getAttribute("data-default-label") || "Share link →";
               }, 2200);
             };
             if (navigator.share) {
