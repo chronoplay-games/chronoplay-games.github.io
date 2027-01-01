@@ -1,6 +1,6 @@
 # ChronoPlay Arcade Website (`chronoplay-games.github.io`)
 
-Offizielle GitHub-Pages-Website für die Flaggschiff-App **ChronoPlay Arcade (`com.chronoplay.arcade`, `v8.4.7`)** für **Android-Smartphones, Tablets & Wear OS** — alle **7 werbefreien Offline-Spiele** (`SpaceCannon`, `TowerSpin`, `PinFlip`, `OrbitSmash`, `LaserCut`, `GemRing` & `TimeBall`, 339 Level, 56 Bosse) in einer ~7,0-MB-App:
+Offizielle GitHub-Pages-Website für die Flaggschiff-App **ChronoPlay Arcade (`com.chronoplay.arcade`, `v8.4.11`)** für **Android-Smartphones, Tablets & Wear OS** — alle **7 werbefreien Offline-Spiele** (`SpaceCannon`, `TowerSpin`, `PinFlip`, `OrbitSmash`, `LaserCut`, `GemRing` & `TimeBall`, 339 Level, 56 Bosse) in einer ~7,1-MB-App:
 
 - `index.html` – Zweisprachige (EN/DE) Landingpage für **ChronoPlay Arcade** mit `v8.4.7`-Trailer, 1-Minuten-Beta-Zugang, Phone-/Tablet-3D-Uhrengehäuse-Showcase, Übersicht aller 7 enthaltenen Spiele, Play-Store-Feedback-Anleitung & Support-Kontakt (`chronoplay.support@gmail.com`)
 - `de.html` – Deutscher Share-Einstieg mit dedizierter deutschsprachiger OpenGraph-Vorschaukarte (`assets/og-preview-de.jpg`)
